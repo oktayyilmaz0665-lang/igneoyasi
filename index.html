@@ -4,63 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>İğne Oyası</title>
-<meta name="claude:search" content="İğne Oyası, kasnak üzerinde geleneksel Türk oya motiflerini işlediğin bir bulmaca oyunu. Makaradan renk seçip altın düğüm noktaları arasında iğneyi sürükleyerek dikiş atarsın; ip sayısı sınırlı ve ipler yanlış sırayla çaprazlanırsa düğüm olur. Keten kumaş, ahşap kasnak ve renkli makaralarla sıcak, el işi görünümlü bir mobil oyun prototipi. Nakış, embroidery puzzle, line-drawing bulmaca.">
+<meta name="claude:search" content="İğne Oyası, kasnak üzerinde geleneksel Türk oya motiflerini işlediğin bir bulmaca oyunu (Turkish needle lace puzzle). Makaradan renk seçip altın düğümler arasında iğneyi çekerek ilmek atarsın; ip sayısı sınırlı ve ipler yanlış sırayla çaprazlanırsa düğüm olur. Ahşap kasnak, keten bez, ahşap tablada makaralar, ses efektleri, Türkçe ve İngilizce. Nakış, embroidery puzzle, line-drawing bulmaca.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@500;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: sıcak, el işi, sakin — bir çeyiz sandığından çıkmış gibi
+/* VOICE: sıcak, el işi, sakin — çeyiz sandığından çıkmış gibi
    IDEA: ahşap kasnağa gerilmiş keten bez; oyun alanı kasnağın kendisi
-   PICTURE: kasnak + iğne + ip, altta ahşap tepside makaralar
+   PICTURE: kasnak + iğne + ip, altta ahşap tablada makaralar
    COLOUR/TYPE: keten #efe6d6, ceviz #b98a5a, ip renkleri kırmızı/yeşil/sarı; Alegreya
-   LAYOUT: telefon dikey sütunu: başlık şeridi, kasnak, makara tepsisi */
-:root{color-scheme:light dark;--bg:light-dark(#e7dcc8,#2a211a);--panel:light-dark(#fbf5ea,#3a2e24);--ink:light-dark(#5a3d28,#f1e4cf);--wood:#c08f5c;--woodd:#8d6239;--line:light-dark(#d8c6a8,#5c4a3a)}
+   LAYOUT: telefon dikey sütunu: başlık şeridi, kasnak, makara tablası */
+:root{color-scheme:light dark;--bg:light-dark(#e7dcc8,#2a211a);--panel:light-dark(#fbf5ea,#3a2e24);--ink:light-dark(#5a3d28,#f1e4cf);--wood:#c08f5c;--woodd:#8d6239;--line:light-dark(#d8c6a8,#5c4a3a);--pvbg:light-dark(#efe5d3,#2c231b);--zbg:light-dark(#f2eadb,#2c231b);--thumb:light-dark(#f6eedf,#32281f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.4 "Alegreya Sans",system-ui,sans-serif;display:flex;justify-content:center;overflow:hidden}
+button{font:inherit;color:inherit}
+.round{width:44px;height:44px;border-radius:50%;border:3px solid var(--wood);background:radial-gradient(circle at 40% 35%,#fff8ec,#ecdcc0);color:#6a4527;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.25);padding:0}
+.round:focus-visible,.ttl:focus-visible,#pvb:focus-visible{outline:3px solid #c8383a;outline-offset:2px}
+.dlg{position:absolute;inset:0;background:rgba(40,25,12,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:6}
+.dlg.on{display:flex}
+.dlg .card{background:var(--panel);border-radius:18px;padding:14px;width:100%;max-width:430px;max-height:100%;overflow:auto;border:2px solid var(--wood);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.zh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.zh b{font:700 21px Alegreya,serif}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--wood);background:none;font-size:24px;line-height:1;cursor:pointer;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div id="app">
 <style>
 #app{width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;position:relative;
  background:repeating-linear-gradient(0deg,rgba(120,90,60,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,60,.05) 0 1px,transparent 1px 3px),var(--bg)}
-header{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;background:var(--panel);border-radius:0 0 22px 22px;box-shadow:0 4px 14px rgba(70,45,25,.18)}
-.ttl{flex:1;border:2px solid var(--woodd);border-radius:12px;padding:6px 8px;text-align:center;font-family:Alegreya,serif;outline:1px dashed rgba(141,98,57,.45);outline-offset:-6px}
-button.ttl{background:none;color:var(--ink);cursor:pointer;min-height:56px}
-button.ttl:focus-visible{outline:3px solid #c8383a;outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;background:var(--panel);border-radius:0 0 22px 22px;box-shadow:0 4px 14px rgba(70,45,25,.18)}
+.ttl{flex:1;position:relative;border:2px solid var(--woodd);border-radius:12px;padding:6px 8px 6px 22px;text-align:center;font-family:Alegreya,serif;outline:1px dashed rgba(141,98,57,.45);outline-offset:-6px;background:light-dark(#f8efe0,#41342a);cursor:pointer;min-height:58px;box-shadow:0 2px 4px rgba(0,0,0,.15)}
 .ttl small{display:block;font-size:13px;opacity:.85}.ttl b{font-size:17px;line-height:1.1;display:block}
+.orn{position:absolute;left:-14px;top:-14px;width:46px;height:46px;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 #pvb{position:relative;flex:none;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px}
-#pvb:focus-visible{outline:3px solid #c8383a;outline-offset:2px}
-#pv{width:72px;height:72px;display:block;border-radius:12px;background:light-dark(#efe5d3,#2c231b);border:1px solid var(--line)}
+#pv{width:72px;height:72px;display:block;border-radius:12px;background:var(--pvbg);border:1px solid var(--line)}
 #pvb .mag{position:absolute;right:-5px;bottom:-5px;width:24px;height:24px;border-radius:50%;background:#fbf4e6;border:2px solid var(--wood);color:#6a4527;display:grid;place-items:center}
-.b{background:none;border:0;padding:0;font:inherit;color:var(--ink);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-.b i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff8ec,#ecdcc0);border:3px solid var(--wood);box-shadow:0 2px 5px rgba(0,0,0,.25);font-style:normal;color:#6a4527}
-.b:focus-visible i{outline:3px solid #c8383a;outline-offset:2px}
-.b:active i{transform:scale(.94)}
+.b{background:none;border:0;padding:0;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.b .round{width:46px;height:46px}
+.b:active .round{transform:scale(.94)}
 </style>
-<div id="app">
 <header>
- <button class="ttl" id="ttl" aria-label="Bölüm seç"><small id="lvlNo">Bölüm 1</small><b id="lvlName">İlk İlmek</b></button>
- <button id="pvb" aria-label="Hedef deseni büyüt"><svg id="pv" viewBox="0 0 400 440"></svg><span class="mag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg></span></button>
- <button class="b" id="undo" aria-label="Son dikişi geri al"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 7H5V3"/><path d="M5 7a8 8 0 1 1-1 7"/></svg></i>Sök</button>
- <button class="b" id="reset" aria-label="Bölümü baştan başlat"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12A8 8 0 0 1 18 6.7"/><path d="M18 2v5h-5M6 22v-5h5"/></svg></i>Baştan</button>
+ <button class="ttl" id="ttl">
+  <svg class="orn" viewBox="0 0 52 52" aria-hidden="true">
+   <path d="M8 44C14 38 20 33 25 27" stroke="#3f8a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+   <path d="M13 39C5 38 2 31 4 26C11 28 15 33 13 39Z" fill="#4f9a45" stroke="#245a22" stroke-width=".8"/>
+   <path d="M18 34C21 43 29 47 34 45C32 38 25 34 18 34Z" fill="#3f8a3a" stroke="#245a22" stroke-width=".8"/>
+   <g transform="translate(27 21)" fill="#c8383a" stroke="#8e2224" stroke-width=".8">
+    <ellipse cy="-8.5" rx="5.6" ry="8.5"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(72)"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(144)"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(216)"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(288)"/>
+    <circle r="4.2" fill="#e0ad35" stroke="#a5781a"/>
+   </g>
+  </svg>
+  <small id="lvlNo"></small><b id="lvlName"></b>
+ </button>
+ <button id="pvb"><svg id="pv" viewBox="0 0 400 440"></svg><span class="mag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg></span></button>
+ <button class="b" id="undo"><span class="round"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 7H5V3"/><path d="M5 7a8 8 0 1 1-1 7"/></svg></span><span data-t="undo"></span></button>
+ <button class="b" id="reset"><span class="round"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12A8 8 0 0 1 18 6.7"/><path d="M18 2v5h-5M6 22v-5h5"/></svg></span><span data-t="reset"></span></button>
 </header>
 
 <style>
-#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 8px;position:relative}
-#hoop{width:100%;height:100%;max-height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 8px;position:relative;min-height:0}
+#hoop{width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .node{fill:url(#gold);stroke:#8a6a1f;stroke-width:1.2;cursor:pointer}
-.node.hot{filter:url(#glow)}
 .shake{animation:sh .35s}
 @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:light-dark(#5a3d28,#f1e4cf);color:light-dark(#fbf5ea,#2a211a);padding:8px 14px;border-radius:12px;font-size:15px;max-width:90%;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 120px);background:light-dark(#5a3d28,#f1e4cf);color:light-dark(#fbf5ea,#2a211a);padding:8px 14px;border-radius:12px;font-size:15px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:2}
 #toast.on{opacity:1}
-#fs{position:absolute;top:8px;right:10px;width:44px;height:44px;border-radius:50%;border:3px solid var(--wood);background:radial-gradient(circle at 40% 35%,#fff8ec,#ecdcc0);color:#6a4527;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.25);padding:0}
-#fs:focus-visible{outline:3px solid #c8383a;outline-offset:2px}
+#snd{position:absolute;top:8px;left:10px}
+#shr{position:absolute;top:8px;right:10px;display:none}
+#shr.on{display:grid;animation:pop .4s}
+@keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}}
 </style>
 <div id="stage">
-<svg id="hoop" viewBox="0 0 400 440" role="img" aria-label="Kasnak">
+<svg id="hoop" viewBox="0 0 400 440" role="img">
  <defs>
   <pattern id="linen" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f2eadb"/><path d="M0 1.5h6M0 4.5h6" stroke="#e4d8c3" stroke-width=".8"/><path d="M1.5 0v6M4.5 0v6" stroke="#e9dfcc" stroke-width=".7"/></pattern>
   <radialGradient id="gold" cx="35%" cy="35%"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#e3b84a"/><stop offset="1" stop-color="#a77d22"/></radialGradient>
@@ -76,175 +94,212 @@ button.ttl:focus-visible{outline:3px solid #c8383a;outline-offset:2px}
  <g transform="translate(200 30)"><rect x="-26" y="-9" width="52" height="10" rx="3" fill="#b8b8b8" stroke="#777"/><rect x="-34" y="-12" width="18" height="16" rx="3" fill="#c9a24a" stroke="#7d6020"/><rect x="16" y="-12" width="18" height="16" rx="3" fill="#c9a24a" stroke="#7d6020"/></g>
  <g id="guides"></g><g id="threads"></g><g id="drag"></g><g id="nodes"></g><g id="needle"></g>
 </svg>
-<button id="fs" aria-label="Tam ekran"><svg id="fsI" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button class="round" id="snd"><svg id="sndI" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
+<button class="round" id="shr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
 
 <style>
-#tray{margin:0 10px 10px;padding:12px 10px 26px;border-radius:14px;position:relative;
- background:linear-gradient(#d9ad78,#b98652);box-shadow:inset 0 6px 0 #a87545,inset 0 -3px 0 #8a5c33,0 4px 10px rgba(0,0,0,.25);display:flex;justify-content:space-around;gap:6px}
-#tray .hint{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:13px;color:#fff6e6;letter-spacing:.02em}
-.sp{position:relative;background:none;border:0;padding:0;cursor:pointer;width:78px;height:96px;transition:transform .18s}
-.sp.sel{transform:translateY(-12px)}
+#tray{position:relative;margin:0 8px 8px;height:150px;flex:none}
+#tray>svg.box{position:absolute;inset:0;width:100%;height:100%}
+#spools{position:absolute;left:4%;right:4%;bottom:40px;display:flex;justify-content:space-around;align-items:flex-end}
+#tray .hint{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:14px;color:#fff3dd;text-shadow:0 1px 1px rgba(60,30,10,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
+.sp{position:relative;background:none;border:0;padding:0;cursor:pointer;width:84px;height:104px;transition:transform .18s}
+.sp.sel{transform:translateY(-14px)}
+.sp.sel svg{filter:drop-shadow(0 8px 6px rgba(0,0,0,.35)) drop-shadow(0 0 6px rgba(255,236,170,.9))}
 .sp.empty{opacity:.45}
-.sp svg{width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
-.sp .n{position:absolute;right:-2px;bottom:4px;width:30px;height:30px;border-radius:50%;background:#fbf4e6;border:2px solid #9b6a3d;color:#5a3d28;font:700 16px/26px Alegreya,serif;text-align:center}
+.sp svg{width:100%;height:100%;filter:drop-shadow(0 4px 3px rgba(0,0,0,.35))}
+.sp .n{position:absolute;right:0;bottom:6px;width:32px;height:32px;border-radius:50%;background:#fbf4e6;border:2px solid #9b6a3d;color:#5a3d28;font:700 17px/28px Alegreya,serif;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .sp:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:10px}
 </style>
-<div id="tray" aria-label="Makaralar"></div>
+<div id="tray">
+ <svg class="box" viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+   <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8834f"/><stop offset="1" stop-color="#d9ab76"/></linearGradient>
+   <linearGradient id="lip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c4915c"/><stop offset=".15" stop-color="#b17d49"/><stop offset="1" stop-color="#86592f"/></linearGradient>
+   <linearGradient id="wallL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9ab76"/><stop offset="1" stop-color="#a87545"/></linearGradient>
+   <linearGradient id="wallR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#d9ab76"/><stop offset="1" stop-color="#a87545"/></linearGradient>
+  </defs>
+  <path d="M30 14H370V30H30Z" fill="#9c6a3c"/>
+  <path d="M30 30H370L392 112H8Z" fill="url(#floor)"/>
+  <g stroke="#a8743f" stroke-width=".8" fill="none" opacity=".55">
+   <path d="M40 46C140 42 260 50 362 45"/><path d="M30 62C150 58 250 68 370 61"/><path d="M22 80C130 76 270 86 378 79"/><path d="M15 98C150 94 260 102 386 96"/>
+  </g>
+  <path d="M0 6L30 14V30L8 112L0 116Z" fill="url(#wallL)"/>
+  <path d="M400 6L370 14V30L392 112L400 116Z" fill="url(#wallR)"/>
+  <path d="M0 6L30 14H370L400 6" stroke="#e8c597" stroke-width="2" fill="none"/>
+  <path d="M0 110H400V150H0Z" fill="url(#lip)"/>
+  <path d="M0 110.5H400" stroke="#e2b98a" stroke-width="2"/>
+  <g stroke="#7a4f29" stroke-width=".7" opacity=".5" fill="none"><path d="M0 124C120 121 280 128 400 123"/><path d="M0 138C140 135 260 142 400 137"/></g>
+ </svg>
+ <div id="spools"></div>
+ <div class="hint" id="hint"></div>
+</div>
 
 <style>
-#win{position:absolute;inset:0;background:rgba(40,25,12,.55);display:none;align-items:center;justify-content:center;padding:20px}
-#win.on{display:flex}
-#win .card{background:var(--panel);border-radius:18px;padding:22px 20px;text-align:center;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,.4);border:2px solid var(--wood)}
-#win h2{font-family:Alegreya,serif;margin:0 0 6px;font-size:30px;line-height:1.05}
-#win p{margin:0 0 16px}
-#win button{font:700 17px "Alegreya Sans",sans-serif;padding:12px 22px;border-radius:12px;border:0;background:#c8383a;color:#fff;cursor:pointer;min-height:44px}
+#zv{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:var(--zbg);border:1px solid var(--line)}
+.stepbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px}
+.stepbar button{width:48px;height:48px;border-radius:50%;border:2px solid var(--woodd);background:none;font-size:22px;cursor:pointer}
+.stepbar button:disabled{opacity:.3;cursor:default}
+.stepbar b{font:700 18px Alegreya,serif;text-align:center;flex:1}
+.zn{margin:4px 0 0;font-size:15px;min-height:3em}
+.zn i{width:11px;height:11px;border-radius:50%;display:inline-block;margin:0 4px 0 2px;vertical-align:-1px}
 </style>
-<style>
-#zoom{position:absolute;inset:0;background:rgba(40,25,12,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:5}
-#zoom.on{display:flex}
-#zoom .card{background:var(--panel);border-radius:18px;padding:14px;width:100%;max-width:430px;max-height:100%;overflow:auto;border:2px solid var(--wood);box-shadow:0 10px 30px rgba(0,0,0,.4)}
-.zh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
-.zh b{font:700 20px Alegreya,serif}
-#zx{width:44px;height:44px;border-radius:50%;border:2px solid var(--wood);background:none;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
-#zv{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:light-dark(#f2eadb,#2c231b);border:1px solid var(--line);touch-action:pan-y}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
-.chips button{min-height:40px;padding:6px 12px;border-radius:20px;border:2px solid var(--line);background:none;color:var(--ink);font:500 15px "Alegreya Sans",sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
-.chips button.on{border-color:var(--woodd);background:light-dark(#efe1c8,#4a3a2c)}
-.chips i{width:12px;height:12px;border-radius:50%;display:inline-block}
-.zn{margin:4px 0 0;font-size:14px;opacity:.85}
-</style>
-<div id="zoom" role="dialog" aria-label="Hedef desen"><div class="card">
- <div class="zh"><b>Hedef desen</b><button id="zx" aria-label="Kapat">×</button></div>
+<div id="zoom" class="dlg" role="dialog"><div class="card">
+ <div class="zh"><b data-t="order"></b><button class="x" id="zx">×</button></div>
  <svg id="zv"></svg>
- <div class="chips" id="zl"></div>
- <p class="zn">Halkalar ipin ipi kestiği yerleri gösteriyor. Üstte duran ip sonra örülür. Katmanlara dokunup deseni adım adım kur.</p>
+ <div class="stepbar"><button id="zp">‹</button><b id="zs"></b><button id="zn">›</button></div>
+ <p class="zn" id="znote"></p>
 </div></div>
 
 <style>
-#menu{position:absolute;inset:0;background:rgba(40,25,12,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:6}
-#menu.on{display:flex}
-#menu .card{background:var(--panel);border-radius:18px;padding:14px;width:100%;max-width:430px;max-height:100%;overflow:auto;border:2px solid var(--wood)}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:14px;border:2px solid var(--line);background:light-dark(#f6eedf,#32281f);color:var(--ink);cursor:pointer;font:500 15px "Alegreya Sans",sans-serif;position:relative}
+.grid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--thumb);cursor:pointer;position:relative}
 .grid button.cur{border-color:var(--woodd)}
 .grid svg{width:100%;aspect-ratio:1;max-width:120px}
 .grid .ok{position:absolute;top:6px;right:8px;width:24px;height:24px;border-radius:50%;background:#3f8a3a;color:#fff;font-size:14px;line-height:24px}
 .grid small{opacity:.75;font-size:13px}
+.lang{display:flex;border:2px solid var(--woodd);border-radius:22px;overflow:hidden;margin-left:auto}
+.lang button{border:0;background:none;padding:0 12px;min-height:40px;font-weight:700;cursor:pointer}
+.lang button.on{background:var(--woodd);color:#fff6e6}
 </style>
-<div id="menu" role="dialog" aria-label="Bölümler"><div class="card">
- <div class="zh"><b>Bölümler</b><button id="mx" aria-label="Kapat" style="width:44px;height:44px;border-radius:50%;border:2px solid var(--wood);background:none;color:var(--ink);font-size:24px;cursor:pointer">×</button></div>
+<div id="menu" class="dlg" role="dialog"><div class="card">
+ <div class="zh"><b data-t="book"></b><div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div><button class="x" id="mx">×</button></div>
  <div class="grid" id="mg"></div>
 </div></div>
 
-<div id="win"><div class="card"><h2 id="winT">Oya tamam!</h2><p id="winP"></p><button id="next">Sonraki bölüm</button></div></div>
+<style>
+#shImg{width:100%;border-radius:12px;border:1px solid var(--line);margin-bottom:8px}
+#share .card{text-align:center;max-width:400px}
+#share p{margin:4px 0 10px;font-size:15px}
+#share small{display:block;opacity:.8;margin-bottom:10px;font-size:13px}
+.btn{font:700 17px "Alegreya Sans",sans-serif;padding:11px 22px;min-height:44px;border-radius:12px;border:2px solid var(--woodd);background:none;cursor:pointer}
+.btn.main{background:#c8383a;border-color:#c8383a;color:#fff}
+#win .card{text-align:center;max-width:320px;padding:22px 20px}
+#win h2{font-family:Alegreya,serif;margin:0 0 6px;font-size:30px;line-height:1.05}
+#win p{margin:0 0 16px}
+#win .btn{display:block;margin:8px auto 0;min-width:200px}
+</style>
+<div id="share" class="dlg" role="dialog"><div class="card">
+ <div class="zh"><b data-t="shareTitle"></b><button class="x" id="shx">×</button></div>
+ <img id="shImg" alt="">
+ <small data-t="shareHint"></small>
+ <p id="shT"></p>
+ <button class="btn" id="shCopy" data-t="copy"></button>
+</div></div>
+<div id="win" class="dlg"><div class="card"><h2 id="winT"></h2><p id="winP"></p><button class="btn main" id="next"></button><button class="btn" id="winShare" data-t="share"></button></div></div>
 </div>
 
 <script>
 {
-const COL={red:{c:'#c8383a',l:'#ef7a6d',d:'#8e2224',ad:'kırmızı'},green:{c:'#3f8a3a',l:'#7fc06a',d:'#245a22',ad:'yeşil'},yellow:{c:'#e0ad35',l:'#ffe08a',d:'#a5781a',ad:'sarı'}};
+const COL={red:{c:'#c8383a',l:'#ef7a6d',d:'#8e2224'},green:{c:'#3f8a3a',l:'#7fc06a',d:'#245a22'},yellow:{c:'#e0ad35',l:'#ffe08a',d:'#a5781a'}};
 const ORDER=['green','red','yellow'];
-const polar=(cx,cy,r,deg)=>{const a=deg*Math.PI/180;return [+(cx+r*Math.cos(a)).toFixed(1),+(cy+r*Math.sin(a)).toFixed(1)]};
-
 // Desenler veri olarak duruyor (editör de aynı biçimi kullanacak).
-// N = düğümler {id:[x,y]}, S = [a, b, renk, kat]. Katı yüksek olan ip üstte durur → sonra örülmeli.
-const LEVELS=/*LEVELS*/[{"name":"İlk İlmek","tip":"Sarı ışınlar kırmızı çerçevenin altından geçiyor: önce sarıyı ör.","N":{"O":[200,220],"A0":[200,100],"A1":[320,220],"A2":[200,340],"A3":[80,220],"q0":[140,160],"q1":[260,160],"q2":[260,280],"q3":[140,280]},"S":[["O","A0","yellow",1],["O","A1","yellow",1],["O","A2","yellow",1],["O","A3","yellow",1],["q0","q1","red",2],["q1","q2","red",2],["q2","q3","red",2],["q3","q0","red",2]]},{"name":"Bıçak Sırtı","tip":"Düz çizgiler zikzağın altında kalıyor.","N":{"Y0":[70,205],"Y1":[330,205],"G0":[70,240],"G1":[330,240],"z0":[90,178],"z1":[117.5,268],"z2":[145,178],"z3":[172.5,268],"z4":[200,178],"z5":[227.5,268],"z6":[255,178],"z7":[282.5,268],"z8":[310,178]},"S":[["Y0","Y1","yellow",1],["G0","G1","green",1],["z0","z1","red",2],["z1","z2","red",2],["z2","z3","red",2],["z3","z4","red",2],["z4","z5","red",2],["z5","z6","red",2],["z6","z7","red",2],["z7","z8","red",2]]},{"name":"Lale","tip":"Yeşilin üç katı var: önce sap, sonra sol yaprak, en son sağ yaprak.","N":{"B":[200,250],"cl":[150,205],"tl":[146,132],"v1":[174,168],"tm":[200,108],"v2":[226,168],"tr":[254,132],"cr":[250,205],"I":[200,225],"p1":[168,92],"p2":[232,92],"s1":[200,300],"s2":[200,384],"Lb":[230,374],"Lm":[170,334],"Ln":[186,322],"Lt":[138,268],"Rb":[170,374],"Rm":[230,334],"Rn":[214,322],"Rt":[262,268]},"S":[["B","cl","red",2],["cl","tl","red",2],["tl","v1","red",2],["v1","tm","red",2],["tm","v2","red",2],["v2","tr","red",2],["tr","cr","red",2],["cr","B","red",2],["I","p1","yellow",1],["I","p2","yellow",1],["B","s1","green",1],["s1","s2","green",1],["Lb","Lm","green",2],["Lm","Lt","green",2],["Lb","Ln","green",2],["Ln","Lt","green",2],["Rb","Rm","green",3],["Rm","Rt","green",3],["Rb","Rn","green",3],["Rn","Rt","green",3]]},{"name":"Karanfil Oyası","tip":"Sıra: sarı ışınlar → kırmızı taç → yeşil çanak bandı.","N":{"C":[200,150],"B":[200,200],"z0":[128.6,124],"z1":[163.6,115.7],"z2":[169.9,80.2],"z3":[200,100],"z4":[230.1,80.2],"z5":[236.4,115.7],"z6":[271.4,124],"r0":[144.9,71.4],"r1":[180.6,56],"r2":[219.4,56],"r3":[255.1,71.4],"K1":[166,180],"K2":[234,180],"S1":[198,262],"S2":[203,318],"S3":[200,378],"L1":[166,238],"L2":[158,265],"LT":[128,236],"R1":[236,293],"R2":[242,322],"RT":[274,292]},"S":[["C","r0","yellow",1],["C","r1","yellow",1],["C","r2","yellow",1],["C","r3","yellow",1],["z0","z1","red",2],["z1","z2","red",2],["z2","z3","red",2],["z3","z4","red",2],["z4","z5","red",2],["z5","z6","red",2],["z0","B","red",2],["z6","B","red",2],["K1","K2","green",3],["B","S1","green",1],["S1","S2","green",1],["S2","S3","green",1],["S1","L1","green",1],["L1","LT","green",1],["S1","L2","green",1],["L2","LT","green",1],["S2","R1","green",1],["R1","RT","green",1],["S2","R2","green",1],["R2","RT","green",1]]},{"name":"Sekiz Köşe Yıldız","tip":"Kırmızı kare sarının bir altından bir üstünden geçiyor. Kırmızıyı tek seferde bitiremezsin.","N":{"a0":[325,220],"a1":[200,345],"a2":[75,220],"a3":[200,95],"m0":[262.5,282.5],"m1":[137.5,282.5],"m2":[137.5,157.5],"m3":[262.5,157.5],"b0":[288.4,308.4],"b1":[111.6,308.4],"b2":[111.6,131.6],"b3":[288.4,131.6]},"S":[["a0","m0","red",1],["m0","a1","red",3],["a1","m1","red",1],["m1","a2","red",3],["a2","m2","red",1],["m2","a3","red",3],["a3","m3","red",1],["m3","a0","red",3],["b0","b1","yellow",2],["b1","b2","yellow",2],["b2","b3","yellow",2],["b3","b0","yellow",2]]},{"name":"Nar","tip":"Sarı taneler iki kat: önce \"/\" yönündekiler, sonra \"\\\" yönündekiler. Kırmızı kabuk hepsinin üstünde.","N":{"o0":[285,280.2],"o1":[235.2,330],"o2":[164.8,330],"o3":[115,280.2],"o4":[115,209.8],"o5":[164.8,160],"o6":[235.2,160],"o7":[285,209.8],"c1":[172,112],"c2":[186,140],"c3":[200,104],"c4":[214,140],"c5":[228,112],"f00a":[104.6,303.6],"f00b":[258.6,149.6],"f01a":[120.8,324.2],"f01b":[279.2,165.8],"f02a":[141.4,340.4],"f02b":[295.4,186.4],"f10a":[258.6,340.4],"f10b":[104.6,186.4],"f11a":[279.2,324.2],"f11b":[120.8,165.8],"f12a":[295.4,303.6],"f12b":[141.4,149.6]},"S":[["o0","o1","red",3],["o1","o2","red",3],["o2","o3","red",3],["o3","o4","red",3],["o4","o5","red",3],["o5","o6","red",3],["o6","o7","red",3],["o7","o0","red",3],["o5","c1","red",3],["c1","c2","red",3],["c2","c3","red",3],["c3","c4","red",3],["c4","c5","red",3],["c5","o6","red",3],["f00a","f00b","yellow",1],["f01a","f01b","yellow",1],["f02a","f02b","yellow",1],["f10a","f10b","yellow",2],["f11a","f11b","yellow",2],["f12a","f12b","yellow",2]]},{"name":"Gül","tip":"Komşu yapraklar birbirinin üstüne biniyor: bir atlayarak ör.","N":{"g0":[236,190],"t0":[275,265],"g1":[225.5,215.5],"t1":[200,296],"g2":[200,226],"t2":[125,265],"g3":[174.5,215.5],"t3":[94,190],"g4":[164,190],"t4":[125,115],"g5":[174.5,164.5],"t5":[200,84],"g6":[200,154],"t6":[275,115],"g7":[225.5,164.5],"t7":[306,190],"s1":[200,336],"s2":[200,382],"l1":[160,316],"l2":[146,348],"r1":[240,316],"r2":[254,348]},"S":[["g0","t0","red",1],["t0","g2","red",1],["g1","t1","red",2],["t1","g3","red",2],["g2","t2","red",1],["t2","g4","red",1],["g3","t3","red",2],["t3","g5","red",2],["g4","t4","red",1],["t4","g6","red",1],["g5","t5","red",2],["t5","g7","red",2],["g6","t6","red",1],["t6","g0","red",1],["g7","t7","red",2],["t7","g1","red",2],["g0","g1","yellow",1],["g1","g2","yellow",1],["g2","g3","yellow",1],["g3","g4","yellow",1],["g4","g5","yellow",1],["g5","g6","yellow",1],["g6","g7","yellow",1],["g7","g0","yellow",1],["t1","s1","green",1],["s1","s2","green",1],["s1","l1","green",1],["l1","l2","green",1],["l2","s1","green",1],["s1","r1","green",1],["r1","r2","green",1],["r2","s1","green",1]]},{"name":"Selçuklu Düğümü","tip":"Dört kat var: sarı en altta, kırmızı yeşilin bir altından bir üstünden geçiyor.","N":{"TL":[86,182],"Tm":[200,182],"TR":[314,182],"BR":[314,258],"Bm":[200,258],"BL":[86,258],"VTL":[162,104],"VTR":[238,104],"VBR":[238,336],"VBL":[162,336],"C":[200,220],"y0":[126,122],"y1":[274,122],"y2":[274,318],"y3":[126,318]},"S":[["TL","Tm","red",1],["Tm","TR","red",3],["TR","BR","red",1],["BR","Bm","red",1],["Bm","BL","red",3],["BL","TL","red",1],["VTL","VTR","green",2],["VTR","VBR","green",2],["VBR","VBL","green",2],["VBL","VTL","green",2],["C","y0","yellow",0],["C","y1","yellow",0],["C","y2","yellow",0],["C","y3","yellow",0]]},{"name":"Yıldız Çemberi","tip":"Beş kat! Yeşil çember yıldızın kollarının bir altından bir üstünden geçiyor.","N":{"a0":[200,88],"a1":[314.3,286],"a2":[85.7,286],"b0":[200,352],"b1":[85.7,154],"b2":[314.3,154],"m0":[257.1,187],"m1":[200,286],"m2":[142.8,187],"w0":[200,122],"w1":[249,135.1],"w2":[284.9,171],"w3":[298,220],"w4":[284.9,269],"w5":[249,304.9],"w6":[200,318],"w7":[151,304.9],"w8":[115.1,269],"w9":[102,220],"w10":[115.1,171],"w11":[151,135.1]},"S":[["a0","m0","red",1],["m0","a1","red",3],["a1","m1","red",1],["m1","a2","red",3],["a2","m2","red",1],["m2","a0","red",3],["b0","b1","yellow",2],["b1","b2","yellow",2],["b2","b0","yellow",2],["w0","w1","green",0],["w1","w2","green",4],["w2","w3","green",0],["w3","w4","green",4],["w4","w5","green",0],["w5","w6","green",4],["w6","w7","green",0],["w7","w8","green",4],["w8","w9","green",0],["w9","w10","green",4],["w10","w11","green",0],["w11","w0","green",4]]},{"name":"Sultan Gülü","tip":"Renk sırası ile kat sırası aynı değil: kırmızı ve sarıyı dönüşümlü örmen gerekecek.","N":{"g0":[250,220],"t0":[297.6,317.6],"g1":[243.3,245],"t1":[235.7,353.3],"g2":[225,263.3],"t2":[164.3,353.3],"g3":[200,270],"t3":[102.4,317.6],"g4":[175,263.3],"t4":[66.7,255.7],"g5":[156.7,245],"t5":[66.7,184.3],"g6":[150,220],"t6":[102.4,122.4],"g7":[156.7,195],"t7":[164.3,86.7],"g8":[175,176.7],"t8":[235.7,86.7],"g9":[200,170],"t9":[297.6,122.4],"g10":[225,176.7],"t10":[333.3,184.3],"g11":[243.3,195],"t11":[333.3,255.7]},"S":[["g0","t0","red",1],["t0","g3","red",1],["g1","t1","yellow",2],["t1","g4","yellow",2],["g2","t2","red",3],["t2","g5","red",3],["g3","t3","yellow",1],["t3","g6","yellow",1],["g4","t4","red",2],["t4","g7","red",2],["g5","t5","yellow",3],["t5","g8","yellow",3],["g6","t6","red",1],["t6","g9","red",1],["g7","t7","yellow",2],["t7","g10","yellow",2],["g8","t8","red",3],["t8","g11","red",3],["g9","t9","yellow",1],["t9","g0","yellow",1],["g10","t10","red",2],["t10","g1","red",2],["g11","t11","yellow",3],["t11","g2","yellow",3],["g0","g1","green",1],["g1","g2","green",1],["g2","g3","green",1],["g3","g4","green",1],["g4","g5","green",1],["g5","g6","green",1],["g6","g7","green",1],["g7","g8","green",1],["g8","g9","green",1],["g9","g10","green",1],["g10","g11","green",1],["g11","g0","green",1]]}]/*/LEVELS*/;
+// N = düğümler {id:[x,y]}, S = [a, b, renk, kat]. Katı yüksek olan ip üstte durur → sonra işlenir.
+const LEVELS=/*LEVELS*/[{"name":"İlk İlmek","tip":"Sarı ışınlar kırmızı çerçevenin altından geçiyor: önce sarıyı ör.","N":{"O":[200,220],"A0":[200,100],"A1":[320,220],"A2":[200,340],"A3":[80,220],"q0":[140,160],"q1":[260,160],"q2":[260,280],"q3":[140,280]},"S":[["O","A0","yellow",1],["O","A1","yellow",1],["O","A2","yellow",1],["O","A3","yellow",1],["q0","q1","red",2],["q1","q2","red",2],["q2","q3","red",2],["q3","q0","red",2]],"en":{"name":"First Stitch","tip":"The yellow rays run under the red frame: stitch the yellow first."}},{"name":"Bıçak Sırtı","tip":"Düz çizgiler zikzağın altında kalıyor.","N":{"Y0":[70,205],"Y1":[330,205],"G0":[70,240],"G1":[330,240],"z0":[90,178],"z1":[117.5,268],"z2":[145,178],"z3":[172.5,268],"z4":[200,178],"z5":[227.5,268],"z6":[255,178],"z7":[282.5,268],"z8":[310,178]},"S":[["Y0","Y1","yellow",1],["G0","G1","green",1],["z0","z1","red",2],["z1","z2","red",2],["z2","z3","red",2],["z3","z4","red",2],["z4","z5","red",2],["z5","z6","red",2],["z6","z7","red",2],["z7","z8","red",2]],"en":{"name":"Knife Edge","tip":"The straight lines lie under the zigzag."}},{"name":"Lale","tip":"Yeşilin üç katı var: önce sap, sonra sol yaprak, en son sağ yaprak.","N":{"B":[200,250],"cl":[150,205],"tl":[146,132],"v1":[174,168],"tm":[200,108],"v2":[226,168],"tr":[254,132],"cr":[250,205],"I":[200,225],"p1":[168,92],"p2":[232,92],"s1":[200,300],"s2":[200,384],"Lb":[230,374],"Lm":[170,334],"Ln":[186,322],"Lt":[138,268],"Rb":[170,374],"Rm":[230,334],"Rn":[214,322],"Rt":[262,268]},"S":[["B","cl","red",2],["cl","tl","red",2],["tl","v1","red",2],["v1","tm","red",2],["tm","v2","red",2],["v2","tr","red",2],["tr","cr","red",2],["cr","B","red",2],["I","p1","yellow",1],["I","p2","yellow",1],["B","s1","green",1],["s1","s2","green",1],["Lb","Lm","green",2],["Lm","Lt","green",2],["Lb","Ln","green",2],["Ln","Lt","green",2],["Rb","Rm","green",3],["Rm","Rt","green",3],["Rb","Rn","green",3],["Rn","Rt","green",3]],"en":{"name":"Tulip","tip":"Green has three layers: stem first, then the left leaf, the right leaf last."}},{"name":"Karanfil Oyası","tip":"Sıra: sarı ışınlar → kırmızı taç → yeşil çanak bandı.","N":{"C":[200,150],"B":[200,200],"z0":[128.6,124],"z1":[163.6,115.7],"z2":[169.9,80.2],"z3":[200,100],"z4":[230.1,80.2],"z5":[236.4,115.7],"z6":[271.4,124],"r0":[144.9,71.4],"r1":[180.6,56],"r2":[219.4,56],"r3":[255.1,71.4],"K1":[166,180],"K2":[234,180],"S1":[198,262],"S2":[203,318],"S3":[200,378],"L1":[166,238],"L2":[158,265],"LT":[128,236],"R1":[236,293],"R2":[242,322],"RT":[274,292]},"S":[["C","r0","yellow",1],["C","r1","yellow",1],["C","r2","yellow",1],["C","r3","yellow",1],["z0","z1","red",2],["z1","z2","red",2],["z2","z3","red",2],["z3","z4","red",2],["z4","z5","red",2],["z5","z6","red",2],["z0","B","red",2],["z6","B","red",2],["K1","K2","green",3],["B","S1","green",1],["S1","S2","green",1],["S2","S3","green",1],["S1","L1","green",1],["L1","LT","green",1],["S1","L2","green",1],["L2","LT","green",1],["S2","R1","green",1],["R1","RT","green",1],["S2","R2","green",1],["R2","RT","green",1]],"en":{"name":"Carnation Oya","tip":"Order: yellow rays → red crown → green calyx band."}},{"name":"Nar","tip":"Sarı taneler iki kat: önce \"/\" yönündekiler, sonra \"\\\" yönündekiler. Kırmızı kabuk hepsinin üstünde.","N":{"o0":[285,280.2],"o1":[235.2,330],"o2":[164.8,330],"o3":[115,280.2],"o4":[115,209.8],"o5":[164.8,160],"o6":[235.2,160],"o7":[285,209.8],"c1":[172,112],"c2":[186,140],"c3":[200,104],"c4":[214,140],"c5":[228,112],"f00a":[104.6,303.6],"f00b":[258.6,149.6],"f01a":[120.8,324.2],"f01b":[279.2,165.8],"f02a":[141.4,340.4],"f02b":[295.4,186.4],"f10a":[258.6,340.4],"f10b":[104.6,186.4],"f11a":[279.2,324.2],"f11b":[120.8,165.8],"f12a":[295.4,303.6],"f12b":[141.4,149.6]},"S":[["o0","o1","red",3],["o1","o2","red",3],["o2","o3","red",3],["o3","o4","red",3],["o4","o5","red",3],["o5","o6","red",3],["o6","o7","red",3],["o7","o0","red",3],["o5","c1","red",3],["c1","c2","red",3],["c2","c3","red",3],["c3","c4","red",3],["c4","c5","red",3],["c5","o6","red",3],["f00a","f00b","yellow",1],["f01a","f01b","yellow",1],["f02a","f02b","yellow",1],["f10a","f10b","yellow",2],["f11a","f11b","yellow",2],["f12a","f12b","yellow",2]],"en":{"name":"Pomegranate","tip":"The yellow seeds come in two layers: \"/\" first, then \"\\\". The red rind sits on top."}},{"name":"Gül","tip":"Komşu yapraklar birbirinin üstüne biniyor: bir atlayarak ör.","N":{"g0":[236,190],"t0":[275,265],"g1":[225.5,215.5],"t1":[200,296],"g2":[200,226],"t2":[125,265],"g3":[174.5,215.5],"t3":[94,190],"g4":[164,190],"t4":[125,115],"g5":[174.5,164.5],"t5":[200,84],"g6":[200,154],"t6":[275,115],"g7":[225.5,164.5],"t7":[306,190],"s1":[200,336],"s2":[200,382],"l1":[160,316],"l2":[146,348],"r1":[240,316],"r2":[254,348]},"S":[["g0","t0","red",1],["t0","g2","red",1],["g1","t1","red",2],["t1","g3","red",2],["g2","t2","red",1],["t2","g4","red",1],["g3","t3","red",2],["t3","g5","red",2],["g4","t4","red",1],["t4","g6","red",1],["g5","t5","red",2],["t5","g7","red",2],["g6","t6","red",1],["t6","g0","red",1],["g7","t7","red",2],["t7","g1","red",2],["g0","g1","yellow",1],["g1","g2","yellow",1],["g2","g3","yellow",1],["g3","g4","yellow",1],["g4","g5","yellow",1],["g5","g6","yellow",1],["g6","g7","yellow",1],["g7","g0","yellow",1],["t1","s1","green",1],["s1","s2","green",1],["s1","l1","green",1],["l1","l2","green",1],["l2","s1","green",1],["s1","r1","green",1],["r1","r2","green",1],["r2","s1","green",1]],"en":{"name":"Rose","tip":"Neighbouring petals overlap: work every other petal."}},{"name":"Sekiz Köşe Yıldız","tip":"Kırmızı kare örülü: bazı kırmızı ilmekler sarının altında, bazıları üstünde. Örnekte araya boşluk bırakılan ip alttadır.","N":{"a0":[325,220],"a1":[200,345],"a2":[75,220],"a3":[200,95],"m0":[262.5,282.5],"m1":[137.5,282.5],"m2":[137.5,157.5],"m3":[262.5,157.5],"b0":[288.4,308.4],"b1":[111.6,308.4],"b2":[111.6,131.6],"b3":[288.4,131.6]},"S":[["a0","m0","red",1],["m0","a1","red",3],["a1","m1","red",1],["m1","a2","red",3],["a2","m2","red",1],["m2","a3","red",3],["a3","m3","red",1],["m3","a0","red",3],["b0","b1","yellow",2],["b1","b2","yellow",2],["b2","b3","yellow",2],["b3","b0","yellow",2]],"en":{"name":"Eight-Pointed Star","tip":"The red square is woven: some red stitches pass under the yellow, some over. In the sample, a thread broken by a gap runs underneath."}},{"name":"Selçuklu Düğümü","tip":"Dört kat var: sarı en altta, kırmızı yeşilin bir altından bir üstünden geçiyor.","N":{"TL":[86,182],"Tm":[200,182],"TR":[314,182],"BR":[314,258],"Bm":[200,258],"BL":[86,258],"VTL":[162,104],"VTR":[238,104],"VBR":[238,336],"VBL":[162,336],"C":[200,220],"y0":[126,122],"y1":[274,122],"y2":[274,318],"y3":[126,318]},"S":[["TL","Tm","red",1],["Tm","TR","red",3],["TR","BR","red",1],["BR","Bm","red",1],["Bm","BL","red",3],["BL","TL","red",1],["VTL","VTR","green",2],["VTR","VBR","green",2],["VBR","VBL","green",2],["VBL","VTL","green",2],["C","y0","yellow",0],["C","y1","yellow",0],["C","y2","yellow",0],["C","y3","yellow",0]],"en":{"name":"Seljuk Knot","tip":"Four layers: yellow at the bottom, red weaving over and under the green."}},{"name":"Yıldız Çemberi","tip":"Beş kat! Yeşil çember yıldızın kollarının bir altından bir üstünden geçiyor.","N":{"a0":[200,88],"a1":[314.3,286],"a2":[85.7,286],"b0":[200,352],"b1":[85.7,154],"b2":[314.3,154],"m0":[257.1,187],"m1":[200,286],"m2":[142.8,187],"w0":[200,122],"w1":[249,135.1],"w2":[284.9,171],"w3":[298,220],"w4":[284.9,269],"w5":[249,304.9],"w6":[200,318],"w7":[151,304.9],"w8":[115.1,269],"w9":[102,220],"w10":[115.1,171],"w11":[151,135.1]},"S":[["a0","m0","red",1],["m0","a1","red",3],["a1","m1","red",1],["m1","a2","red",3],["a2","m2","red",1],["m2","a0","red",3],["b0","b1","yellow",2],["b1","b2","yellow",2],["b2","b0","yellow",2],["w0","w1","green",0],["w1","w2","green",4],["w2","w3","green",0],["w3","w4","green",4],["w4","w5","green",0],["w5","w6","green",4],["w6","w7","green",0],["w7","w8","green",4],["w8","w9","green",0],["w9","w10","green",4],["w10","w11","green",0],["w11","w0","green",4]],"en":{"name":"Star Wreath","tip":"Five layers! The green ring weaves over and under the arms of the star."}},{"name":"Sultan Gülü","tip":"Renk sırası ile kat sırası aynı değil: kırmızı ve sarıyı dönüşümlü örmen gerekecek.","N":{"g0":[250,220],"t0":[297.6,317.6],"g1":[243.3,245],"t1":[235.7,353.3],"g2":[225,263.3],"t2":[164.3,353.3],"g3":[200,270],"t3":[102.4,317.6],"g4":[175,263.3],"t4":[66.7,255.7],"g5":[156.7,245],"t5":[66.7,184.3],"g6":[150,220],"t6":[102.4,122.4],"g7":[156.7,195],"t7":[164.3,86.7],"g8":[175,176.7],"t8":[235.7,86.7],"g9":[200,170],"t9":[297.6,122.4],"g10":[225,176.7],"t10":[333.3,184.3],"g11":[243.3,195],"t11":[333.3,255.7]},"S":[["g0","t0","red",1],["t0","g3","red",1],["g1","t1","yellow",2],["t1","g4","yellow",2],["g2","t2","red",3],["t2","g5","red",3],["g3","t3","yellow",1],["t3","g6","yellow",1],["g4","t4","red",2],["t4","g7","red",2],["g5","t5","yellow",3],["t5","g8","yellow",3],["g6","t6","red",1],["t6","g9","red",1],["g7","t7","yellow",2],["t7","g10","yellow",2],["g8","t8","red",3],["t8","g11","red",3],["g9","t9","yellow",1],["t9","g0","yellow",1],["g10","t10","red",2],["t10","g1","red",2],["g11","t11","yellow",3],["t11","g2","yellow",3],["g0","g1","green",1],["g1","g2","green",1],["g2","g3","green",1],["g3","g4","green",1],["g4","g5","green",1],["g5","g6","green",1],["g6","g7","green",1],["g7","g8","green",1],["g8","g9","green",1],["g9","g10","green",1],["g10","g11","green",1],["g11","g0","green",1]],"en":{"name":"Sultan's Rose","tip":"Colour order and layer order differ: you will have to alternate red and yellow."}}]/*/LEVELS*/;
 LEVELS.forEach((l,i)=>l.no=i+1);
 
-const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
-const hoop=$('hoop'),G={g:$('guides'),t:$('threads'),d:$('drag'),n:$('nodes'),nd:$('needle')};
-let L,segMap,placed,sel,cap,drag=null,pending=null,li=0;
-try{li=Math.min(+localStorage.getItem('oya.lvl')||0,LEVELS.length-1)}catch(e){}
+// ---------- Dil ----------
+const T={
+ tr:{pattern:'Desen',undo:'Sök',reset:'Yeniden',undoA:'Son ilmeği sök',resetA:'Bütün ilmekleri sök',hint:'• Makara seç, iğneyi düğümden düğüme çek •',
+  book:'Desen defteri',order:'Örme sırası',close:'Kapat',zoomA:'Örneği ve örme sırasını göster',ttlA:'Desen defterini aç',
+  c_red:'kırmızı',c_green:'yeşil',c_yellow:'sarı',stitches:n=>`${n} ilmek`,layers:n=>`${n} kat`,
+  stepAll:'Bitmiş hali',step:(i,n)=>`${i}. adım / ${n}`,prev:'Önceki adım',next:'Sonraki adım',
+  allNote:'Araya boşluk bırakılan ip, üstten geçen ipin altındadır. Hangi ilmeği önce atacağını görmek için okla adım adım ilerle.',
+  stepNote:p=>`Bu adımda ${p} atılır. Soluk görünenler önceki adımlarda atıldı, kesikli çizgiler sonraki adımlarda gelecek.`,and:' ve ',
+  needSpool:'Önce alttan bir makara seç.',empty:'Bu makarada ip kalmadı. Sök ile geri alabilirsin.',follow:'İğneyi kesikli çizgi boyunca çek.',already:'Bu ilmek zaten atılmış.',
+  knot:'Düğüm oldu! Bu ilmek üstteki ipin altında kalmalıydı. Önce alttakileri işle.',wrong:c=>`Bu ilmek ${c} olmalı. Örneğe bak.`,nothing:'Sökülecek ilmek yok.',
+  done:n=>`${n} bitti!`,doneP:'Oya tamamlandı, eline sağlık.',lastP:'Desen defterinin son sayfasıydı. Yeni desenler yolda.',nextB:'Sonraki desen',firstB:'Defterin başına dön',
+  share:'Paylaş',shareA:'Oyanı paylaş',shareTitle:'Oyanı paylaş',shareHint:'Resmi kaydetmek için üzerine uzun bas (bilgisayarda sağ tık → Resmi farklı kaydet).',copy:'Yazıyı kopyala',copied:'Kopyalandı',copyFail:'Kopyalanamadı',
+  shareText:(n,k)=>`İğne Oyası'nda "${n}" desenini ${k} ilmekle işledim.`,pic:(no,k)=>`Desen ${no} · ${k} ilmek · İğne Oyası`,
+  spoolA:(c,n)=>`${c} makara, ${n} ip kaldı`,mute:'Sesi kapat',unmute:'Sesi aç',hoopA:'Kasnak'},
+ en:{pattern:'Pattern',undo:'Unpick',reset:'Restart',undoA:'Unpick the last stitch',resetA:'Unpick all stitches',hint:'• Pick a spool, pull the needle knot to knot •',
+  book:'Pattern book',order:'Stitch order',close:'Close',zoomA:'Show the sample and stitch order',ttlA:'Open the pattern book',
+  c_red:'red',c_green:'green',c_yellow:'yellow',stitches:n=>`${n} stitches`,layers:n=>`${n} layers`,
+  stepAll:'Finished piece',step:(i,n)=>`Step ${i} of ${n}`,prev:'Previous step',next:'Next step',
+  allNote:'A thread broken by a gap runs under the thread that crosses it. Use the arrows to see which stitches come first.',
+  stepNote:p=>`This step: ${p}. Faded threads were stitched in earlier steps; dashed lines come later.`,and:' and ',
+  needSpool:'Pick a spool from the tray first.',empty:'This spool is empty. Unpick to get thread back.',follow:'Pull the needle along a dashed line.',already:'That stitch is already done.',
+  knot:'Knotted! This stitch should lie under that thread. Work the lower ones first.',wrong:c=>`This stitch should be ${c}. Check the sample.`,nothing:'Nothing to unpick.',
+  done:n=>`${n} complete!`,doneP:'Your oya is finished. Beautiful work.',lastP:'That was the last page of the pattern book. More patterns are on the way.',nextB:'Next pattern',firstB:'Back to page one',
+  share:'Share',shareA:'Share your oya',shareTitle:'Share your oya',shareHint:'Long-press the picture to save it (on a computer: right-click → Save image as).',copy:'Copy text',copied:'Copied',copyFail:'Could not copy',
+  shareText:(n,k)=>`I stitched the "${n}" pattern in ${k} stitches in İğne Oyası, a Turkish needle-lace puzzle.`,pic:(no,k)=>`Pattern ${no} · ${k} stitches · İğne Oyası`,
+  spoolA:(c,n)=>`${c} spool, ${n} left`,mute:'Mute',unmute:'Unmute',hoopA:'Embroidery hoop'}};
+let lang='';try{lang=localStorage.getItem('oya.lang')||''}catch(e){}
+if(lang!=='tr'&&lang!=='en')lang=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';
+const t=(k,...a)=>{const v=T[lang][k];return typeof v==='function'?v(...a):v};
+const nm=l=>lang==='en'?l.en.name:l.name, tp=l=>lang==='en'?l.en.tip:l.tip;
 
+// ---------- Ses (dosyasız, Web Audio ile) ----------
+let AC=null,NB=null,muted=false;try{muted=localStorage.getItem('oya.mute')==='1'}catch(e){}
+function ac(){if(muted)return null;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate;NB=AC.createBuffer(1,n,n);const d=NB.getChannelData(0);for(let i=0;i<n;i++)d[i]=Math.random()*2-1}if(AC.state==='suspended')AC.resume()}catch(e){return null}return AC}
+function env(g,t0,a,pk,dur){g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(pk,t0+a);g.gain.exponentialRampToValueAtTime(.0001,t0+dur)}
+function noise(dur,type,f0,f1,q,vol,delay=0){const a=ac();if(!a)return;const t0=a.currentTime+delay,s=a.createBufferSource();s.buffer=NB;const f=a.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t0);f.frequency.exponentialRampToValueAtTime(f1,t0+dur);const g=a.createGain();env(g,t0,.006,vol,dur);s.connect(f).connect(g).connect(a.destination);s.start(t0,Math.random()*.5);s.stop(t0+dur+.05)}
+function tone(f0,f1,dur,type,vol,delay=0){const a=ac();if(!a)return;const t0=a.currentTime+delay,o=a.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+dur);const g=a.createGain();env(g,t0,.004,vol,dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
+const SFX={
+ spool:()=>{tone(300,150,.11,'sine',.32);noise(.05,'bandpass',1600,800,4,.3)},          // makara tablaya "tok"
+ tick:()=>{noise(.025,'highpass',5000,7000,1,.12)},                                       // iğne düğüme değer
+ stitch:()=>{noise(.22,'bandpass',3400,650,1.1,.2);tone(1100,700,.04,'triangle',.07,.19)}, // ip bezden çekilir
+ knot:()=>{tone(130,70,.22,'sine',.42);noise(.12,'lowpass',700,200,1,.22)},               // düğüm
+ undo:()=>{noise(.16,'bandpass',650,2800,1.1,.17)},                                       // sökme
+ ui:()=>{tone(560,440,.06,'sine',.13)},
+ win:()=>{[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,f*1.001,.7,'triangle',.16,i*.13))}};
+
+// ---------- Geometri ----------
 const key=(a,b)=>a<b?a+'|'+b:b+'|'+a;
-function cross(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])}
-function inter(s,t){
+const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);
+function inter(N,s,t){
  if(s[0]===t[0]||s[0]===t[1]||s[1]===t[0]||s[1]===t[1])return false;
- const p1=L.N[s[0]],p2=L.N[s[1]],p3=L.N[t[0]],p4=L.N[t[1]];
- const d1=cross(p3,p4,p1),d2=cross(p3,p4,p2),d3=cross(p1,p2,p3),d4=cross(p1,p2,p4);
+ const p1=N[s[0]],p2=N[s[1]],p3=N[t[0]],p4=N[t[1]],d1=cr(p3,p4,p1),d2=cr(p3,p4,p2),d3=cr(p1,p2,p3),d4=cr(p1,p2,p4);
  return ((d1>0)!==(d2>0))&&((d3>0)!==(d4>0))&&d1&&d2&&d3&&d4;
 }
+function ipt(N,s,t){const [x1,y1]=N[s[0]],[x2,y2]=N[s[1]],[x3,y3]=N[t[0]],[x4,y4]=N[t[1]],d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4),u=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/d;return [x1+u*(x2-x1),y1+u*(y2-y1)]}
+function box(pad,lv){const v=Object.values(lv.N),xs=v.map(p=>p[0]),ys=v.map(p=>p[1]),x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad,m=Math.max(w,h);return [x0-(m-w)/2,y0-(m-h)/2,m,m].join(' ')}
+
+// ---------- Çizim ----------
+const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+function stitch(p,a,b,c,w=1){const [x1,y1]=a,[x2,y2]=b,C=COL[c];
+ el('line',{x1,y1,x2,y2,stroke:C.d,'stroke-width':7.5*w,'stroke-linecap':'round',filter:'url(#sh)'},p);
+ el('line',{x1,y1,x2,y2,stroke:C.c,'stroke-width':6*w,'stroke-linecap':'round'},p);
+ el('line',{x1,y1,x2,y2,stroke:C.l,'stroke-width':2*w,'stroke-linecap':'round','stroke-dasharray':(4*w)+' '+(4*w),opacity:.9},p)}
+// Üstteki ipin altına bez renginde kısa bir "boşluk" çizer: alttaki ip kesik görünür
+function halo(p,N,top,under,w,fab){const P=ipt(N,top,under),A=N[top[0]],B=N[top[1]],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,r=12*w;
+ el('line',{x1:P[0]-ux*r,y1:P[1]-uy*r,x2:P[0]+ux*r,y2:P[1]+uy*r,'stroke-width':13*w,style:'stroke:'+fab},p)}
+// list: alttan üste [{s,a,b,c,op,k}]
+function drawSet(p,N,list,w,fab){list.forEach((it,j)=>{const g=el('g',{},p);if(it.op<1)g.setAttribute('opacity',it.op);if(it.k)g.setAttribute('data-k',it.k);
+ for(let i=0;i<j;i++)if(inter(N,it.s,list[i].s))halo(g,N,it.s,list[i].s,w,fab);stitch(g,N[it.a],N[it.b],it.c,w)})}
+const target=lv=>[...lv.S].sort((a,b)=>a[3]-b[3]).map(s=>({s,a:s[0],b:s[1],c:s[2]}));
+const layersOf=lv=>[...new Set(lv.S.map(s=>s[3]))].sort((a,b)=>a-b);
+
+// ---------- Durum ----------
+const hoop=$('hoop'),G={g:$('guides'),t:$('threads'),d:$('drag'),n:$('nodes'),nd:$('needle')};
+let L,segMap,placed,sel,cap,drag=null,pending=null,li=0,step=0,done=new Set();
+try{li=Math.min(+localStorage.getItem('oya.lvl')||0,LEVELS.length-1);done=new Set(JSON.parse(localStorage.getItem('oya.done')||'[]'))}catch(e){}
+const left=c=>cap[c]-placed.filter(p=>p.c===c).length;
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 
 function load(i){
- li=i;L=LEVELS[i];try{localStorage.setItem('oya.lvl',i)}catch(e){}
+ li=i;L=LEVELS[i];save('oya.lvl',i);
  segMap={};L.S.forEach(s=>segMap[key(s[0],s[1])]=s);
  cap={};ORDER.forEach(c=>cap[c]=L.S.filter(s=>s[2]===c).length);
  placed=[];sel=null;pending=null;
- $('lvlNo').textContent='Bölüm '+L.no;$('lvlName').textContent=L.name;
- $('win').classList.remove('on');
- preview();render();toast(L.tip,3800);
+ $('win').classList.remove('on');$('shr').classList.remove('on');
+ header();preview();render();toast(tp(L),4200);
 }
-const left=c=>cap[c]-placed.filter(p=>p.c===c).length;
-
-function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
-function stitch(parent,a,b,c,w=1){
- const [x1,y1]=a,[x2,y2]=b,C=COL[c];
- el('line',{x1,y1,x2,y2,stroke:C.d,'stroke-width':7.5*w,'stroke-linecap':'round',filter:'url(#sh)'},parent);
- el('line',{x1,y1,x2,y2,stroke:C.c,'stroke-width':6*w,'stroke-linecap':'round'},parent);
- el('line',{x1,y1,x2,y2,stroke:C.l,'stroke-width':2*w,'stroke-linecap':'round','stroke-dasharray':(4*w)+' '+(4*w),opacity:.9},parent);
-}
-
-function box(pad){
- const xs=Object.values(L.N).map(p=>p[0]),ys=Object.values(L.N).map(p=>p[1]);
- const x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad,m=Math.max(w,h);
- return [x0-(m-w)/2,y0-(m-h)/2,m,m].join(' ');
-}
-function preview(){
- const pv=$('pv');pv.innerHTML='';pv.setAttribute('viewBox',box(18));
- [...L.S].sort((a,b)=>a[3]-b[3]).forEach(s=>stitch(pv,L.N[s[0]],L.N[s[1]],s[2],1.6));
-}
-function ipt(s,t){
- const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]],[x3,y3]=L.N[t[0]],[x4,y4]=L.N[t[1]];
- const d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4),u=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/d;
- return [x1+u*(x2-x1),y1+u*(y2-y1)];
-}
-// Büyük önizleme: katman katman kur, kesişimleri halka ile göster
-let zMax=Infinity;
-function zoomDraw(){
- const zv=$('zv');zv.innerHTML='';zv.setAttribute('viewBox',box(14));
- const vis=L.S.filter(s=>s[3]<=zMax).sort((a,b)=>a[3]-b[3]);
- L.S.filter(s=>s[3]>zMax).forEach(s=>{const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]];
-  el('line',{x1,y1,x2,y2,stroke:'#a88a66','stroke-width':1.4,'stroke-dasharray':'5 5'},zv)});
- vis.forEach(s=>stitch(zv,L.N[s[0]],L.N[s[1]],s[2]));
- for(let i=0;i<vis.length;i++)for(let j=i+1;j<vis.length;j++)if(inter(vis[i],vis[j])){
-  const [cx,cy]=ipt(vis[i],vis[j]);
-  el('circle',{cx,cy,r:10,fill:'none',stroke:'#fff','stroke-width':3.5,opacity:.95},zv);
-  el('circle',{cx,cy,r:10,fill:'none',stroke:'#5a3d28','stroke-width':1.2},zv);
- }
- for(const id in L.N){const [cx,cy]=L.N[id];el('circle',{cx,cy,r:4,class:'node'},zv)}
- const layers=[...new Set(L.S.map(s=>s[3]))].sort((a,b)=>a-b);
- $('zl').innerHTML=layers.map((ly,i)=>{const cs=[...new Set(L.S.filter(s=>s[3]===ly).map(s=>s[2]))];
-  return `<button data-l="${ly}" class="${zMax===ly?'on':''}">${cs.map(c=>`<i style="background:${COL[c].c}"></i>`).join('')}${i+1}. kat</button>`}).join('')
-  +`<button data-l="all" class="${zMax===Infinity?'on':''}">Hepsi</button>`;
-}
-$('pvb').onclick=()=>{zMax=Infinity;zoomDraw();$('zoom').classList.add('on')};
-$('zl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zMax=b.dataset.l==='all'?Infinity:+b.dataset.l;zoomDraw()});
-$('zx').onclick=()=>$('zoom').classList.remove('on');
-$('zoom').addEventListener('click',e=>{if(e.target.id==='zoom')$('zoom').classList.remove('on')});
-
-// Tam ekran
-const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
-$('fs').onclick=async()=>{
- const d=document,r=d.documentElement;
- try{
-  if(fsOn())await (d.exitFullscreen||d.webkitExitFullscreen).call(d);
-  else{const f=r.requestFullscreen||r.webkitRequestFullscreen;if(!f)throw 0;await f.call(r)}
- }catch(e){toast('Bu tarayıcı tam ekranı desteklemiyor.')}
-};
-const fsIcon=()=>{$('fsI').innerHTML=fsOn()?'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>':'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';$('fs').setAttribute('aria-label',fsOn()?'Tam ekrandan çık':'Tam ekran')};
-document.addEventListener('fullscreenchange',fsIcon);document.addEventListener('webkitfullscreenchange',fsIcon);
+function header(){$('lvlNo').textContent=t('pattern')+' '+L.no;$('lvlName').textContent=nm(L)}
+function preview(){const pv=$('pv');pv.innerHTML='';pv.setAttribute('viewBox',box(18,L));drawSet(pv,L.N,target(L),1.6,'var(--pvbg)')}
 
 function render(){
  G.g.innerHTML='';G.t.innerHTML='';G.n.innerHTML='';G.nd.innerHTML='';
- const done=new Set(placed.map(p=>key(p.s[0],p.s[1])));
- L.S.forEach(s=>{if(done.has(key(s[0],s[1])))return;const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]];
+ const dn=new Set(placed.map(p=>key(p.s[0],p.s[1])));
+ L.S.forEach(s=>{if(dn.has(key(s[0],s[1])))return;const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]];
   el('line',{x1,y1,x2,y2,stroke:'#a88a66','stroke-width':1.6,'stroke-dasharray':'5 5','stroke-linecap':'round'},G.g)});
- placed.forEach(p=>{const g=el('g',{'data-k':key(p.s[0],p.s[1])},G.t);stitch(g,L.N[p.from],L.N[p.to],p.c);
-  if(p.c!==p.s[2]){const m=[(L.N[p.from][0]+L.N[p.to][0])/2,(L.N[p.from][1]+L.N[p.to][1])/2];el('circle',{cx:m[0],cy:m[1],r:7,fill:'#fff',stroke:'#c8383a','stroke-width':2},g);el('text',{x:m[0],y:m[1]+4,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#c8383a'},g).textContent='!'}});
- for(const id in L.N){const [cx,cy]=L.N[id];el('circle',{cx,cy,r:6.5,class:'node'+(pending===id?' hot':''),'data-id':id},G.n)}
- const last=placed[placed.length-1];
- if(last){const [x,y]=L.N[last.to];needle(x,y)}
+ drawSet(G.t,L.N,placed.map(p=>({s:p.s,a:p.from,b:p.to,c:p.c,k:key(p.s[0],p.s[1])})),1,'#f2eadb');
+ placed.forEach(p=>{if(p.c===p.s[2])return;const A=L.N[p.from],B=L.N[p.to],m=[(A[0]+B[0])/2,(A[1]+B[1])/2];
+  el('circle',{cx:m[0],cy:m[1],r:7,fill:'#fff',stroke:'#c8383a','stroke-width':2},G.t);el('text',{x:m[0],y:m[1]+4,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#c8383a'},G.t).textContent='!'});
+ for(const id in L.N){const [cx,cy]=L.N[id],c=el('circle',{cx,cy,r:6.5,class:'node'},G.n);if(pending===id)c.setAttribute('filter','url(#glow)')}
+ const last=placed[placed.length-1];if(last){const [x,y]=L.N[last.to];needle(x,y)}
  tray();
 }
 function needle(x,y){
@@ -255,52 +310,48 @@ function needle(x,y){
  if(sel)el('path',{d:'M0 80 C 18 100, -10 120, 22 140',stroke:COL[sel].c,'stroke-width':2.6,fill:'none','stroke-linecap':'round'},g);
 }
 
+// ---------- Makaralar ----------
+function spoolSVG(c){const C=COL[c];
+ return `<svg viewBox="0 0 84 104" aria-hidden="true"><defs>
+ <pattern id="tw-${c}" width="4" height="3.2" patternUnits="userSpaceOnUse"><rect width="4" height="3.2" fill="${C.c}"/><path d="M-1 3.4L4.5-.4" stroke="${C.l}" stroke-width="1.2" opacity=".75"/><path d="M1 3.6L5.6 .2" stroke="${C.d}" stroke-width=".5" opacity=".5"/><path d="M0 3.1H4" stroke="${C.d}" stroke-width=".7" opacity=".7"/></pattern>
+ <linearGradient id="cy-${c}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
+ <linearGradient id="wd-${c}" x1="0" x2="1"><stop offset="0" stop-color="#a87443"/><stop offset=".4" stop-color="#ecc996"/><stop offset="1" stop-color="#9c6a3c"/></linearGradient></defs>
+ <ellipse cx="42" cy="92" rx="36" ry="9" fill="#7d5430"/><rect x="6" y="83" width="72" height="9" fill="url(#wd-${c})"/><ellipse cx="42" cy="83" rx="36" ry="9" fill="#e3bd8b"/>
+ <path d="M13 24H71V84Q42 89 13 84Z" fill="url(#tw-${c})"/><path d="M13 24H71V84Q42 89 13 84Z" fill="url(#cy-${c})"/>
+ <path d="M71 44q9 7 5 19q-2 6 2 11" stroke="${C.c}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M71 44q9 7 5 19" stroke="${C.l}" stroke-width=".6" fill="none" opacity=".8"/>
+ <rect x="6" y="15" width="72" height="9" fill="url(#wd-${c})"/><ellipse cx="42" cy="24" rx="36" ry="3" fill="#000" opacity=".18"/>
+ <ellipse cx="42" cy="15" rx="36" ry="9" fill="#ecca9a"/><ellipse cx="42" cy="15" rx="28" ry="6.5" fill="none" stroke="#c99a68" stroke-width=".8"/>
+ <ellipse cx="42" cy="15" rx="8" ry="2.8" fill="#5c3a1f"/></svg>`}
 function tray(){
- const t=$('tray');
- t.innerHTML=ORDER.filter(c=>cap[c]>0).map(c=>{const C=COL[c],n=left(c);
-  let wr='';for(let i=0;i<9;i++)wr+=`<path d="M16 ${26+i*5.4} Q39 ${23+i*5.4} 62 ${26+i*5.4}" stroke="${i%2?C.d:C.l}" stroke-width="1.4" fill="none" opacity=".75"/>`;
-  return `<button class="sp${sel===c?' sel':''}${n<=0?' empty':''}" data-c="${c}" aria-label="${C.ad} makara, ${n} ip kaldı" aria-pressed="${sel===c}">
-  <svg viewBox="0 0 78 96"><ellipse cx="39" cy="84" rx="32" ry="8" fill="#a8794a"/><rect x="7" y="76" width="64" height="8" fill="#c99a68"/><ellipse cx="39" cy="76" rx="32" ry="8" fill="#e3bc8a"/>
-  <rect x="14" y="20" width="50" height="56" fill="${C.c}"/>${wr}
-  <ellipse cx="39" cy="20" rx="32" ry="8" fill="#e8c495"/><ellipse cx="39" cy="20" rx="7" ry="2.4" fill="#8a5c33"/></svg>
-  <span class="n">${n}</span></button>`}).join('')+'<div class="hint">• Makara seç, sonra iğneyi noktadan noktaya sürükle •</div>';
+ $('spools').innerHTML=ORDER.filter(c=>cap[c]>0).map(c=>{const n=left(c);
+  return `<button class="sp${sel===c?' sel':''}${n<=0?' empty':''}" data-c="${c}" aria-label="${t('spoolA',t('c_'+c),n)}" aria-pressed="${sel===c}">${spoolSVG(c)}<span class="n">${n}</span></button>`}).join('');
 }
-$('tray').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b)return;const c=b.dataset.c;
- if(left(c)<=0){toast(`${COL[c].ad[0].toUpperCase()+COL[c].ad.slice(1)} ip bitti — Sök ile geri al.`);return}
- sel=sel===c?null:c;render()});
+$('spools').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b)return;const c=b.dataset.c;
+ if(left(c)<=0){toast(t('empty'));return}SFX.spool();sel=sel===c?null:c;render()});
 
-let tt;function toast(m,ms=2200){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
+let tt;function toast(m,ms=2400){const x=$('toast');x.textContent=m;x.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>x.classList.remove('on'),ms)}
 function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
 
+// ---------- İğne ----------
 function pt(e){const p=hoop.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(hoop.getScreenCTM().inverse())}
 function near(p){let best=null,bd=20*20;for(const id in L.N){const [x,y]=L.N[id],d=(x-p.x)**2+(y-p.y)**2;if(d<bd){bd=d;best=id}}return best}
-
 function attempt(a,b){
  const k=key(a,b),s=segMap[k];
- if(!s){toast('Kesikli çizgiyi takip et.');shake();return}
- if(placed.some(p=>key(p.s[0],p.s[1])===k)){toast('Burası zaten işlendi.');return}
- if(left(sel)<=0){toast('Bu makarada ip kalmadı — Sök ile geri al.');shake();return}
- const block=placed.find(p=>inter(s,p.s)&&s[3]<p.s[3]);
- if(block){toast('Düğüm! Bu ip, üstte duran bir ipin altından geçmeli. Önce içtekileri ör.',3200);shake();
-  const g=G.t.querySelector(`[data-k="${key(block.s[0],block.s[1])}"]`);if(g){g.animate?.([{opacity:1},{opacity:.2},{opacity:1},{opacity:.2},{opacity:1}],{duration:900})}return}
- placed.push({s,from:a,to:b,c:sel});
- if(sel!==s[2])toast(`Bu çizgi ${COL[s[2]].ad} olmalı. Önizlemeye bak.`);
+ if(!s){toast(t('follow'));shake();return}
+ if(placed.some(p=>key(p.s[0],p.s[1])===k)){toast(t('already'));return}
+ if(left(sel)<=0){toast(t('empty'));shake();return}
+ const block=placed.find(p=>inter(L.N,s,p.s)&&s[3]<p.s[3]);
+ if(block){SFX.knot();toast(t('knot'),3400);shake();const g=G.t.querySelector(`[data-k="${key(block.s[0],block.s[1])}"]`);g&&g.animate&&g.animate([{opacity:1},{opacity:.2},{opacity:1},{opacity:.2},{opacity:1}],{duration:900});return}
+ placed.push({s,from:a,to:b,c:sel});SFX.stitch();
+ if(sel!==s[2])toast(t('wrong',t('c_'+s[2])));
+ if(left(sel)<=0)sel=null;
  render();
- if(left(sel)<=0)sel=null,render();
  if(placed.length===L.S.length&&placed.every(p=>p.c===p.s[2]))setTimeout(win,350);
 }
-function win(){
- const last=li===LEVELS.length-1;
- $('winT').textContent=L.name+' tamam!';
- $('winP').textContent=last?'Şimdilik tüm bölümler bu kadar. Yenileri birlikte tasarlayalım.':'Tek düğüm atmadan işledin.';
- $('next').textContent=last?'Baştan oyna':'Sonraki bölüm';
- $('win').classList.add('on');
-}
-$('next').onclick=()=>load(li===LEVELS.length-1?0:li+1);
-
 hoop.addEventListener('pointerdown',e=>{
- const id=near(pt(e));if(!id)return;
- if(!sel){toast('Önce alttan bir makara seç.');return}
+ ac();const id=near(pt(e));if(!id)return;
+ if(!sel){toast(t('needSpool'));return}
+ SFX.tick();
  if(pending&&pending!==id){const a=pending;pending=null;attempt(a,id);return}
  drag={from:id};hoop.setPointerCapture(e.pointerId);
 });
@@ -314,12 +365,100 @@ hoop.addEventListener('pointerup',e=>{
  if(to&&to!==from)attempt(from,to);else{pending=from;render()}
 });
 hoop.addEventListener('pointercancel',()=>{drag=null;G.d.innerHTML=''});
+$('undo').onclick=()=>{if(!placed.length){toast(t('nothing'));return}SFX.undo();placed.pop();pending=null;$('shr').classList.remove('on');render()};
+$('reset').onclick=()=>{SFX.undo();load(li)};
 
-$('undo').onclick=()=>{if(!placed.length){toast('Sökülecek ilmek yok.');return}placed.pop();pending=null;render()};
-$('reset').onclick=()=>load(li);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zoom').classList.remove('on');if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('undo').click()}});
+// ---------- Bitiş ----------
+function win(){
+ done.add(li);save('oya.done',JSON.stringify([...done]));SFX.win();
+ $('shr').classList.add('on');
+ const last=li===LEVELS.length-1;
+ $('winT').textContent=t('done',nm(L));$('winP').textContent=last?t('lastP'):t('doneP');
+ $('next').textContent=last?t('firstB'):t('nextB');$('win').classList.add('on');
+}
+$('next').onclick=()=>{SFX.ui();load(li===LEVELS.length-1?0:li+1)};
+$('winShare').onclick=()=>{$('win').classList.remove('on');$('shr').click()};
 
-load(li);
+// ---------- Örme sırası ----------
+function orderDraw(){
+ const zv=$('zv'),Ls=layersOf(L),n=Ls.length,all=step>=n,cur=Ls[step];
+ zv.innerHTML='';zv.setAttribute('viewBox',box(14,L));
+ if(!all)L.S.filter(s=>s[3]>cur).forEach(s=>{const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]];el('line',{x1,y1,x2,y2,stroke:'#a88a66','stroke-width':1.4,'stroke-dasharray':'5 5'},zv)});
+ drawSet(zv,L.N,target(L).filter(it=>all||it.s[3]<=cur).map(it=>({...it,op:all||it.s[3]===cur?1:.28})),1,'var(--zbg)');
+ for(const id in L.N){const [cx,cy]=L.N[id];el('circle',{cx,cy,r:4,class:'node'},zv)}
+ $('zs').textContent=all?t('stepAll'):t('step',step+1,n);
+ $('zp').disabled=step===0;$('zn').disabled=all;
+ const note=$('znote');
+ if(all)note.textContent=t('allNote');
+ else{const cnt={};L.S.filter(s=>s[3]===cur).forEach(s=>cnt[s[2]]=(cnt[s[2]]||0)+1);
+  const parts=ORDER.filter(c=>cnt[c]).map(c=>`<i style="background:${COL[c].c}"></i>${cnt[c]} ${t('c_'+c)} ${lang==='tr'?'ilmek':(cnt[c]>1?'stitches':'stitch')}`).join(t('and'));
+  note.innerHTML=t('stepNote',parts)}
+}
+$('pvb').onclick=()=>{SFX.ui();step=layersOf(L).length;orderDraw();$('zoom').classList.add('on')};
+$('zp').onclick=()=>{if(step>0){step--;SFX.tick();orderDraw()}};
+$('zn').onclick=()=>{if(step<layersOf(L).length){step++;SFX.tick();orderDraw()}};
+
+// ---------- Desen defteri ----------
+function menu(){
+ const g=$('mg');g.innerHTML='';
+ LEVELS.forEach((lv,i)=>{
+  const b=document.createElement('button');b.dataset.i=i;if(i===li)b.className='cur';
+  if(done.has(i)){const ok=document.createElement('span');ok.className='ok';ok.textContent='✓';b.appendChild(ok)}
+  const s=el('svg',{viewBox:box(20,lv)},b);drawSet(s,lv.N,target(lv),1.4,'var(--thumb)');
+  const a=document.createElement('span');a.textContent=`${i+1}. ${nm(lv)}`;b.appendChild(a);
+  const m=document.createElement('small');m.textContent=`${t('stitches',lv.S.length)} · ${t('layers',layersOf(lv).length)}`;b.appendChild(m);
+  g.appendChild(b)});
+ document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ $('menu').classList.add('on');
+}
+$('ttl').onclick=()=>{SFX.ui();menu()};
+$('mg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('menu').classList.remove('on');SFX.ui();load(+b.dataset.i)}});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;save('oya.lang',lang);SFX.ui();applyLang();menu()});
+
+// ---------- Paylaş ----------
+async function picture(){
+ const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ x.fillStyle='#e7dcc8';x.fillRect(0,0,W,H);
+ const cl=hoop.cloneNode(true);cl.setAttribute('xmlns',NS);cl.setAttribute('width',1000);cl.setAttribute('height',1100);
+ cl.querySelector('#needle').innerHTML='';cl.querySelector('#drag').innerHTML='';
+ cl.querySelectorAll('.node').forEach(n=>{n.setAttribute('fill','url(#gold)');n.setAttribute('stroke','#8a6a1f');n.setAttribute('stroke-width','1.2')});
+ const img=new Image();
+ await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))});
+ x.drawImage(img,40,140,1000,1100);x.fillStyle='#5a3d28';x.textAlign='center';
+ x.font='700 68px Alegreya, Georgia, serif';x.fillText(nm(L),W/2,105);
+ x.font='500 36px "Alegreya Sans", sans-serif';x.fillText(t('pic',L.no,L.S.length),W/2,1300);
+ return cv;
+}
+const shareText=()=>t('shareText',nm(L),L.S.length);
+$('shr').onclick=async()=>{
+ SFX.ui();let cv=null;try{cv=await picture()}catch(e){}
+ if(cv){try{const blob=await new Promise(r=>cv.toBlob(r,'image/png')),file=new File([blob],'igne-oyasi.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],text:shareText()});return}}catch(e){if(e&&e.name==='AbortError')return}}
+ let src='';try{src=cv?cv.toDataURL('image/png'):''}catch(e){}
+ $('shImg').src=src;$('shImg').style.display=src?'block':'none';$('shImg').alt=nm(L);
+ $('shT').textContent=shareText();$('share').classList.add('on');
+};
+$('shCopy').onclick=async()=>{const b=$('shCopy');try{await navigator.clipboard.writeText(shareText());b.textContent=t('copied')}catch(e){b.textContent=t('copyFail')}setTimeout(()=>b.textContent=t('copy'),1600)};
+
+// ---------- Pencereler, ses düğmesi, dil ----------
+const closeAll=()=>document.querySelectorAll('.dlg').forEach(d=>{if(d.id!=='win')d.classList.remove('on')});
+document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='win')d.classList.remove('on')}));
+['zx','mx','shx'].forEach(id=>$(id).onclick=closeAll);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('undo').click()}});
+function sndIcon(){$('sndI').innerHTML='<path d="M4 9h4l5-4v14l-5-4H4z"/>'+(muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>');$('snd').setAttribute('aria-label',muted?t('unmute'):t('mute'))}
+$('snd').onclick=()=>{muted=!muted;save('oya.mute',muted?'1':'0');if(muted&&AC)AC.suspend();else SFX.ui();sndIcon()};
+function applyLang(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
+ $('hint').textContent=t('hint');
+ $('undo').setAttribute('aria-label',t('undoA'));$('reset').setAttribute('aria-label',t('resetA'));
+ $('pvb').setAttribute('aria-label',t('zoomA'));$('ttl').setAttribute('aria-label',t('ttlA'));
+ $('shr').setAttribute('aria-label',t('shareA'));hoop.setAttribute('aria-label',t('hoopA'));
+ ['zx','mx','shx'].forEach(id=>$(id).setAttribute('aria-label',t('close')));
+ $('zp').setAttribute('aria-label',t('prev'));$('zn').setAttribute('aria-label',t('next'));
+ sndIcon();if(L){header();tray()}
+}
+applyLang();load(li);
 }
 </script>
 </body>
