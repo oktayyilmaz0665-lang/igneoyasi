@@ -27,8 +27,13 @@ body{background:var(--bg);color:var(--ink);font:16px/1.4 "Alegreya Sans",system-
  background:repeating-linear-gradient(0deg,rgba(120,90,60,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,60,.05) 0 1px,transparent 1px 3px),var(--bg)}
 header{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;background:var(--panel);border-radius:0 0 22px 22px;box-shadow:0 4px 14px rgba(70,45,25,.18)}
 .ttl{flex:1;border:2px solid var(--woodd);border-radius:12px;padding:6px 8px;text-align:center;font-family:Alegreya,serif;outline:1px dashed rgba(141,98,57,.45);outline-offset:-6px}
+button.ttl{background:none;color:var(--ink);cursor:pointer;min-height:56px}
+button.ttl:focus-visible{outline:3px solid #c8383a;outline-offset:2px}
 .ttl small{display:block;font-size:13px;opacity:.85}.ttl b{font-size:17px;line-height:1.1;display:block}
-#pv{width:72px;height:72px;flex:none;border-radius:12px;background:light-dark(#efe5d3,#2c231b);border:1px solid var(--line)}
+#pvb{position:relative;flex:none;padding:0;border:0;background:none;cursor:zoom-in;border-radius:12px}
+#pvb:focus-visible{outline:3px solid #c8383a;outline-offset:2px}
+#pv{width:72px;height:72px;display:block;border-radius:12px;background:light-dark(#efe5d3,#2c231b);border:1px solid var(--line)}
+#pvb .mag{position:absolute;right:-5px;bottom:-5px;width:24px;height:24px;border-radius:50%;background:#fbf4e6;border:2px solid var(--wood);color:#6a4527;display:grid;place-items:center}
 .b{background:none;border:0;padding:0;font:inherit;color:var(--ink);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .b i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff8ec,#ecdcc0);border:3px solid var(--wood);box-shadow:0 2px 5px rgba(0,0,0,.25);font-style:normal;color:#6a4527}
 .b:focus-visible i{outline:3px solid #c8383a;outline-offset:2px}
@@ -36,8 +41,8 @@ header{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;backgroun
 </style>
 <div id="app">
 <header>
- <div class="ttl"><small id="lvlNo">Bölüm 1</small><b id="lvlName">İlk İlmek</b></div>
- <svg id="pv" viewBox="0 0 400 440" aria-label="Hedef desen önizlemesi"></svg>
+ <button class="ttl" id="ttl" aria-label="Bölüm seç"><small id="lvlNo">Bölüm 1</small><b id="lvlName">İlk İlmek</b></button>
+ <button id="pvb" aria-label="Hedef deseni büyüt"><svg id="pv" viewBox="0 0 400 440"></svg><span class="mag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle cx="10" cy="10" r="6.5"/><path d="M15 15l6 6M10 7v6M7 10h6"/></svg></span></button>
  <button class="b" id="undo" aria-label="Son dikişi geri al"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 7H5V3"/><path d="M5 7a8 8 0 1 1-1 7"/></svg></i>Sök</button>
  <button class="b" id="reset" aria-label="Bölümü baştan başlat"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12A8 8 0 0 1 18 6.7"/><path d="M18 2v5h-5M6 22v-5h5"/></svg></i>Baştan</button>
 </header>
@@ -51,6 +56,8 @@ header{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;backgroun
 @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 #toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:light-dark(#5a3d28,#f1e4cf);color:light-dark(#fbf5ea,#2a211a);padding:8px 14px;border-radius:12px;font-size:15px;max-width:90%;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 #toast.on{opacity:1}
+#fs{position:absolute;top:8px;right:10px;width:44px;height:44px;border-radius:50%;border:3px solid var(--wood);background:radial-gradient(circle at 40% 35%,#fff8ec,#ecdcc0);color:#6a4527;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 5px rgba(0,0,0,.25);padding:0}
+#fs:focus-visible{outline:3px solid #c8383a;outline-offset:2px}
 </style>
 <div id="stage">
 <svg id="hoop" viewBox="0 0 400 440" role="img" aria-label="Kasnak">
@@ -69,6 +76,7 @@ header{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;backgroun
  <g transform="translate(200 30)"><rect x="-26" y="-9" width="52" height="10" rx="3" fill="#b8b8b8" stroke="#777"/><rect x="-34" y="-12" width="18" height="16" rx="3" fill="#c9a24a" stroke="#7d6020"/><rect x="16" y="-12" width="18" height="16" rx="3" fill="#c9a24a" stroke="#7d6020"/></g>
  <g id="guides"></g><g id="threads"></g><g id="drag"></g><g id="nodes"></g><g id="needle"></g>
 </svg>
+<button id="fs" aria-label="Tam ekran"><svg id="fsI" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <div id="toast" role="status" aria-live="polite"></div>
 </div>
 
@@ -93,6 +101,43 @@ header{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;backgroun
 #win p{margin:0 0 16px}
 #win button{font:700 17px "Alegreya Sans",sans-serif;padding:12px 22px;border-radius:12px;border:0;background:#c8383a;color:#fff;cursor:pointer;min-height:44px}
 </style>
+<style>
+#zoom{position:absolute;inset:0;background:rgba(40,25,12,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:5}
+#zoom.on{display:flex}
+#zoom .card{background:var(--panel);border-radius:18px;padding:14px;width:100%;max-width:430px;max-height:100%;overflow:auto;border:2px solid var(--wood);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.zh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.zh b{font:700 20px Alegreya,serif}
+#zx{width:44px;height:44px;border-radius:50%;border:2px solid var(--wood);background:none;color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
+#zv{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:light-dark(#f2eadb,#2c231b);border:1px solid var(--line);touch-action:pan-y}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 6px}
+.chips button{min-height:40px;padding:6px 12px;border-radius:20px;border:2px solid var(--line);background:none;color:var(--ink);font:500 15px "Alegreya Sans",sans-serif;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chips button.on{border-color:var(--woodd);background:light-dark(#efe1c8,#4a3a2c)}
+.chips i{width:12px;height:12px;border-radius:50%;display:inline-block}
+.zn{margin:4px 0 0;font-size:14px;opacity:.85}
+</style>
+<div id="zoom" role="dialog" aria-label="Hedef desen"><div class="card">
+ <div class="zh"><b>Hedef desen</b><button id="zx" aria-label="Kapat">×</button></div>
+ <svg id="zv"></svg>
+ <div class="chips" id="zl"></div>
+ <p class="zn">Halkalar ipin ipi kestiği yerleri gösteriyor. Üstte duran ip sonra örülür. Katmanlara dokunup deseni adım adım kur.</p>
+</div></div>
+
+<style>
+#menu{position:absolute;inset:0;background:rgba(40,25,12,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:6}
+#menu.on{display:flex}
+#menu .card{background:var(--panel);border-radius:18px;padding:14px;width:100%;max-width:430px;max-height:100%;overflow:auto;border:2px solid var(--wood)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:14px;border:2px solid var(--line);background:light-dark(#f6eedf,#32281f);color:var(--ink);cursor:pointer;font:500 15px "Alegreya Sans",sans-serif;position:relative}
+.grid button.cur{border-color:var(--woodd)}
+.grid svg{width:100%;aspect-ratio:1;max-width:120px}
+.grid .ok{position:absolute;top:6px;right:8px;width:24px;height:24px;border-radius:50%;background:#3f8a3a;color:#fff;font-size:14px;line-height:24px}
+.grid small{opacity:.75;font-size:13px}
+</style>
+<div id="menu" role="dialog" aria-label="Bölümler"><div class="card">
+ <div class="zh"><b>Bölümler</b><button id="mx" aria-label="Kapat" style="width:44px;height:44px;border-radius:50%;border:2px solid var(--wood);background:none;color:var(--ink);font-size:24px;cursor:pointer">×</button></div>
+ <div class="grid" id="mg"></div>
+</div></div>
+
 <div id="win"><div class="card"><h2 id="winT">Oya tamam!</h2><p id="winP"></p><button id="next">Sonraki bölüm</button></div></div>
 </div>
 
@@ -102,27 +147,10 @@ const COL={red:{c:'#c8383a',l:'#ef7a6d',d:'#8e2224',ad:'kırmızı'},green:{c:'#
 const ORDER=['green','red','yellow'];
 const polar=(cx,cy,r,deg)=>{const a=deg*Math.PI/180;return [+(cx+r*Math.cos(a)).toFixed(1),+(cy+r*Math.sin(a)).toFixed(1)]};
 
-// Seviye: N = düğümler, S = [a, b, renk, katman]. Katmanı yüksek olan ip üstte durur → sonra örülmeli.
-function lvl1(){
- const N={O:[200,220],A0:[200,100],A1:[320,220],A2:[200,340],A3:[80,220],q0:[140,160],q1:[260,160],q2:[260,280],q3:[140,280]};
- const S=[];for(let i=0;i<4;i++)S.push(['O','A'+i,'yellow',1]);
- for(let i=0;i<4;i++)S.push(['q'+i,'q'+((i+1)%4),'red',2]);
- return {name:'İlk İlmek',no:1,N,S,tip:'Sarı ışınlar kırmızı çerçevenin altından geçiyor: önce sarıyı ör.'};
-}
-function lvl2(){
- const N={C:[200,150],B:[200,200]},S=[];
- for(let k=0;k<9;k++)N['z'+k]=polar(200,150,k%2?48:75,-160+17.5*k);
- [-133.75,-98.75,-81.25,-46.25].forEach((a,i)=>{N['r'+i]=polar(200,150,96,a);S.push(['C','r'+i,'yellow',1])});
- for(let k=0;k<8;k++)S.push(['z'+k,'z'+(k+1),'red',2]);
- S.push(['z0','B','red',2],['z8','B','red',2]);
- Object.assign(N,{K1:[166,180],K2:[234,180],S1:[198,262],S2:[203,318],S3:[200,378],L1:[166,238],L2:[158,265],LT:[128,236],R1:[236,293],R2:[242,322],RT:[274,292]});
- S.push(['K1','K2','green',3]);
- S.push(['B','S1','green',1],['S1','S2','green',1],['S2','S3','green',1]);
- S.push(['S1','L1','green',1],['L1','LT','green',1],['S1','L2','green',1],['L2','LT','green',1]);
- S.push(['S2','R1','green',1],['R1','RT','green',1],['S2','R2','green',1],['R2','RT','green',1]);
- return {name:'Karanfil Oyası',no:2,N,S,tip:'Sıra: sarı ışınlar → kırmızı taç → yeşil çanak bandı.'};
-}
-const LEVELS=[lvl1(),lvl2()];
+// Desenler veri olarak duruyor (editör de aynı biçimi kullanacak).
+// N = düğümler {id:[x,y]}, S = [a, b, renk, kat]. Katı yüksek olan ip üstte durur → sonra örülmeli.
+const LEVELS=/*LEVELS*/[{"name":"İlk İlmek","tip":"Sarı ışınlar kırmızı çerçevenin altından geçiyor: önce sarıyı ör.","N":{"O":[200,220],"A0":[200,100],"A1":[320,220],"A2":[200,340],"A3":[80,220],"q0":[140,160],"q1":[260,160],"q2":[260,280],"q3":[140,280]},"S":[["O","A0","yellow",1],["O","A1","yellow",1],["O","A2","yellow",1],["O","A3","yellow",1],["q0","q1","red",2],["q1","q2","red",2],["q2","q3","red",2],["q3","q0","red",2]]},{"name":"Bıçak Sırtı","tip":"Düz çizgiler zikzağın altında kalıyor.","N":{"Y0":[70,205],"Y1":[330,205],"G0":[70,240],"G1":[330,240],"z0":[90,178],"z1":[117.5,268],"z2":[145,178],"z3":[172.5,268],"z4":[200,178],"z5":[227.5,268],"z6":[255,178],"z7":[282.5,268],"z8":[310,178]},"S":[["Y0","Y1","yellow",1],["G0","G1","green",1],["z0","z1","red",2],["z1","z2","red",2],["z2","z3","red",2],["z3","z4","red",2],["z4","z5","red",2],["z5","z6","red",2],["z6","z7","red",2],["z7","z8","red",2]]},{"name":"Lale","tip":"Yeşilin üç katı var: önce sap, sonra sol yaprak, en son sağ yaprak.","N":{"B":[200,250],"cl":[150,205],"tl":[146,132],"v1":[174,168],"tm":[200,108],"v2":[226,168],"tr":[254,132],"cr":[250,205],"I":[200,225],"p1":[168,92],"p2":[232,92],"s1":[200,300],"s2":[200,384],"Lb":[230,374],"Lm":[170,334],"Ln":[186,322],"Lt":[138,268],"Rb":[170,374],"Rm":[230,334],"Rn":[214,322],"Rt":[262,268]},"S":[["B","cl","red",2],["cl","tl","red",2],["tl","v1","red",2],["v1","tm","red",2],["tm","v2","red",2],["v2","tr","red",2],["tr","cr","red",2],["cr","B","red",2],["I","p1","yellow",1],["I","p2","yellow",1],["B","s1","green",1],["s1","s2","green",1],["Lb","Lm","green",2],["Lm","Lt","green",2],["Lb","Ln","green",2],["Ln","Lt","green",2],["Rb","Rm","green",3],["Rm","Rt","green",3],["Rb","Rn","green",3],["Rn","Rt","green",3]]},{"name":"Karanfil Oyası","tip":"Sıra: sarı ışınlar → kırmızı taç → yeşil çanak bandı.","N":{"C":[200,150],"B":[200,200],"z0":[128.6,124],"z1":[163.6,115.7],"z2":[169.9,80.2],"z3":[200,100],"z4":[230.1,80.2],"z5":[236.4,115.7],"z6":[271.4,124],"r0":[144.9,71.4],"r1":[180.6,56],"r2":[219.4,56],"r3":[255.1,71.4],"K1":[166,180],"K2":[234,180],"S1":[198,262],"S2":[203,318],"S3":[200,378],"L1":[166,238],"L2":[158,265],"LT":[128,236],"R1":[236,293],"R2":[242,322],"RT":[274,292]},"S":[["C","r0","yellow",1],["C","r1","yellow",1],["C","r2","yellow",1],["C","r3","yellow",1],["z0","z1","red",2],["z1","z2","red",2],["z2","z3","red",2],["z3","z4","red",2],["z4","z5","red",2],["z5","z6","red",2],["z0","B","red",2],["z6","B","red",2],["K1","K2","green",3],["B","S1","green",1],["S1","S2","green",1],["S2","S3","green",1],["S1","L1","green",1],["L1","LT","green",1],["S1","L2","green",1],["L2","LT","green",1],["S2","R1","green",1],["R1","RT","green",1],["S2","R2","green",1],["R2","RT","green",1]]},{"name":"Sekiz Köşe Yıldız","tip":"Kırmızı kare sarının bir altından bir üstünden geçiyor. Kırmızıyı tek seferde bitiremezsin.","N":{"a0":[325,220],"a1":[200,345],"a2":[75,220],"a3":[200,95],"m0":[262.5,282.5],"m1":[137.5,282.5],"m2":[137.5,157.5],"m3":[262.5,157.5],"b0":[288.4,308.4],"b1":[111.6,308.4],"b2":[111.6,131.6],"b3":[288.4,131.6]},"S":[["a0","m0","red",1],["m0","a1","red",3],["a1","m1","red",1],["m1","a2","red",3],["a2","m2","red",1],["m2","a3","red",3],["a3","m3","red",1],["m3","a0","red",3],["b0","b1","yellow",2],["b1","b2","yellow",2],["b2","b3","yellow",2],["b3","b0","yellow",2]]},{"name":"Nar","tip":"Sarı taneler iki kat: önce \"/\" yönündekiler, sonra \"\\\" yönündekiler. Kırmızı kabuk hepsinin üstünde.","N":{"o0":[285,280.2],"o1":[235.2,330],"o2":[164.8,330],"o3":[115,280.2],"o4":[115,209.8],"o5":[164.8,160],"o6":[235.2,160],"o7":[285,209.8],"c1":[172,112],"c2":[186,140],"c3":[200,104],"c4":[214,140],"c5":[228,112],"f00a":[104.6,303.6],"f00b":[258.6,149.6],"f01a":[120.8,324.2],"f01b":[279.2,165.8],"f02a":[141.4,340.4],"f02b":[295.4,186.4],"f10a":[258.6,340.4],"f10b":[104.6,186.4],"f11a":[279.2,324.2],"f11b":[120.8,165.8],"f12a":[295.4,303.6],"f12b":[141.4,149.6]},"S":[["o0","o1","red",3],["o1","o2","red",3],["o2","o3","red",3],["o3","o4","red",3],["o4","o5","red",3],["o5","o6","red",3],["o6","o7","red",3],["o7","o0","red",3],["o5","c1","red",3],["c1","c2","red",3],["c2","c3","red",3],["c3","c4","red",3],["c4","c5","red",3],["c5","o6","red",3],["f00a","f00b","yellow",1],["f01a","f01b","yellow",1],["f02a","f02b","yellow",1],["f10a","f10b","yellow",2],["f11a","f11b","yellow",2],["f12a","f12b","yellow",2]]},{"name":"Gül","tip":"Komşu yapraklar birbirinin üstüne biniyor: bir atlayarak ör.","N":{"g0":[236,190],"t0":[275,265],"g1":[225.5,215.5],"t1":[200,296],"g2":[200,226],"t2":[125,265],"g3":[174.5,215.5],"t3":[94,190],"g4":[164,190],"t4":[125,115],"g5":[174.5,164.5],"t5":[200,84],"g6":[200,154],"t6":[275,115],"g7":[225.5,164.5],"t7":[306,190],"s1":[200,336],"s2":[200,382],"l1":[160,316],"l2":[146,348],"r1":[240,316],"r2":[254,348]},"S":[["g0","t0","red",1],["t0","g2","red",1],["g1","t1","red",2],["t1","g3","red",2],["g2","t2","red",1],["t2","g4","red",1],["g3","t3","red",2],["t3","g5","red",2],["g4","t4","red",1],["t4","g6","red",1],["g5","t5","red",2],["t5","g7","red",2],["g6","t6","red",1],["t6","g0","red",1],["g7","t7","red",2],["t7","g1","red",2],["g0","g1","yellow",1],["g1","g2","yellow",1],["g2","g3","yellow",1],["g3","g4","yellow",1],["g4","g5","yellow",1],["g5","g6","yellow",1],["g6","g7","yellow",1],["g7","g0","yellow",1],["t1","s1","green",1],["s1","s2","green",1],["s1","l1","green",1],["l1","l2","green",1],["l2","s1","green",1],["s1","r1","green",1],["r1","r2","green",1],["r2","s1","green",1]]},{"name":"Selçuklu Düğümü","tip":"Dört kat var: sarı en altta, kırmızı yeşilin bir altından bir üstünden geçiyor.","N":{"TL":[86,182],"Tm":[200,182],"TR":[314,182],"BR":[314,258],"Bm":[200,258],"BL":[86,258],"VTL":[162,104],"VTR":[238,104],"VBR":[238,336],"VBL":[162,336],"C":[200,220],"y0":[126,122],"y1":[274,122],"y2":[274,318],"y3":[126,318]},"S":[["TL","Tm","red",1],["Tm","TR","red",3],["TR","BR","red",1],["BR","Bm","red",1],["Bm","BL","red",3],["BL","TL","red",1],["VTL","VTR","green",2],["VTR","VBR","green",2],["VBR","VBL","green",2],["VBL","VTL","green",2],["C","y0","yellow",0],["C","y1","yellow",0],["C","y2","yellow",0],["C","y3","yellow",0]]},{"name":"Yıldız Çemberi","tip":"Beş kat! Yeşil çember yıldızın kollarının bir altından bir üstünden geçiyor.","N":{"a0":[200,88],"a1":[314.3,286],"a2":[85.7,286],"b0":[200,352],"b1":[85.7,154],"b2":[314.3,154],"m0":[257.1,187],"m1":[200,286],"m2":[142.8,187],"w0":[200,122],"w1":[249,135.1],"w2":[284.9,171],"w3":[298,220],"w4":[284.9,269],"w5":[249,304.9],"w6":[200,318],"w7":[151,304.9],"w8":[115.1,269],"w9":[102,220],"w10":[115.1,171],"w11":[151,135.1]},"S":[["a0","m0","red",1],["m0","a1","red",3],["a1","m1","red",1],["m1","a2","red",3],["a2","m2","red",1],["m2","a0","red",3],["b0","b1","yellow",2],["b1","b2","yellow",2],["b2","b0","yellow",2],["w0","w1","green",0],["w1","w2","green",4],["w2","w3","green",0],["w3","w4","green",4],["w4","w5","green",0],["w5","w6","green",4],["w6","w7","green",0],["w7","w8","green",4],["w8","w9","green",0],["w9","w10","green",4],["w10","w11","green",0],["w11","w0","green",4]]},{"name":"Sultan Gülü","tip":"Renk sırası ile kat sırası aynı değil: kırmızı ve sarıyı dönüşümlü örmen gerekecek.","N":{"g0":[250,220],"t0":[297.6,317.6],"g1":[243.3,245],"t1":[235.7,353.3],"g2":[225,263.3],"t2":[164.3,353.3],"g3":[200,270],"t3":[102.4,317.6],"g4":[175,263.3],"t4":[66.7,255.7],"g5":[156.7,245],"t5":[66.7,184.3],"g6":[150,220],"t6":[102.4,122.4],"g7":[156.7,195],"t7":[164.3,86.7],"g8":[175,176.7],"t8":[235.7,86.7],"g9":[200,170],"t9":[297.6,122.4],"g10":[225,176.7],"t10":[333.3,184.3],"g11":[243.3,195],"t11":[333.3,255.7]},"S":[["g0","t0","red",1],["t0","g3","red",1],["g1","t1","yellow",2],["t1","g4","yellow",2],["g2","t2","red",3],["t2","g5","red",3],["g3","t3","yellow",1],["t3","g6","yellow",1],["g4","t4","red",2],["t4","g7","red",2],["g5","t5","yellow",3],["t5","g8","yellow",3],["g6","t6","red",1],["t6","g9","red",1],["g7","t7","yellow",2],["t7","g10","yellow",2],["g8","t8","red",3],["t8","g11","red",3],["g9","t9","yellow",1],["t9","g0","yellow",1],["g10","t10","red",2],["t10","g1","red",2],["g11","t11","yellow",3],["t11","g2","yellow",3],["g0","g1","green",1],["g1","g2","green",1],["g2","g3","green",1],["g3","g4","green",1],["g4","g5","green",1],["g5","g6","green",1],["g6","g7","green",1],["g7","g8","green",1],["g8","g9","green",1],["g9","g10","green",1],["g10","g11","green",1],["g11","g0","green",1]]}]/*/LEVELS*/;
+LEVELS.forEach((l,i)=>l.no=i+1);
 
 const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
 const hoop=$('hoop'),G={g:$('guides'),t:$('threads'),d:$('drag'),n:$('nodes'),nd:$('needle')};
@@ -157,13 +185,55 @@ function stitch(parent,a,b,c,w=1){
  el('line',{x1,y1,x2,y2,stroke:C.l,'stroke-width':2*w,'stroke-linecap':'round','stroke-dasharray':(4*w)+' '+(4*w),opacity:.9},parent);
 }
 
-function preview(){
- const pv=$('pv');pv.innerHTML='';
+function box(pad){
  const xs=Object.values(L.N).map(p=>p[0]),ys=Object.values(L.N).map(p=>p[1]);
- const pad=18,x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad,m=Math.max(w,h);
- pv.setAttribute('viewBox',[x0-(m-w)/2,y0-(m-h)/2,m,m].join(' '));
+ const x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad,m=Math.max(w,h);
+ return [x0-(m-w)/2,y0-(m-h)/2,m,m].join(' ');
+}
+function preview(){
+ const pv=$('pv');pv.innerHTML='';pv.setAttribute('viewBox',box(18));
  [...L.S].sort((a,b)=>a[3]-b[3]).forEach(s=>stitch(pv,L.N[s[0]],L.N[s[1]],s[2],1.6));
 }
+function ipt(s,t){
+ const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]],[x3,y3]=L.N[t[0]],[x4,y4]=L.N[t[1]];
+ const d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4),u=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/d;
+ return [x1+u*(x2-x1),y1+u*(y2-y1)];
+}
+// Büyük önizleme: katman katman kur, kesişimleri halka ile göster
+let zMax=Infinity;
+function zoomDraw(){
+ const zv=$('zv');zv.innerHTML='';zv.setAttribute('viewBox',box(14));
+ const vis=L.S.filter(s=>s[3]<=zMax).sort((a,b)=>a[3]-b[3]);
+ L.S.filter(s=>s[3]>zMax).forEach(s=>{const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]];
+  el('line',{x1,y1,x2,y2,stroke:'#a88a66','stroke-width':1.4,'stroke-dasharray':'5 5'},zv)});
+ vis.forEach(s=>stitch(zv,L.N[s[0]],L.N[s[1]],s[2]));
+ for(let i=0;i<vis.length;i++)for(let j=i+1;j<vis.length;j++)if(inter(vis[i],vis[j])){
+  const [cx,cy]=ipt(vis[i],vis[j]);
+  el('circle',{cx,cy,r:10,fill:'none',stroke:'#fff','stroke-width':3.5,opacity:.95},zv);
+  el('circle',{cx,cy,r:10,fill:'none',stroke:'#5a3d28','stroke-width':1.2},zv);
+ }
+ for(const id in L.N){const [cx,cy]=L.N[id];el('circle',{cx,cy,r:4,class:'node'},zv)}
+ const layers=[...new Set(L.S.map(s=>s[3]))].sort((a,b)=>a-b);
+ $('zl').innerHTML=layers.map((ly,i)=>{const cs=[...new Set(L.S.filter(s=>s[3]===ly).map(s=>s[2]))];
+  return `<button data-l="${ly}" class="${zMax===ly?'on':''}">${cs.map(c=>`<i style="background:${COL[c].c}"></i>`).join('')}${i+1}. kat</button>`}).join('')
+  +`<button data-l="all" class="${zMax===Infinity?'on':''}">Hepsi</button>`;
+}
+$('pvb').onclick=()=>{zMax=Infinity;zoomDraw();$('zoom').classList.add('on')};
+$('zl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;zMax=b.dataset.l==='all'?Infinity:+b.dataset.l;zoomDraw()});
+$('zx').onclick=()=>$('zoom').classList.remove('on');
+$('zoom').addEventListener('click',e=>{if(e.target.id==='zoom')$('zoom').classList.remove('on')});
+
+// Tam ekran
+const fsOn=()=>document.fullscreenElement||document.webkitFullscreenElement;
+$('fs').onclick=async()=>{
+ const d=document,r=d.documentElement;
+ try{
+  if(fsOn())await (d.exitFullscreen||d.webkitExitFullscreen).call(d);
+  else{const f=r.requestFullscreen||r.webkitRequestFullscreen;if(!f)throw 0;await f.call(r)}
+ }catch(e){toast('Bu tarayıcı tam ekranı desteklemiyor.')}
+};
+const fsIcon=()=>{$('fsI').innerHTML=fsOn()?'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>':'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>';$('fs').setAttribute('aria-label',fsOn()?'Tam ekrandan çık':'Tam ekran')};
+document.addEventListener('fullscreenchange',fsIcon);document.addEventListener('webkitfullscreenchange',fsIcon);
 
 function render(){
  G.g.innerHTML='';G.t.innerHTML='';G.n.innerHTML='';G.nd.innerHTML='';
@@ -247,7 +317,7 @@ hoop.addEventListener('pointercancel',()=>{drag=null;G.d.innerHTML=''});
 
 $('undo').onclick=()=>{if(!placed.length){toast('Sökülecek ilmek yok.');return}placed.pop();pending=null;render()};
 $('reset').onclick=()=>load(li);
-document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('undo').click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('zoom').classList.remove('on');if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('undo').click()}});
 
 load(li);
 }
