@@ -27,6 +27,8 @@ button{font:inherit;color:inherit}
 .zh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .zh b{font:700 21px Alegreya,serif}
 .x{width:44px;height:44px;border-radius:50%;border:2px solid var(--wood);background:none;font-size:24px;line-height:1;cursor:pointer;flex:none}
+.bnc{display:inline-flex;align-items:center;gap:5px;font:700 16px Alegreya,serif;padding:4px 10px 4px 6px;border-radius:20px;background:light-dark(#efe1c8,#4a3a2c);white-space:nowrap}
+.bnc svg{width:18px;height:18px;flex:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -70,8 +72,8 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 .node{fill:url(#gold);stroke:#8a6a1f;stroke-width:1.2;cursor:pointer}
 .shake{animation:sh .35s}
 @keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
-#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 120px);background:light-dark(#5a3d28,#f1e4cf);color:light-dark(#fbf5ea,#2a211a);padding:8px 14px;border-radius:12px;font-size:15px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:2}
-#toast.on{opacity:1}
+#toast,.toastx{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 120px);background:light-dark(#5a3d28,#f1e4cf);color:light-dark(#fbf5ea,#2a211a);padding:8px 14px;border-radius:12px;font-size:15px;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:2}
+#toast.on,.toastx.on{opacity:1}
 #snd{position:absolute;top:8px;left:10px}
 #shr{position:absolute;top:8px;right:10px;display:none}
 #shr.on{display:grid;animation:pop .4s}
@@ -84,14 +86,17 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
   <radialGradient id="gold" cx="35%" cy="35%"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#e3b84a"/><stop offset="1" stop-color="#a77d22"/></radialGradient>
   <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3b783"/><stop offset=".5" stop-color="#c8935c"/><stop offset="1" stop-color="#a87443"/></linearGradient>
   <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <radialGradient id="bead" cx="35%" cy="30%"><stop offset="0" stop-color="#bff3ef"/><stop offset=".45" stop-color="#2aa8a3"/><stop offset="1" stop-color="#14605d"/></radialGradient>
   <filter id="sh" x="-.2" y="-.2" width="1.4" height="1.4"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-opacity=".35"/></filter>
  </defs>
+ <g id="hoopBg">
  <circle cx="200" cy="226" r="192" fill="rgba(60,40,20,.18)"/>
  <circle cx="200" cy="220" r="182" fill="url(#linen)"/>
  <circle cx="200" cy="220" r="186" fill="none" stroke="url(#ring)" stroke-width="16"/>
  <circle cx="200" cy="220" r="178" fill="none" stroke="#9b6a3d" stroke-width="1.5" opacity=".6"/>
  <circle cx="200" cy="220" r="194" fill="none" stroke="#f0cc9a" stroke-width="1.5" opacity=".8"/>
  <g transform="translate(200 30)"><rect x="-26" y="-9" width="52" height="10" rx="3" fill="#b8b8b8" stroke="#777"/><rect x="-34" y="-12" width="18" height="16" rx="3" fill="#c9a24a" stroke="#7d6020"/><rect x="16" y="-12" width="18" height="16" rx="3" fill="#c9a24a" stroke="#7d6020"/></g>
+ </g>
  <g id="guides"></g><g id="threads"></g><g id="drag"></g><g id="nodes"></g><g id="needle"></g>
 </svg>
 <button class="round" id="snd"><svg id="sndI" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
@@ -104,7 +109,7 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 #tray>svg.box{position:absolute;inset:0;width:100%;height:100%}
 #spools{position:absolute;left:4%;right:4%;bottom:40px;display:flex;justify-content:space-around;align-items:flex-end}
 #tray .hint{position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:14px;color:#fff3dd;text-shadow:0 1px 1px rgba(60,30,10,.6);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 10px}
-.sp{position:relative;background:none;border:0;padding:0;cursor:pointer;width:84px;height:104px;transition:transform .18s}
+.sp{position:relative;background:none;border:0;padding:0;cursor:pointer;width:min(84px,22vw);aspect-ratio:84/104;transition:transform .18s}
 .sp.sel{transform:translateY(-14px)}
 .sp.sel svg{filter:drop-shadow(0 8px 6px rgba(0,0,0,.35)) drop-shadow(0 0 6px rgba(255,236,170,.9))}
 .sp.empty{opacity:.45}
@@ -138,6 +143,11 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 
 <style>
 #zv{width:100%;aspect-ratio:1;display:block;border-radius:12px;background:var(--zbg);border:1px solid var(--line)}
+.zwrap{position:relative}
+#zlock{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:20px;text-align:center;background:color-mix(in srgb,var(--zbg) 72%,transparent);border-radius:12px;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#zlock.on{display:flex}
+#zlock p{margin:0;font-size:16px;max-width:260px}
+.zh .bnc{margin-left:auto}
 .stepbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 6px}
 .stepbar button{width:48px;height:48px;border-radius:50%;border:2px solid var(--woodd);background:none;font-size:22px;cursor:pointer}
 .stepbar button:disabled{opacity:.3;cursor:default}
@@ -146,26 +156,32 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 .zn i{width:11px;height:11px;border-radius:50%;display:inline-block;margin:0 4px 0 2px;vertical-align:-1px}
 </style>
 <div id="zoom" class="dlg" role="dialog"><div class="card">
- <div class="zh"><b data-t="order"></b><button class="x" id="zx">×</button></div>
- <svg id="zv"></svg>
+ <div class="zh"><b data-t="order"></b><span class="bnc" id="zB"></span><button class="x" id="zx">×</button></div>
+ <div class="zwrap"><svg id="zv"></svg><div id="zlock"><p id="zlt"></p><button class="btn main" id="zul"></button></div></div>
  <div class="stepbar"><button id="zp">‹</button><b id="zs"></b><button id="zn">›</button></div>
  <p class="zn" id="znote"></p>
 </div></div>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.grid button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--thumb);cursor:pointer;position:relative}
+.grid .play,.grid .new{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;border-radius:14px;border:2px solid var(--line);background:var(--thumb);cursor:pointer;position:relative}
 .grid button.cur{border-color:var(--woodd)}
 .grid svg{width:100%;aspect-ratio:1;max-width:120px}
 .grid .ok{position:absolute;top:6px;right:8px;width:24px;height:24px;border-radius:50%;background:#3f8a3a;color:#fff;font-size:14px;line-height:24px}
 .grid small{opacity:.75;font-size:13px}
-.lang{display:flex;border:2px solid var(--woodd);border-radius:22px;overflow:hidden;margin-left:auto}
+.lang{display:flex;border:2px solid var(--woodd);border-radius:22px;overflow:hidden}
+#menu .zh{gap:6px}#menu .zh b{flex:1;font-size:clamp(16px,4.6vw,19px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mB{margin-left:0}#menu .lang button{padding:0 9px}#menu .bnc{padding:3px 8px 3px 4px}
+#mg h3{font:700 18px Alegreya,serif;margin:14px 2px 8px}#mg h3:first-child{margin-top:4px}
+.cw{position:relative}.cw>.play{width:100%;height:100%}
+.cw .ed{position:absolute;top:6px;left:6px;width:36px;height:36px;border-radius:50%;border:2px solid var(--wood);background:var(--panel);cursor:pointer;display:grid;place-items:center;padding:0}
+.grid button.new{justify-content:center;border-style:dashed;min-height:180px;font-weight:700}
+.grid .new b{font-size:40px;line-height:1;font-family:Alegreya,serif}
 .lang button{border:0;background:none;padding:0 12px;min-height:40px;font-weight:700;cursor:pointer}
 .lang button.on{background:var(--woodd);color:#fff6e6}
 </style>
 <div id="menu" class="dlg" role="dialog"><div class="card">
- <div class="zh"><b data-t="book"></b><div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div><button class="x" id="mx">×</button></div>
- <div class="grid" id="mg"></div>
+ <div class="zh"><b data-t="book"></b><span class="bnc" id="mB"></span><div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div><button class="x" id="mx">×</button></div>
+ <div id="mg"></div>
 </div></div>
 
 <style>
@@ -187,48 +203,112 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
  <p id="shT"></p>
  <button class="btn" id="shCopy" data-t="copy"></button>
 </div></div>
-<div id="win" class="dlg"><div class="card"><h2 id="winT"></h2><p id="winP"></p><button class="btn main" id="next"></button><button class="btn" id="winShare" data-t="share"></button></div></div>
+<style>
+#ed{position:absolute;inset:0;z-index:8;background:var(--bg);display:none;flex-direction:column}
+#ed.on{display:flex}
+.etop{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;background:var(--panel);border-radius:0 0 18px 18px;box-shadow:0 4px 14px rgba(70,45,25,.18)}
+#eName{order:5;flex:1 1 100%;font:700 16px Alegreya,serif;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--zbg);color:var(--ink);min-height:44px;width:0}
+#estage{flex:1;min-height:0;padding:6px;position:relative}
+#eh{width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+#etoast{top:6px}
+.etools{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px 10px 14px;background:var(--panel);border-radius:18px 18px 0 0;box-shadow:0 -4px 14px rgba(70,45,25,.12)}
+#eStat{width:100%;text-align:center;font-size:14px;opacity:.85}
+.tool{min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:none;cursor:pointer;font-weight:700}
+.tool.on{border-color:var(--woodd);background:light-dark(#efe1c8,#4a3a2c)}
+.sws{display:flex;gap:8px;width:100%;justify-content:center}
+.sw{width:42px;height:42px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 2px var(--line);cursor:pointer;padding:0}
+.sw.on{box-shadow:0 0 0 3px var(--ink)}
+#expT{width:100%;height:120px;font:13px/1.4 ui-monospace,monospace;border-radius:10px;border:1px solid var(--line);background:var(--zbg);color:var(--ink);padding:8px;resize:none}
+#exp .card p{font-size:15px;margin:4px 0 10px}
+#exp .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+</style>
+<div id="ed">
+ <div class="etop"><button class="x" id="eX">×</button><span style="flex:1"></span><input id="eName" maxlength="28" autocomplete="off"><button class="tool" id="eExp" data-t="expB"></button><button class="btn main" id="eTry" data-t="eTry"></button></div>
+ <div id="estage"><svg id="eh" viewBox="0 0 400 440"></svg><div id="etoast" class="toastx" role="status" aria-live="polite"></div></div>
+ <div class="etools">
+  <div id="eStat"></div>
+  <div class="sws" id="eSw"></div>
+  <button class="tool on" id="eDraw" data-t="eDraw"></button><button class="tool" id="eDel" data-t="eDel"></button><button class="tool" id="eMir" data-t="eMir"></button><button class="tool" id="eUndo" data-t="eUndo"></button><button class="tool" id="eClr" data-t="eClr"></button>
+ </div>
+</div>
+<div id="exp" class="dlg" role="dialog"><div class="card">
+ <div class="zh"><b data-t="expTitle"></b><button class="x" id="expX">×</button></div>
+ <p data-t="expHint"></p>
+ <textarea id="expT" readonly></textarea>
+ <div class="row"><button class="btn main" id="expC" data-t="copy"></button><button class="btn" id="expD" data-t="delP"></button></div>
+</div></div>
+
+<div id="win" class="dlg"><div class="card"><h2 id="winT"></h2><p id="winP"></p><p id="winB" class="bnc" style="margin:-6px auto 14px"></p><button class="btn main" id="next"></button><button class="btn" id="winShare" data-t="share"></button></div></div>
 </div>
 
 <script>
 {
-const COL={red:{c:'#c8383a',l:'#ef7a6d',d:'#8e2224'},green:{c:'#3f8a3a',l:'#7fc06a',d:'#245a22'},yellow:{c:'#e0ad35',l:'#ffe08a',d:'#a5781a'}};
-const ORDER=['green','red','yellow'];
-// Desenler veri olarak duruyor (editör de aynı biçimi kullanacak).
+const COL={red:{c:'#c8383a',l:'#ef7a6d',d:'#8e2224'},green:{c:'#3f8a3a',l:'#7fc06a',d:'#245a22'},yellow:{c:'#e0ad35',l:'#ffe08a',d:'#a5781a'},white:{c:'#fbf8f1',l:'#ffffff',d:'#a39a89'}};
+const ORDER=['green','red','yellow','white'];
+// Desenler veri olarak duruyor; editör de aynı biçimi üretir.
 // N = düğümler {id:[x,y]}, S = [a, b, renk, kat]. Katı yüksek olan ip üstte durur → sonra işlenir.
-const LEVELS=/*LEVELS*/[{"name":"İlk İlmek","tip":"Sarı ışınlar kırmızı çerçevenin altından geçiyor: önce sarıyı ör.","N":{"O":[200,220],"A0":[200,100],"A1":[320,220],"A2":[200,340],"A3":[80,220],"q0":[140,160],"q1":[260,160],"q2":[260,280],"q3":[140,280]},"S":[["O","A0","yellow",1],["O","A1","yellow",1],["O","A2","yellow",1],["O","A3","yellow",1],["q0","q1","red",2],["q1","q2","red",2],["q2","q3","red",2],["q3","q0","red",2]],"en":{"name":"First Stitch","tip":"The yellow rays run under the red frame: stitch the yellow first."}},{"name":"Bıçak Sırtı","tip":"Düz çizgiler zikzağın altında kalıyor.","N":{"Y0":[70,205],"Y1":[330,205],"G0":[70,240],"G1":[330,240],"z0":[90,178],"z1":[117.5,268],"z2":[145,178],"z3":[172.5,268],"z4":[200,178],"z5":[227.5,268],"z6":[255,178],"z7":[282.5,268],"z8":[310,178]},"S":[["Y0","Y1","yellow",1],["G0","G1","green",1],["z0","z1","red",2],["z1","z2","red",2],["z2","z3","red",2],["z3","z4","red",2],["z4","z5","red",2],["z5","z6","red",2],["z6","z7","red",2],["z7","z8","red",2]],"en":{"name":"Knife Edge","tip":"The straight lines lie under the zigzag."}},{"name":"Lale","tip":"Yeşilin üç katı var: önce sap, sonra sol yaprak, en son sağ yaprak.","N":{"B":[200,250],"cl":[150,205],"tl":[146,132],"v1":[174,168],"tm":[200,108],"v2":[226,168],"tr":[254,132],"cr":[250,205],"I":[200,225],"p1":[168,92],"p2":[232,92],"s1":[200,300],"s2":[200,384],"Lb":[230,374],"Lm":[170,334],"Ln":[186,322],"Lt":[138,268],"Rb":[170,374],"Rm":[230,334],"Rn":[214,322],"Rt":[262,268]},"S":[["B","cl","red",2],["cl","tl","red",2],["tl","v1","red",2],["v1","tm","red",2],["tm","v2","red",2],["v2","tr","red",2],["tr","cr","red",2],["cr","B","red",2],["I","p1","yellow",1],["I","p2","yellow",1],["B","s1","green",1],["s1","s2","green",1],["Lb","Lm","green",2],["Lm","Lt","green",2],["Lb","Ln","green",2],["Ln","Lt","green",2],["Rb","Rm","green",3],["Rm","Rt","green",3],["Rb","Rn","green",3],["Rn","Rt","green",3]],"en":{"name":"Tulip","tip":"Green has three layers: stem first, then the left leaf, the right leaf last."}},{"name":"Karanfil Oyası","tip":"Sıra: sarı ışınlar → kırmızı taç → yeşil çanak bandı.","N":{"C":[200,150],"B":[200,200],"z0":[128.6,124],"z1":[163.6,115.7],"z2":[169.9,80.2],"z3":[200,100],"z4":[230.1,80.2],"z5":[236.4,115.7],"z6":[271.4,124],"r0":[144.9,71.4],"r1":[180.6,56],"r2":[219.4,56],"r3":[255.1,71.4],"K1":[166,180],"K2":[234,180],"S1":[198,262],"S2":[203,318],"S3":[200,378],"L1":[166,238],"L2":[158,265],"LT":[128,236],"R1":[236,293],"R2":[242,322],"RT":[274,292]},"S":[["C","r0","yellow",1],["C","r1","yellow",1],["C","r2","yellow",1],["C","r3","yellow",1],["z0","z1","red",2],["z1","z2","red",2],["z2","z3","red",2],["z3","z4","red",2],["z4","z5","red",2],["z5","z6","red",2],["z0","B","red",2],["z6","B","red",2],["K1","K2","green",3],["B","S1","green",1],["S1","S2","green",1],["S2","S3","green",1],["S1","L1","green",1],["L1","LT","green",1],["S1","L2","green",1],["L2","LT","green",1],["S2","R1","green",1],["R1","RT","green",1],["S2","R2","green",1],["R2","RT","green",1]],"en":{"name":"Carnation Oya","tip":"Order: yellow rays → red crown → green calyx band."}},{"name":"Nar","tip":"Sarı taneler iki kat: önce \"/\" yönündekiler, sonra \"\\\" yönündekiler. Kırmızı kabuk hepsinin üstünde.","N":{"o0":[285,280.2],"o1":[235.2,330],"o2":[164.8,330],"o3":[115,280.2],"o4":[115,209.8],"o5":[164.8,160],"o6":[235.2,160],"o7":[285,209.8],"c1":[172,112],"c2":[186,140],"c3":[200,104],"c4":[214,140],"c5":[228,112],"f00a":[104.6,303.6],"f00b":[258.6,149.6],"f01a":[120.8,324.2],"f01b":[279.2,165.8],"f02a":[141.4,340.4],"f02b":[295.4,186.4],"f10a":[258.6,340.4],"f10b":[104.6,186.4],"f11a":[279.2,324.2],"f11b":[120.8,165.8],"f12a":[295.4,303.6],"f12b":[141.4,149.6]},"S":[["o0","o1","red",3],["o1","o2","red",3],["o2","o3","red",3],["o3","o4","red",3],["o4","o5","red",3],["o5","o6","red",3],["o6","o7","red",3],["o7","o0","red",3],["o5","c1","red",3],["c1","c2","red",3],["c2","c3","red",3],["c3","c4","red",3],["c4","c5","red",3],["c5","o6","red",3],["f00a","f00b","yellow",1],["f01a","f01b","yellow",1],["f02a","f02b","yellow",1],["f10a","f10b","yellow",2],["f11a","f11b","yellow",2],["f12a","f12b","yellow",2]],"en":{"name":"Pomegranate","tip":"The yellow seeds come in two layers: \"/\" first, then \"\\\". The red rind sits on top."}},{"name":"Gül","tip":"Komşu yapraklar birbirinin üstüne biniyor: bir atlayarak ör.","N":{"g0":[236,190],"t0":[275,265],"g1":[225.5,215.5],"t1":[200,296],"g2":[200,226],"t2":[125,265],"g3":[174.5,215.5],"t3":[94,190],"g4":[164,190],"t4":[125,115],"g5":[174.5,164.5],"t5":[200,84],"g6":[200,154],"t6":[275,115],"g7":[225.5,164.5],"t7":[306,190],"s1":[200,336],"s2":[200,382],"l1":[160,316],"l2":[146,348],"r1":[240,316],"r2":[254,348]},"S":[["g0","t0","red",1],["t0","g2","red",1],["g1","t1","red",2],["t1","g3","red",2],["g2","t2","red",1],["t2","g4","red",1],["g3","t3","red",2],["t3","g5","red",2],["g4","t4","red",1],["t4","g6","red",1],["g5","t5","red",2],["t5","g7","red",2],["g6","t6","red",1],["t6","g0","red",1],["g7","t7","red",2],["t7","g1","red",2],["g0","g1","yellow",1],["g1","g2","yellow",1],["g2","g3","yellow",1],["g3","g4","yellow",1],["g4","g5","yellow",1],["g5","g6","yellow",1],["g6","g7","yellow",1],["g7","g0","yellow",1],["t1","s1","green",1],["s1","s2","green",1],["s1","l1","green",1],["l1","l2","green",1],["l2","s1","green",1],["s1","r1","green",1],["r1","r2","green",1],["r2","s1","green",1]],"en":{"name":"Rose","tip":"Neighbouring petals overlap: work every other petal."}},{"name":"Sekiz Köşe Yıldız","tip":"Kırmızı kare örülü: bazı kırmızı ilmekler sarının altında, bazıları üstünde. Örnekte araya boşluk bırakılan ip alttadır.","N":{"a0":[325,220],"a1":[200,345],"a2":[75,220],"a3":[200,95],"m0":[262.5,282.5],"m1":[137.5,282.5],"m2":[137.5,157.5],"m3":[262.5,157.5],"b0":[288.4,308.4],"b1":[111.6,308.4],"b2":[111.6,131.6],"b3":[288.4,131.6]},"S":[["a0","m0","red",1],["m0","a1","red",3],["a1","m1","red",1],["m1","a2","red",3],["a2","m2","red",1],["m2","a3","red",3],["a3","m3","red",1],["m3","a0","red",3],["b0","b1","yellow",2],["b1","b2","yellow",2],["b2","b3","yellow",2],["b3","b0","yellow",2]],"en":{"name":"Eight-Pointed Star","tip":"The red square is woven: some red stitches pass under the yellow, some over. In the sample, a thread broken by a gap runs underneath."}},{"name":"Selçuklu Düğümü","tip":"Dört kat var: sarı en altta, kırmızı yeşilin bir altından bir üstünden geçiyor.","N":{"TL":[86,182],"Tm":[200,182],"TR":[314,182],"BR":[314,258],"Bm":[200,258],"BL":[86,258],"VTL":[162,104],"VTR":[238,104],"VBR":[238,336],"VBL":[162,336],"C":[200,220],"y0":[126,122],"y1":[274,122],"y2":[274,318],"y3":[126,318]},"S":[["TL","Tm","red",1],["Tm","TR","red",3],["TR","BR","red",1],["BR","Bm","red",1],["Bm","BL","red",3],["BL","TL","red",1],["VTL","VTR","green",2],["VTR","VBR","green",2],["VBR","VBL","green",2],["VBL","VTL","green",2],["C","y0","yellow",0],["C","y1","yellow",0],["C","y2","yellow",0],["C","y3","yellow",0]],"en":{"name":"Seljuk Knot","tip":"Four layers: yellow at the bottom, red weaving over and under the green."}},{"name":"Yıldız Çemberi","tip":"Beş kat! Yeşil çember yıldızın kollarının bir altından bir üstünden geçiyor.","N":{"a0":[200,88],"a1":[314.3,286],"a2":[85.7,286],"b0":[200,352],"b1":[85.7,154],"b2":[314.3,154],"m0":[257.1,187],"m1":[200,286],"m2":[142.8,187],"w0":[200,122],"w1":[249,135.1],"w2":[284.9,171],"w3":[298,220],"w4":[284.9,269],"w5":[249,304.9],"w6":[200,318],"w7":[151,304.9],"w8":[115.1,269],"w9":[102,220],"w10":[115.1,171],"w11":[151,135.1]},"S":[["a0","m0","red",1],["m0","a1","red",3],["a1","m1","red",1],["m1","a2","red",3],["a2","m2","red",1],["m2","a0","red",3],["b0","b1","yellow",2],["b1","b2","yellow",2],["b2","b0","yellow",2],["w0","w1","green",0],["w1","w2","green",4],["w2","w3","green",0],["w3","w4","green",4],["w4","w5","green",0],["w5","w6","green",4],["w6","w7","green",0],["w7","w8","green",4],["w8","w9","green",0],["w9","w10","green",4],["w10","w11","green",0],["w11","w0","green",4]],"en":{"name":"Star Wreath","tip":"Five layers! The green ring weaves over and under the arms of the star."}},{"name":"Sultan Gülü","tip":"Renk sırası ile kat sırası aynı değil: kırmızı ve sarıyı dönüşümlü örmen gerekecek.","N":{"g0":[250,220],"t0":[297.6,317.6],"g1":[243.3,245],"t1":[235.7,353.3],"g2":[225,263.3],"t2":[164.3,353.3],"g3":[200,270],"t3":[102.4,317.6],"g4":[175,263.3],"t4":[66.7,255.7],"g5":[156.7,245],"t5":[66.7,184.3],"g6":[150,220],"t6":[102.4,122.4],"g7":[156.7,195],"t7":[164.3,86.7],"g8":[175,176.7],"t8":[235.7,86.7],"g9":[200,170],"t9":[297.6,122.4],"g10":[225,176.7],"t10":[333.3,184.3],"g11":[243.3,195],"t11":[333.3,255.7]},"S":[["g0","t0","red",1],["t0","g3","red",1],["g1","t1","yellow",2],["t1","g4","yellow",2],["g2","t2","red",3],["t2","g5","red",3],["g3","t3","yellow",1],["t3","g6","yellow",1],["g4","t4","red",2],["t4","g7","red",2],["g5","t5","yellow",3],["t5","g8","yellow",3],["g6","t6","red",1],["t6","g9","red",1],["g7","t7","yellow",2],["t7","g10","yellow",2],["g8","t8","red",3],["t8","g11","red",3],["g9","t9","yellow",1],["t9","g0","yellow",1],["g10","t10","red",2],["t10","g1","red",2],["g11","t11","yellow",3],["t11","g2","yellow",3],["g0","g1","green",1],["g1","g2","green",1],["g2","g3","green",1],["g3","g4","green",1],["g4","g5","green",1],["g5","g6","green",1],["g6","g7","green",1],["g7","g8","green",1],["g8","g9","green",1],["g9","g10","green",1],["g10","g11","green",1],["g11","g0","green",1]],"en":{"name":"Sultan's Rose","tip":"Colour order and layer order differ: you will have to alternate red and yellow."}}]/*/LEVELS*/;
-LEVELS.forEach((l,i)=>l.no=i+1);
+const BUILT=/*LEVELS*/[{"name":"İlk İlmek","tip":"Sarı ışınlar kırmızı çerçevenin altından geçiyor: önce sarıyı ör.","N":{"O":[200,220],"A0":[200,100],"A1":[320,220],"A2":[200,340],"A3":[80,220],"q0":[140,160],"q1":[260,160],"q2":[260,280],"q3":[140,280]},"S":[["O","A0","yellow",1],["O","A1","yellow",1],["O","A2","yellow",1],["O","A3","yellow",1],["q0","q1","red",2],["q1","q2","red",2],["q2","q3","red",2],["q3","q0","red",2]],"en":{"name":"First Stitch","tip":"The yellow rays run under the red frame: stitch the yellow first."},"set":"anadolu","id":"İlk İlmek"},{"name":"Bıçak Sırtı","tip":"Düz çizgiler zikzağın altında kalıyor.","N":{"Y0":[70,205],"Y1":[330,205],"G0":[70,240],"G1":[330,240],"z0":[90,178],"z1":[117.5,268],"z2":[145,178],"z3":[172.5,268],"z4":[200,178],"z5":[227.5,268],"z6":[255,178],"z7":[282.5,268],"z8":[310,178]},"S":[["Y0","Y1","yellow",1],["G0","G1","green",1],["z0","z1","red",2],["z1","z2","red",2],["z2","z3","red",2],["z3","z4","red",2],["z4","z5","red",2],["z5","z6","red",2],["z6","z7","red",2],["z7","z8","red",2]],"en":{"name":"Knife Edge","tip":"The straight lines lie under the zigzag."},"set":"anadolu","id":"Bıçak Sırtı"},{"name":"Lale","tip":"Yeşilin üç katı var: önce sap, sonra sol yaprak, en son sağ yaprak.","N":{"B":[200,250],"cl":[150,205],"tl":[146,132],"v1":[174,168],"tm":[200,108],"v2":[226,168],"tr":[254,132],"cr":[250,205],"I":[200,225],"p1":[168,92],"p2":[232,92],"s1":[200,300],"s2":[200,384],"Lb":[230,374],"Lm":[170,334],"Ln":[186,322],"Lt":[138,268],"Rb":[170,374],"Rm":[230,334],"Rn":[214,322],"Rt":[262,268]},"S":[["B","cl","red",2],["cl","tl","red",2],["tl","v1","red",2],["v1","tm","red",2],["tm","v2","red",2],["v2","tr","red",2],["tr","cr","red",2],["cr","B","red",2],["I","p1","yellow",1],["I","p2","yellow",1],["B","s1","green",1],["s1","s2","green",1],["Lb","Lm","green",2],["Lm","Lt","green",2],["Lb","Ln","green",2],["Ln","Lt","green",2],["Rb","Rm","green",3],["Rm","Rt","green",3],["Rb","Rn","green",3],["Rn","Rt","green",3]],"en":{"name":"Tulip","tip":"Green has three layers: stem first, then the left leaf, the right leaf last."},"set":"anadolu","id":"Lale"},{"name":"Karanfil Oyası","tip":"Sıra: sarı ışınlar → kırmızı taç → yeşil çanak bandı.","N":{"C":[200,150],"B":[200,200],"z0":[128.6,124],"z1":[163.6,115.7],"z2":[169.9,80.2],"z3":[200,100],"z4":[230.1,80.2],"z5":[236.4,115.7],"z6":[271.4,124],"r0":[144.9,71.4],"r1":[180.6,56],"r2":[219.4,56],"r3":[255.1,71.4],"K1":[166,180],"K2":[234,180],"S1":[198,262],"S2":[203,318],"S3":[200,378],"L1":[166,238],"L2":[158,265],"LT":[128,236],"R1":[236,293],"R2":[242,322],"RT":[274,292]},"S":[["C","r0","yellow",1],["C","r1","yellow",1],["C","r2","yellow",1],["C","r3","yellow",1],["z0","z1","red",2],["z1","z2","red",2],["z2","z3","red",2],["z3","z4","red",2],["z4","z5","red",2],["z5","z6","red",2],["z0","B","red",2],["z6","B","red",2],["K1","K2","green",3],["B","S1","green",1],["S1","S2","green",1],["S2","S3","green",1],["S1","L1","green",1],["L1","LT","green",1],["S1","L2","green",1],["L2","LT","green",1],["S2","R1","green",1],["R1","RT","green",1],["S2","R2","green",1],["R2","RT","green",1]],"en":{"name":"Carnation Oya","tip":"Order: yellow rays → red crown → green calyx band."},"set":"anadolu","id":"Karanfil Oyası"},{"name":"Nar","tip":"Sarı taneler iki kat: önce \"/\" yönündekiler, sonra \"\\\" yönündekiler. Kırmızı kabuk hepsinin üstünde.","N":{"o0":[285,280.2],"o1":[235.2,330],"o2":[164.8,330],"o3":[115,280.2],"o4":[115,209.8],"o5":[164.8,160],"o6":[235.2,160],"o7":[285,209.8],"c1":[172,112],"c2":[186,140],"c3":[200,104],"c4":[214,140],"c5":[228,112],"f00a":[104.6,303.6],"f00b":[258.6,149.6],"f01a":[120.8,324.2],"f01b":[279.2,165.8],"f02a":[141.4,340.4],"f02b":[295.4,186.4],"f10a":[258.6,340.4],"f10b":[104.6,186.4],"f11a":[279.2,324.2],"f11b":[120.8,165.8],"f12a":[295.4,303.6],"f12b":[141.4,149.6]},"S":[["o0","o1","red",3],["o1","o2","red",3],["o2","o3","red",3],["o3","o4","red",3],["o4","o5","red",3],["o5","o6","red",3],["o6","o7","red",3],["o7","o0","red",3],["o5","c1","red",3],["c1","c2","red",3],["c2","c3","red",3],["c3","c4","red",3],["c4","c5","red",3],["c5","o6","red",3],["f00a","f00b","yellow",1],["f01a","f01b","yellow",1],["f02a","f02b","yellow",1],["f10a","f10b","yellow",2],["f11a","f11b","yellow",2],["f12a","f12b","yellow",2]],"en":{"name":"Pomegranate","tip":"The yellow seeds come in two layers: \"/\" first, then \"\\\". The red rind sits on top."},"set":"anadolu","id":"Nar"},{"name":"Gül","tip":"Komşu yapraklar birbirinin üstüne biniyor: bir atlayarak ör.","N":{"g0":[236,190],"t0":[275,265],"g1":[225.5,215.5],"t1":[200,296],"g2":[200,226],"t2":[125,265],"g3":[174.5,215.5],"t3":[94,190],"g4":[164,190],"t4":[125,115],"g5":[174.5,164.5],"t5":[200,84],"g6":[200,154],"t6":[275,115],"g7":[225.5,164.5],"t7":[306,190],"s1":[200,336],"s2":[200,382],"l1":[160,316],"l2":[146,348],"r1":[240,316],"r2":[254,348]},"S":[["g0","t0","red",1],["t0","g2","red",1],["g1","t1","red",2],["t1","g3","red",2],["g2","t2","red",1],["t2","g4","red",1],["g3","t3","red",2],["t3","g5","red",2],["g4","t4","red",1],["t4","g6","red",1],["g5","t5","red",2],["t5","g7","red",2],["g6","t6","red",1],["t6","g0","red",1],["g7","t7","red",2],["t7","g1","red",2],["g0","g1","yellow",1],["g1","g2","yellow",1],["g2","g3","yellow",1],["g3","g4","yellow",1],["g4","g5","yellow",1],["g5","g6","yellow",1],["g6","g7","yellow",1],["g7","g0","yellow",1],["t1","s1","green",1],["s1","s2","green",1],["s1","l1","green",1],["l1","l2","green",1],["l2","s1","green",1],["s1","r1","green",1],["r1","r2","green",1],["r2","s1","green",1]],"en":{"name":"Rose","tip":"Neighbouring petals overlap: work every other petal."},"set":"anadolu","id":"Gül"},{"name":"Sekiz Köşe Yıldız","tip":"Kırmızı kare örülü: bazı kırmızı ilmekler sarının altında, bazıları üstünde. Örnekte araya boşluk bırakılan ip alttadır.","N":{"a0":[325,220],"a1":[200,345],"a2":[75,220],"a3":[200,95],"m0":[262.5,282.5],"m1":[137.5,282.5],"m2":[137.5,157.5],"m3":[262.5,157.5],"b0":[288.4,308.4],"b1":[111.6,308.4],"b2":[111.6,131.6],"b3":[288.4,131.6]},"S":[["a0","m0","red",1],["m0","a1","red",3],["a1","m1","red",1],["m1","a2","red",3],["a2","m2","red",1],["m2","a3","red",3],["a3","m3","red",1],["m3","a0","red",3],["b0","b1","yellow",2],["b1","b2","yellow",2],["b2","b3","yellow",2],["b3","b0","yellow",2]],"en":{"name":"Eight-Pointed Star","tip":"The red square is woven: some red stitches pass under the yellow, some over. In the sample, a thread broken by a gap runs underneath."},"set":"anadolu","id":"Sekiz Köşe Yıldız"},{"name":"Selçuklu Düğümü","tip":"Dört kat var: sarı en altta, kırmızı yeşilin bir altından bir üstünden geçiyor.","N":{"TL":[86,182],"Tm":[200,182],"TR":[314,182],"BR":[314,258],"Bm":[200,258],"BL":[86,258],"VTL":[162,104],"VTR":[238,104],"VBR":[238,336],"VBL":[162,336],"C":[200,220],"y0":[126,122],"y1":[274,122],"y2":[274,318],"y3":[126,318]},"S":[["TL","Tm","red",1],["Tm","TR","red",3],["TR","BR","red",1],["BR","Bm","red",1],["Bm","BL","red",3],["BL","TL","red",1],["VTL","VTR","green",2],["VTR","VBR","green",2],["VBR","VBL","green",2],["VBL","VTL","green",2],["C","y0","yellow",0],["C","y1","yellow",0],["C","y2","yellow",0],["C","y3","yellow",0]],"en":{"name":"Seljuk Knot","tip":"Four layers: yellow at the bottom, red weaving over and under the green."},"set":"anadolu","id":"Selçuklu Düğümü"},{"name":"Yıldız Çemberi","tip":"Beş kat! Yeşil çember yıldızın kollarının bir altından bir üstünden geçiyor.","N":{"a0":[200,88],"a1":[314.3,286],"a2":[85.7,286],"b0":[200,352],"b1":[85.7,154],"b2":[314.3,154],"m0":[257.1,187],"m1":[200,286],"m2":[142.8,187],"w0":[200,122],"w1":[249,135.1],"w2":[284.9,171],"w3":[298,220],"w4":[284.9,269],"w5":[249,304.9],"w6":[200,318],"w7":[151,304.9],"w8":[115.1,269],"w9":[102,220],"w10":[115.1,171],"w11":[151,135.1]},"S":[["a0","m0","red",1],["m0","a1","red",3],["a1","m1","red",1],["m1","a2","red",3],["a2","m2","red",1],["m2","a0","red",3],["b0","b1","yellow",2],["b1","b2","yellow",2],["b2","b0","yellow",2],["w0","w1","green",0],["w1","w2","green",4],["w2","w3","green",0],["w3","w4","green",4],["w4","w5","green",0],["w5","w6","green",4],["w6","w7","green",0],["w7","w8","green",4],["w8","w9","green",0],["w9","w10","green",4],["w10","w11","green",0],["w11","w0","green",4]],"en":{"name":"Star Wreath","tip":"Five layers! The green ring weaves over and under the arms of the star."},"set":"anadolu","id":"Yıldız Çemberi"},{"name":"Sultan Gülü","tip":"Renk sırası ile kat sırası aynı değil: kırmızı ve sarıyı dönüşümlü örmen gerekecek.","N":{"g0":[250,220],"t0":[297.6,317.6],"g1":[243.3,245],"t1":[235.7,353.3],"g2":[225,263.3],"t2":[164.3,353.3],"g3":[200,270],"t3":[102.4,317.6],"g4":[175,263.3],"t4":[66.7,255.7],"g5":[156.7,245],"t5":[66.7,184.3],"g6":[150,220],"t6":[102.4,122.4],"g7":[156.7,195],"t7":[164.3,86.7],"g8":[175,176.7],"t8":[235.7,86.7],"g9":[200,170],"t9":[297.6,122.4],"g10":[225,176.7],"t10":[333.3,184.3],"g11":[243.3,195],"t11":[333.3,255.7]},"S":[["g0","t0","red",1],["t0","g3","red",1],["g1","t1","yellow",2],["t1","g4","yellow",2],["g2","t2","red",3],["t2","g5","red",3],["g3","t3","yellow",1],["t3","g6","yellow",1],["g4","t4","red",2],["t4","g7","red",2],["g5","t5","yellow",3],["t5","g8","yellow",3],["g6","t6","red",1],["t6","g9","red",1],["g7","t7","yellow",2],["t7","g10","yellow",2],["g8","t8","red",3],["t8","g11","red",3],["g9","t9","yellow",1],["t9","g0","yellow",1],["g10","t10","red",2],["t10","g1","red",2],["g11","t11","yellow",3],["t11","g2","yellow",3],["g0","g1","green",1],["g1","g2","green",1],["g2","g3","green",1],["g3","g4","green",1],["g4","g5","green",1],["g5","g6","green",1],["g6","g7","green",1],["g7","g8","green",1],["g8","g9","green",1],["g9","g10","green",1],["g10","g11","green",1],["g11","g0","green",1]],"en":{"name":"Sultan's Rose","tip":"Colour order and layer order differ: you will have to alternate red and yellow."},"set":"anadolu","id":"Sultan Gülü"},{"name":"Çam Ağacı","tip":"Sarı süs zincirleri ağacın üstünden geçiyor: önce ağacı ve gövdeyi işle.","N":{"t0":[200,92],"t1":[160,160],"t2":[180,160],"t3":[140,228],"t4":[168,228],"t5":[118,298],"t6":[185,298],"t7":[215,298],"t8":[282,298],"t9":[232,228],"t10":[260,228],"t11":[220,160],"t12":[240,160],"k1":[185,344],"k2":[215,344],"g1":[128,200],"g2":[272,176],"g3":[112,268],"g4":[288,244],"y1":[200,60],"y2":[172,72],"y3":[228,72]},"S":[["t0","t1","green",1],["t1","t2","green",1],["t2","t3","green",1],["t3","t4","green",1],["t4","t5","green",1],["t5","t6","green",1],["t6","t7","green",1],["t7","t8","green",1],["t8","t9","green",1],["t9","t10","green",1],["t10","t11","green",1],["t11","t12","green",1],["t12","t0","green",1],["t6","k1","red",1],["k1","k2","red",1],["k2","t7","red",1],["g1","g2","yellow",2],["g3","g4","yellow",2],["t0","y1","yellow",1],["t0","y2","yellow",1],["t0","y3","yellow",1]],"en":{"name":"Christmas Tree","tip":"The yellow garlands pass over the tree: stitch the tree and trunk first."},"set":"xmas","id":"Çam Ağacı"},{"name":"Kar Tanesi","tip":"Kırmızı çubuklar beyaz kolların altından geçiyor.","N":{"C":[200,218],"a0":[200,90],"i0l":[178.8,159.7],"i0r":[221.2,159.7],"o0l":[177.5,120.6],"o0r":[222.5,120.6],"a1":[310.9,154],"i1l":[239.9,170.5],"i1r":[261.1,207.2],"o1l":[273.1,149.8],"o1r":[295.6,188.8],"a2":[310.9,282],"i2l":[261.1,228.8],"i2r":[239.9,265.5],"o2l":[295.6,247.2],"o2r":[273.1,286.2],"a3":[200,346],"i3l":[221.2,276.3],"i3r":[178.8,276.3],"o3l":[222.5,315.4],"o3r":[177.5,315.4],"a4":[89.1,282],"i4l":[160.1,265.5],"i4r":[138.9,228.8],"o4l":[126.9,286.2],"o4r":[104.4,247.2],"a5":[89.1,154],"i5l":[138.9,207.2],"i5r":[160.1,170.5],"o5l":[104.4,188.8],"o5r":[126.9,149.8]},"S":[["C","a0","white",2],["i0l","i0r","red",1],["o0l","o0r","red",1],["C","a1","white",2],["i1l","i1r","red",1],["o1l","o1r","red",1],["C","a2","white",2],["i2l","i2r","red",1],["o2l","o2r","red",1],["C","a3","white",2],["i3l","i3r","red",1],["o3l","o3r","red",1],["C","a4","white",2],["i4l","i4r","red",1],["o4l","o4r","red",1],["C","a5","white",2],["i5l","i5r","red",1],["o5l","o5r","red",1]],"en":{"name":"Snowflake","tip":"The red bars run under the white arms."},"set":"xmas","id":"Kar Tanesi"},{"name":"Noel Baba","tip":"Beyaz kürk bant ve ponpon kırmızı külahın üstünde.","N":{"tip":[212,88],"hl":[140,200],"hr":[260,200],"p1":[212,62],"p2":[238,88],"p3":[212,114],"p4":[186,88],"b1":[112,178],"b2":[288,178],"b3":[288,212],"b4":[112,212],"e1":[156,228],"e2":[180,230],"e3":[220,230],"e4":[244,228],"n1":[190,250],"n2":[210,250],"m0":[200,268],"ml":[158,284],"mr":[242,284],"d1":[126,236],"d2":[138,292],"d3":[168,332],"d4":[200,348],"d5":[232,332],"d6":[262,292],"d7":[274,236]},"S":[["hl","tip","red",1],["tip","hr","red",1],["hl","hr","red",1],["p1","p2","white",2],["p2","p3","white",2],["p3","p4","white",2],["p4","p1","white",2],["b1","b2","white",2],["b2","b3","white",2],["b3","b4","white",2],["b4","b1","white",2],["e1","e2","yellow",1],["e3","e4","yellow",1],["n1","n2","red",1],["n2","m0","red",1],["m0","n1","red",1],["m0","ml","white",1],["m0","mr","white",1],["d1","d2","white",1],["d2","d3","white",1],["d3","d4","white",1],["d4","d5","white",1],["d5","d6","white",1],["d6","d7","white",1]],"en":{"name":"Santa Claus","tip":"The white fur band and pompom sit on top of the red hat."},"set":"xmas","id":"Noel Baba"}]/*/LEVELS*/;
+const FREE=3,STEP_COST=3,WIN_FIRST=10,WIN_CLEAN=5,WIN_AGAIN=2,START_BNC=10;
+const FLOWER='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52"><path d="M8 44C14 38 20 33 25 27" stroke="#3f8a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M13 39C5 38 2 31 4 26C11 28 15 33 13 39Z" fill="#4f9a45" stroke="#245a22" stroke-width=".8"/><path d="M18 34C21 43 29 47 34 45C32 38 25 34 18 34Z" fill="#3f8a3a" stroke="#245a22" stroke-width=".8"/><g transform="translate(27 21)" fill="#c8383a" stroke="#8e2224" stroke-width=".8"><ellipse cy="-8.5" rx="5.6" ry="8.5"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(72)"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(144)"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(216)"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(288)"/><circle r="4.2" fill="#e0ad35" stroke="#a5781a"/></g></svg>';
+const BEAD='<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="url(#bead)" stroke="#0f4a48" stroke-width=".8"/><ellipse cx="9" cy="9" rx="2" ry="2.6" fill="#0d3b39" opacity=".7"/><circle cx="6.3" cy="5.8" r="1.6" fill="#fff" opacity=".7"/></svg>';
+try{const ic=document.createElement('link');ic.rel='icon';ic.href='data:image/svg+xml,'+encodeURIComponent(FLOWER);document.head.appendChild(ic)}catch(e){}
+
+// ---------- Kayıt ----------
+const store={get(k,d){try{const v=localStorage.getItem('oya.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('oya.'+k,JSON.stringify(v))}catch(e){}}};
+let mine=store.get('mine',[]),done=new Set(store.get('done2',[])),bnc=store.get('bnc',START_BNC),stepsOpen=store.get('steps',{});
+const numberSets=()=>{const c={};[...BUILT,...mine].forEach(l=>{if(!l.set)l.set='mine';c[l.set]=(c[l.set]||0)+1;l.no=c[l.set]})};
+const all=()=>{numberSets();return [...BUILT,...mine]};
 
 // ---------- Dil ----------
 const T={
  tr:{pattern:'Desen',undo:'Sök',reset:'Yeniden',undoA:'Son ilmeği sök',resetA:'Bütün ilmekleri sök',hint:'• Makara seç, iğneyi düğümden düğüme çek •',
   book:'Desen defteri',order:'Örme sırası',close:'Kapat',zoomA:'Örneği ve örme sırasını göster',ttlA:'Desen defterini aç',
-  c_red:'kırmızı',c_green:'yeşil',c_yellow:'sarı',stitches:n=>`${n} ilmek`,layers:n=>`${n} kat`,
+  c_red:'kırmızı',c_green:'yeşil',c_yellow:'sarı',c_white:'beyaz',stitches:n=>`${n} ilmek`,layers:n=>`${n} kat`,st:n=>'ilmek',
   stepAll:'Bitmiş hali',step:(i,n)=>`${i}. adım / ${n}`,prev:'Önceki adım',next:'Sonraki adım',
   allNote:'Araya boşluk bırakılan ip, üstten geçen ipin altındadır. Hangi ilmeği önce atacağını görmek için okla adım adım ilerle.',
+  lockNote:n=>` Adımlar boncukla açılır: her adım ${n} boncuk.`,
   stepNote:p=>`Bu adımda ${p} atılır. Soluk görünenler önceki adımlarda atıldı, kesikli çizgiler sonraki adımlarda gelecek.`,and:' ve ',
+  unlock:n=>`Bu adımı aç · ${n} boncuk`,needPrev:k=>`Önce ${k}. adımı aç.`,poor:'Boncuğun yetmiyor. Yeni desenler bitirerek boncuk kazanabilirsin.',lockedQ:'Bu adım kilitli.',
   needSpool:'Önce alttan bir makara seç.',empty:'Bu makarada ip kalmadı. Sök ile geri alabilirsin.',follow:'İğneyi kesikli çizgi boyunca çek.',already:'Bu ilmek zaten atılmış.',
   knot:'Düğüm oldu! Bu ilmek üstteki ipin altında kalmalıydı. Önce alttakileri işle.',wrong:c=>`Bu ilmek ${c} olmalı. Örneğe bak.`,nothing:'Sökülecek ilmek yok.',
-  done:n=>`${n} bitti!`,doneP:'Oya tamamlandı, eline sağlık.',lastP:'Desen defterinin son sayfasıydı. Yeni desenler yolda.',nextB:'Sonraki desen',firstB:'Defterin başına dön',
-  share:'Paylaş',shareA:'Oyanı paylaş',shareTitle:'Oyanı paylaş',shareHint:'Resmi kaydetmek için üzerine uzun bas (bilgisayarda sağ tık → Resmi farklı kaydet).',copy:'Yazıyı kopyala',copied:'Kopyalandı',copyFail:'Kopyalanamadı',
+  done:n=>`${n} bitti!`,doneP:'Oya tamamlandı, eline sağlık.',lastP:'Bu defterin son sayfasıydı.',nextB:'Sonraki desen',firstB:'Defterin başına dön',
+  earned:(n,c)=>`+${n} boncuk`+(c?' · düğümsüz':''),
+  share:'Paylaş',shareA:'Oyanı paylaş',shareTitle:'Oyanı paylaş',shareHint:'Resmi kaydetmek için üzerine uzun bas (bilgisayarda sağ tık → Resmi farklı kaydet).',copy:'Kopyala',copied:'Kopyalandı',copyFail:'Kopyalanamadı',
   shareText:(n,k)=>`İğne Oyası'nda "${n}" desenini ${k} ilmekle işledim.`,pic:(no,k)=>`Desen ${no} · ${k} ilmek · İğne Oyası`,
-  spoolA:(c,n)=>`${c} makara, ${n} ip kaldı`,mute:'Sesi kapat',unmute:'Sesi aç',hoopA:'Kasnak'},
+  spoolA:(c,n)=>`${c} makara, ${n} ip kaldı`,mute:'Sesi kapat',unmute:'Sesi aç',hoopA:'Kasnak',bncA:n=>`${n} boncuk`,
+  setA:'Anadolu',setX:'Yılbaşı',setM:'Benim desenlerim',newP:'Yeni desen çiz',editA:'Düzenle',untitled:'Adsız desen',
+  eName:'Desen adı',eTry:'Dene',expB:'Dışa aktar',eDraw:'Çiz',eDel:'Sil',eMir:'Ayna',eUndo:'Geri al',eClr:'Temizle',
+  eStat:(n,k,i)=>`${n} ilmek · ${k} kat`+(i?` · ${i} sorun`:''),
+  eHelp:'Boş yere dokun: düğüm. Düğümden sürükle: ilmek. Sonra çizdiğin ip üstte kalır.',
+  eEmpty:'Önce birkaç ilmek çiz.',eIssues:'Kırmızı halkalı düğümler bir ipin üstüne denk geliyor. Onları sil ya da ipi başka yerden geçir.',
+  expTitle:'Dışa aktar',expHint:'Bu metin desenin tamamını içerir. Kopyalayıp saklayabilir ya da paylaşabilirsin.',delP:'Bu deseni sil',delSure:'Silmek için tekrar bas'},
  en:{pattern:'Pattern',undo:'Unpick',reset:'Restart',undoA:'Unpick the last stitch',resetA:'Unpick all stitches',hint:'• Pick a spool, pull the needle knot to knot •',
   book:'Pattern book',order:'Stitch order',close:'Close',zoomA:'Show the sample and stitch order',ttlA:'Open the pattern book',
-  c_red:'red',c_green:'green',c_yellow:'yellow',stitches:n=>`${n} stitches`,layers:n=>`${n} layers`,
+  c_red:'red',c_green:'green',c_yellow:'yellow',c_white:'white',stitches:n=>`${n} stitches`,layers:n=>`${n} layers`,st:n=>n>1?'stitches':'stitch',
   stepAll:'Finished piece',step:(i,n)=>`Step ${i} of ${n}`,prev:'Previous step',next:'Next step',
   allNote:'A thread broken by a gap runs under the thread that crosses it. Use the arrows to see which stitches come first.',
+  lockNote:n=>` Steps are unlocked with beads: ${n} beads each.`,
   stepNote:p=>`This step: ${p}. Faded threads were stitched in earlier steps; dashed lines come later.`,and:' and ',
+  unlock:n=>`Unlock this step · ${n} beads`,needPrev:k=>`Unlock step ${k} first.`,poor:'Not enough beads. Finish new patterns to earn more.',lockedQ:'This step is locked.',
   needSpool:'Pick a spool from the tray first.',empty:'This spool is empty. Unpick to get thread back.',follow:'Pull the needle along a dashed line.',already:'That stitch is already done.',
   knot:'Knotted! This stitch should lie under that thread. Work the lower ones first.',wrong:c=>`This stitch should be ${c}. Check the sample.`,nothing:'Nothing to unpick.',
-  done:n=>`${n} complete!`,doneP:'Your oya is finished. Beautiful work.',lastP:'That was the last page of the pattern book. More patterns are on the way.',nextB:'Next pattern',firstB:'Back to page one',
-  share:'Share',shareA:'Share your oya',shareTitle:'Share your oya',shareHint:'Long-press the picture to save it (on a computer: right-click → Save image as).',copy:'Copy text',copied:'Copied',copyFail:'Could not copy',
+  done:n=>`${n} complete!`,doneP:'Your oya is finished. Beautiful work.',lastP:'That was the last page of this book.',nextB:'Next pattern',firstB:'Back to page one',
+  earned:(n,c)=>`+${n} beads`+(c?' · no knots':''),
+  share:'Share',shareA:'Share your oya',shareTitle:'Share your oya',shareHint:'Long-press the picture to save it (on a computer: right-click → Save image as).',copy:'Copy',copied:'Copied',copyFail:'Could not copy',
   shareText:(n,k)=>`I stitched the "${n}" pattern in ${k} stitches in İğne Oyası, a Turkish needle-lace puzzle.`,pic:(no,k)=>`Pattern ${no} · ${k} stitches · İğne Oyası`,
-  spoolA:(c,n)=>`${c} spool, ${n} left`,mute:'Mute',unmute:'Unmute',hoopA:'Embroidery hoop'}};
+  spoolA:(c,n)=>`${c} spool, ${n} left`,mute:'Mute',unmute:'Unmute',hoopA:'Embroidery hoop',bncA:n=>`${n} beads`,
+  setA:'Anatolia',setX:'New Year',setM:'My patterns',newP:'Draw a new pattern',editA:'Edit',untitled:'Untitled pattern',
+  eName:'Pattern name',eTry:'Try',expB:'Export',eDraw:'Draw',eDel:'Erase',eMir:'Mirror',eUndo:'Undo',eClr:'Clear',
+  eStat:(n,k,i)=>`${n} stitches · ${k} layers`+(i?` · ${i} issues`:''),
+  eHelp:'Tap: add a knot. Drag from a knot: add a stitch. Threads drawn later lie on top.',
+  eEmpty:'Draw a few stitches first.',eIssues:'Knots with a red ring sit on another thread. Erase them or route the thread elsewhere.',
+  expTitle:'Export',expHint:'This text holds the whole pattern. Copy it to keep or share it.',delP:'Delete this pattern',delSure:'Tap again to delete'}};
 let lang='';try{lang=localStorage.getItem('oya.lang')||''}catch(e){}
 if(lang!=='tr'&&lang!=='en')lang=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en';
 const t=(k,...a)=>{const v=T[lang][k];return typeof v==='function'?v(...a):v};
-const nm=l=>lang==='en'?l.en.name:l.name, tp=l=>lang==='en'?l.en.tip:l.tip;
+const nm=l=>lang==='en'&&l.en?l.en.name:l.name, tp=l=>l.en?(lang==='en'?l.en.tip:l.tip):'';
+const isFree=l=>l.set==='mine'||l.no<=FREE;
+const opened=l=>isFree(l)?99:(stepsOpen[l.id]||0);
 
 // ---------- Ses (dosyasız, Web Audio ile) ----------
 let AC=null,NB=null,muted=false;try{muted=localStorage.getItem('oya.mute')==='1'}catch(e){}
@@ -237,12 +317,13 @@ function env(g,t0,a,pk,dur){g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRa
 function noise(dur,type,f0,f1,q,vol,delay=0){const a=ac();if(!a)return;const t0=a.currentTime+delay,s=a.createBufferSource();s.buffer=NB;const f=a.createBiquadFilter();f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,t0);f.frequency.exponentialRampToValueAtTime(f1,t0+dur);const g=a.createGain();env(g,t0,.006,vol,dur);s.connect(f).connect(g).connect(a.destination);s.start(t0,Math.random()*.5);s.stop(t0+dur+.05)}
 function tone(f0,f1,dur,type,vol,delay=0){const a=ac();if(!a)return;const t0=a.currentTime+delay,o=a.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t0);o.frequency.exponentialRampToValueAtTime(f1,t0+dur);const g=a.createGain();env(g,t0,.004,vol,dur);o.connect(g).connect(a.destination);o.start(t0);o.stop(t0+dur+.05)}
 const SFX={
- spool:()=>{tone(300,150,.11,'sine',.32);noise(.05,'bandpass',1600,800,4,.3)},          // makara tablaya "tok"
- tick:()=>{noise(.025,'highpass',5000,7000,1,.12)},                                       // iğne düğüme değer
- stitch:()=>{noise(.22,'bandpass',3400,650,1.1,.2);tone(1100,700,.04,'triangle',.07,.19)}, // ip bezden çekilir
- knot:()=>{tone(130,70,.22,'sine',.42);noise(.12,'lowpass',700,200,1,.22)},               // düğüm
- undo:()=>{noise(.16,'bandpass',650,2800,1.1,.17)},                                       // sökme
+ spool:()=>{tone(300,150,.11,'sine',.32);noise(.05,'bandpass',1600,800,4,.3)},
+ tick:()=>{noise(.025,'highpass',5000,7000,1,.12)},
+ stitch:()=>{noise(.22,'bandpass',3400,650,1.1,.2);tone(1100,700,.04,'triangle',.07,.19)},
+ knot:()=>{tone(130,70,.22,'sine',.42);noise(.12,'lowpass',700,200,1,.22)},
+ undo:()=>{noise(.16,'bandpass',650,2800,1.1,.17)},
  ui:()=>{tone(560,440,.06,'sine',.13)},
+ bead:()=>{tone(1800,1750,.12,'sine',.12);tone(2400,2350,.14,'sine',.1,.07)},
  win:()=>{[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,f*1.001,.7,'triangle',.16,i*.13))}};
 
 // ---------- Geometri ----------
@@ -254,7 +335,10 @@ function inter(N,s,t){
  return ((d1>0)!==(d2>0))&&((d3>0)!==(d4>0))&&d1&&d2&&d3&&d4;
 }
 function ipt(N,s,t){const [x1,y1]=N[s[0]],[x2,y2]=N[s[1]],[x3,y3]=N[t[0]],[x4,y4]=N[t[1]],d=(x1-x2)*(y3-y4)-(y1-y2)*(x3-x4),u=((x1-x3)*(y3-y4)-(y1-y3)*(x3-x4))/d;return [x1+u*(x2-x1),y1+u*(y2-y1)]}
-function box(pad,lv){const v=Object.values(lv.N),xs=v.map(p=>p[0]),ys=v.map(p=>p[1]),x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad,m=Math.max(w,h);return [x0-(m-w)/2,y0-(m-h)/2,m,m].join(' ')}
+function distSeg(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1];let u=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1);u=Math.max(0,Math.min(1,u));return Math.hypot(p[0]-a[0]-u*dx,p[1]-a[1]-u*dy)}
+function box(pad,lv){const v=Object.values(lv.N);if(!v.length)return '0 0 400 440';const xs=v.map(p=>p[0]),ys=v.map(p=>p[1]),x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad,m=Math.max(w,h);return [x0-(m-w)/2,y0-(m-h)/2,m,m].join(' ')}
+// Çizim sırası → kat: her ip, kestiği önceki iplerin en üstündekinden bir kat yukarıda durur
+function withLayers(N,S){const out=[];S.forEach(s=>{let ly=1;out.forEach(o=>{if(inter(N,s,o)&&o[3]>=ly)ly=o[3]+1});out.push([s[0],s[1],s[2],ly])});return out}
 
 // ---------- Çizim ----------
 const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
@@ -263,33 +347,29 @@ function stitch(p,a,b,c,w=1){const [x1,y1]=a,[x2,y2]=b,C=COL[c];
  el('line',{x1,y1,x2,y2,stroke:C.d,'stroke-width':7.5*w,'stroke-linecap':'round',filter:'url(#sh)'},p);
  el('line',{x1,y1,x2,y2,stroke:C.c,'stroke-width':6*w,'stroke-linecap':'round'},p);
  el('line',{x1,y1,x2,y2,stroke:C.l,'stroke-width':2*w,'stroke-linecap':'round','stroke-dasharray':(4*w)+' '+(4*w),opacity:.9},p)}
-// Üstteki ipin altına bez renginde kısa bir "boşluk" çizer: alttaki ip kesik görünür
 function halo(p,N,top,under,w,fab){const P=ipt(N,top,under),A=N[top[0]],B=N[top[1]],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),ux=dx/l,uy=dy/l,r=12*w;
  el('line',{x1:P[0]-ux*r,y1:P[1]-uy*r,x2:P[0]+ux*r,y2:P[1]+uy*r,'stroke-width':13*w,style:'stroke:'+fab},p)}
-// list: alttan üste [{s,a,b,c,op,k}]
 function drawSet(p,N,list,w,fab){list.forEach((it,j)=>{const g=el('g',{},p);if(it.op<1)g.setAttribute('opacity',it.op);if(it.k)g.setAttribute('data-k',it.k);
  for(let i=0;i<j;i++)if(inter(N,it.s,list[i].s))halo(g,N,it.s,list[i].s,w,fab);stitch(g,N[it.a],N[it.b],it.c,w)})}
-const target=lv=>[...lv.S].sort((a,b)=>a[3]-b[3]).map(s=>({s,a:s[0],b:s[1],c:s[2]}));
+const target=lv=>lv.S.map((s,i)=>({s,a:s[0],b:s[1],c:s[2],i})).sort((a,b)=>a.s[3]-b.s[3]||a.i-b.i);
 const layersOf=lv=>[...new Set(lv.S.map(s=>s[3]))].sort((a,b)=>a-b);
+const beadHTML=n=>BEAD+'<span>'+n+'</span>';
 
-// ---------- Durum ----------
+// ---------- Oyun durumu ----------
 const hoop=$('hoop'),G={g:$('guides'),t:$('threads'),d:$('drag'),n:$('nodes'),nd:$('needle')};
-let L,segMap,placed,sel,cap,drag=null,pending=null,li=0,step=0,done=new Set();
-try{li=Math.min(+localStorage.getItem('oya.lvl')||0,LEVELS.length-1);done=new Set(JSON.parse(localStorage.getItem('oya.done')||'[]'))}catch(e){}
-const left=c=>cap[c]-placed.filter(p=>p.c===c).length;
-const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let L,segMap,placed,sel,cap,drag=null,pending=null,view=0,mistakes=0;
 
-function load(i){
- li=i;L=LEVELS[i];save('oya.lvl',i);
+function load(id){
+ const list=all();L=list.find(l=>l.id===id)||list[0];store.set('cur',L.id);
  segMap={};L.S.forEach(s=>segMap[key(s[0],s[1])]=s);
  cap={};ORDER.forEach(c=>cap[c]=L.S.filter(s=>s[2]===c).length);
- placed=[];sel=null;pending=null;
+ placed=[];sel=null;pending=null;mistakes=0;
  $('win').classList.remove('on');$('shr').classList.remove('on');
- header();preview();render();toast(tp(L),4200);
+ header();preview();render();const tip=tp(L);if(tip)toast(tip,4200);
 }
+const left=c=>cap[c]-placed.filter(p=>p.c===c).length;
 function header(){$('lvlNo').textContent=t('pattern')+' '+L.no;$('lvlName').textContent=nm(L)}
 function preview(){const pv=$('pv');pv.innerHTML='';pv.setAttribute('viewBox',box(18,L));drawSet(pv,L.N,target(L),1.6,'var(--pvbg)')}
-
 function render(){
  G.g.innerHTML='';G.t.innerHTML='';G.n.innerHTML='';G.nd.innerHTML='';
  const dn=new Set(placed.map(p=>key(p.s[0],p.s[1])));
@@ -307,18 +387,18 @@ function needle(x,y){
  el('line',{x1:0,y1:0,x2:0,y2:88,stroke:'#6f7378','stroke-width':4.2,'stroke-linecap':'round'},g);
  el('line',{x1:-1,y1:4,x2:-1,y2:84,stroke:'#e9edf0','stroke-width':1.3},g);
  el('ellipse',{cx:0,cy:80,rx:1.4,ry:5,fill:'#f2eadb'},g);
- if(sel)el('path',{d:'M0 80 C 18 100, -10 120, 22 140',stroke:COL[sel].c,'stroke-width':2.6,fill:'none','stroke-linecap':'round'},g);
+ if(sel)el('path',{d:'M0 80 C 18 100, -10 120, 22 140',stroke:sel==='white'?COL.white.d:COL[sel].c,'stroke-width':2.6,fill:'none','stroke-linecap':'round'},g);
 }
 
 // ---------- Makaralar ----------
 function spoolSVG(c){const C=COL[c];
  return `<svg viewBox="0 0 84 104" aria-hidden="true"><defs>
- <pattern id="tw-${c}" width="4" height="3.2" patternUnits="userSpaceOnUse"><rect width="4" height="3.2" fill="${C.c}"/><path d="M-1 3.4L4.5-.4" stroke="${C.l}" stroke-width="1.2" opacity=".75"/><path d="M1 3.6L5.6 .2" stroke="${C.d}" stroke-width=".5" opacity=".5"/><path d="M0 3.1H4" stroke="${C.d}" stroke-width=".7" opacity=".7"/></pattern>
+ <pattern id="tw-${c}" width="4" height="3.2" patternUnits="userSpaceOnUse"><rect width="4" height="3.2" fill="${C.c}"/><path d="M-1 3.4L4.5-.4" stroke="${c==='white'?'#e6dfd2':C.l}" stroke-width="1.2" opacity=".75"/><path d="M1 3.6L5.6 .2" stroke="${C.d}" stroke-width=".5" opacity=".5"/><path d="M0 3.1H4" stroke="${C.d}" stroke-width=".7" opacity=".7"/></pattern>
  <linearGradient id="cy-${c}" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".3" stop-color="#fff" stop-opacity=".28"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset=".85" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></linearGradient>
  <linearGradient id="wd-${c}" x1="0" x2="1"><stop offset="0" stop-color="#a87443"/><stop offset=".4" stop-color="#ecc996"/><stop offset="1" stop-color="#9c6a3c"/></linearGradient></defs>
  <ellipse cx="42" cy="92" rx="36" ry="9" fill="#7d5430"/><rect x="6" y="83" width="72" height="9" fill="url(#wd-${c})"/><ellipse cx="42" cy="83" rx="36" ry="9" fill="#e3bd8b"/>
  <path d="M13 24H71V84Q42 89 13 84Z" fill="url(#tw-${c})"/><path d="M13 24H71V84Q42 89 13 84Z" fill="url(#cy-${c})"/>
- <path d="M71 44q9 7 5 19q-2 6 2 11" stroke="${C.c}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M71 44q9 7 5 19" stroke="${C.l}" stroke-width=".6" fill="none" opacity=".8"/>
+ <path d="M71 44q9 7 5 19q-2 6 2 11" stroke="${c==='white'?C.d:C.c}" stroke-width="1.8" fill="none" stroke-linecap="round"/>
  <rect x="6" y="15" width="72" height="9" fill="url(#wd-${c})"/><ellipse cx="42" cy="24" rx="36" ry="3" fill="#000" opacity=".18"/>
  <ellipse cx="42" cy="15" rx="36" ry="9" fill="#ecca9a"/><ellipse cx="42" cy="15" rx="28" ry="6.5" fill="none" stroke="#c99a68" stroke-width=".8"/>
  <ellipse cx="42" cy="15" rx="8" ry="2.8" fill="#5c3a1f"/></svg>`}
@@ -329,103 +409,132 @@ function tray(){
 $('spools').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b)return;const c=b.dataset.c;
  if(left(c)<=0){toast(t('empty'));return}SFX.spool();sel=sel===c?null:c;render()});
 
-let tt;function toast(m,ms=2400){const x=$('toast');x.textContent=m;x.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>x.classList.remove('on'),ms)}
-function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
+const tts={};function toast(m,ms=2400,id='toast'){const x=$(id);x.textContent=m;x.classList.add('on');clearTimeout(tts[id]);tts[id]=setTimeout(()=>x.classList.remove('on'),ms)}
+function shake(id='stage'){const s=$(id);s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
 
 // ---------- İğne ----------
-function pt(e){const p=hoop.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(hoop.getScreenCTM().inverse())}
-function near(p){let best=null,bd=20*20;for(const id in L.N){const [x,y]=L.N[id],d=(x-p.x)**2+(y-p.y)**2;if(d<bd){bd=d;best=id}}return best}
+function svgPt(svg,e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+function nearIn(N,p,r){let best=null,bd=r*r;for(const id in N){const [x,y]=N[id],d=(x-p.x)**2+(y-p.y)**2;if(d<bd){bd=d;best=id}}return best}
 function attempt(a,b){
  const k=key(a,b),s=segMap[k];
  if(!s){toast(t('follow'));shake();return}
  if(placed.some(p=>key(p.s[0],p.s[1])===k)){toast(t('already'));return}
  if(left(sel)<=0){toast(t('empty'));shake();return}
  const block=placed.find(p=>inter(L.N,s,p.s)&&s[3]<p.s[3]);
- if(block){SFX.knot();toast(t('knot'),3400);shake();const g=G.t.querySelector(`[data-k="${key(block.s[0],block.s[1])}"]`);g&&g.animate&&g.animate([{opacity:1},{opacity:.2},{opacity:1},{opacity:.2},{opacity:1}],{duration:900});return}
+ if(block){mistakes++;SFX.knot();toast(t('knot'),3400);shake();const g=G.t.querySelector(`[data-k="${key(block.s[0],block.s[1])}"]`);g&&g.animate&&g.animate([{opacity:1},{opacity:.2},{opacity:1},{opacity:.2},{opacity:1}],{duration:900});return}
  placed.push({s,from:a,to:b,c:sel});SFX.stitch();
- if(sel!==s[2])toast(t('wrong',t('c_'+s[2])));
+ if(sel!==s[2]){mistakes++;toast(t('wrong',t('c_'+s[2])))}
  if(left(sel)<=0)sel=null;
  render();
  if(placed.length===L.S.length&&placed.every(p=>p.c===p.s[2]))setTimeout(win,350);
 }
 hoop.addEventListener('pointerdown',e=>{
- ac();const id=near(pt(e));if(!id)return;
+ ac();const id=nearIn(L.N,svgPt(hoop,e),20);if(!id)return;
  if(!sel){toast(t('needSpool'));return}
  SFX.tick();
  if(pending&&pending!==id){const a=pending;pending=null;attempt(a,id);return}
  drag={from:id};hoop.setPointerCapture(e.pointerId);
 });
 hoop.addEventListener('pointermove',e=>{
- if(!drag)return;const p=pt(e),[x,y]=L.N[drag.from];G.d.innerHTML='';
- el('line',{x1:x,y1:y,x2:p.x,y2:p.y,stroke:COL[sel].c,'stroke-width':4,'stroke-linecap':'round',opacity:.75},G.d);
- const h=near(p);if(h&&h!==drag.from){const [hx,hy]=L.N[h];el('circle',{cx:hx,cy:hy,r:11,fill:'none',stroke:COL[sel].c,'stroke-width':2.5},G.d)}
+ if(!drag)return;const p=svgPt(hoop,e),[x,y]=L.N[drag.from];G.d.innerHTML='';
+ el('line',{x1:x,y1:y,x2:p.x,y2:p.y,stroke:sel==='white'?COL.white.d:COL[sel].c,'stroke-width':4,'stroke-linecap':'round',opacity:.75},G.d);
+ const h=nearIn(L.N,p,20);if(h&&h!==drag.from){const [hx,hy]=L.N[h];el('circle',{cx:hx,cy:hy,r:11,fill:'none',stroke:COL[sel].d,'stroke-width':2.5},G.d)}
 });
 hoop.addEventListener('pointerup',e=>{
- if(!drag)return;const to=near(pt(e)),from=drag.from;drag=null;G.d.innerHTML='';
+ if(!drag)return;const to=nearIn(L.N,svgPt(hoop,e),20),from=drag.from;drag=null;G.d.innerHTML='';
  if(to&&to!==from)attempt(from,to);else{pending=from;render()}
 });
 hoop.addEventListener('pointercancel',()=>{drag=null;G.d.innerHTML=''});
 $('undo').onclick=()=>{if(!placed.length){toast(t('nothing'));return}SFX.undo();placed.pop();pending=null;$('shr').classList.remove('on');render()};
-$('reset').onclick=()=>{SFX.undo();load(li)};
+$('reset').onclick=()=>{SFX.undo();load(L.id)};
 
-// ---------- Bitiş ----------
+// ---------- Bitiş ve boncuk ----------
+const setList=()=>all().filter(l=>l.set===L.set);
 function win(){
- done.add(li);save('oya.done',JSON.stringify([...done]));SFX.win();
+ const first=!done.has(L.id),clean=mistakes===0;
+ let gain=L.set==='mine'?0:first?WIN_FIRST+(clean?WIN_CLEAN:0):WIN_AGAIN;
+ done.add(L.id);store.set('done2',[...done]);bnc+=gain;store.set('bnc',bnc);
+ SFX.win();if(gain)setTimeout(SFX.bead,700);
  $('shr').classList.add('on');
- const last=li===LEVELS.length-1;
- $('winT').textContent=t('done',nm(L));$('winP').textContent=last?t('lastP'):t('doneP');
- $('next').textContent=last?t('firstB'):t('nextB');$('win').classList.add('on');
+ const sl=setList(),last=sl.indexOf(L)===sl.length-1;
+ $('winT').textContent=t('done',nm(L));$('winP').textContent=last&&sl.length>1?t('lastP'):t('doneP');
+ const wb=$('winB');wb.style.display=gain?'':'none';wb.innerHTML=BEAD+'<span></span>';wb.lastChild.textContent=t('earned',gain,first&&clean);
+ $('next').textContent=last?t('firstB'):t('nextB');$('next').style.display=sl.length>1?'':'none';$('win').classList.add('on');
 }
-$('next').onclick=()=>{SFX.ui();load(li===LEVELS.length-1?0:li+1)};
+$('next').onclick=()=>{SFX.ui();const sl=setList(),i=sl.indexOf(L);load((sl[i+1]||sl[0]).id)};
 $('winShare').onclick=()=>{$('win').classList.remove('on');$('shr').click()};
 
-// ---------- Örme sırası ----------
+// ---------- Örme sırası (adımlar boncukla açılır) ----------
 function orderDraw(){
- const zv=$('zv'),Ls=layersOf(L),n=Ls.length,all=step>=n,cur=Ls[step];
- zv.innerHTML='';zv.setAttribute('viewBox',box(14,L));
- if(!all)L.S.filter(s=>s[3]>cur).forEach(s=>{const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]];el('line',{x1,y1,x2,y2,stroke:'#a88a66','stroke-width':1.4,'stroke-dasharray':'5 5'},zv)});
- drawSet(zv,L.N,target(L).filter(it=>all||it.s[3]<=cur).map(it=>({...it,op:all||it.s[3]===cur?1:.28})),1,'var(--zbg)');
- for(const id in L.N){const [cx,cy]=L.N[id];el('circle',{cx,cy,r:4,class:'node'},zv)}
- $('zs').textContent=all?t('stepAll'):t('step',step+1,n);
- $('zp').disabled=step===0;$('zn').disabled=all;
+ const zv=$('zv'),Ls=layersOf(L),n=Ls.length,k=view-1,cur=Ls[k],open=opened(L),lock=$('zlock');
+ zv.innerHTML='';zv.setAttribute('viewBox',box(14,L));lock.classList.remove('on');
+ $('zB').innerHTML=beadHTML(bnc);$('zB').style.display=isFree(L)?'none':'';
+ const guides=f=>L.S.filter(f).forEach(s=>{const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]];el('line',{x1,y1,x2,y2,stroke:'#a88a66','stroke-width':1.4,'stroke-dasharray':'5 5'},zv)});
+ const nodes=()=>{for(const id in L.N){const [cx,cy]=L.N[id];el('circle',{cx,cy,r:4,class:'node'},zv)}};
+ $('zs').textContent=view===0?t('stepAll'):t('step',view,n);
+ $('zp').disabled=view===0;$('zn').disabled=view>=n;
  const note=$('znote');
- if(all)note.textContent=t('allNote');
- else{const cnt={};L.S.filter(s=>s[3]===cur).forEach(s=>cnt[s[2]]=(cnt[s[2]]||0)+1);
-  const parts=ORDER.filter(c=>cnt[c]).map(c=>`<i style="background:${COL[c].c}"></i>${cnt[c]} ${t('c_'+c)} ${lang==='tr'?'ilmek':(cnt[c]>1?'stitches':'stitch')}`).join(t('and'));
-  note.innerHTML=t('stepNote',parts)}
+ if(view===0){drawSet(zv,L.N,target(L),1,'var(--zbg)');nodes();note.textContent=t('allNote')+(isFree(L)?'':t('lockNote',STEP_COST));return}
+ if(k>=open){
+  guides(()=>true);nodes();note.textContent='';lock.classList.add('on');
+  const ub=$('zul');
+  if(k>open){$('zlt').textContent=t('needPrev',open+1);ub.style.display='none'}
+  else if(bnc<STEP_COST){$('zlt').textContent=t('lockedQ')+' '+t('poor');ub.style.display='none'}
+  else{$('zlt').textContent=t('lockedQ');ub.style.display='';ub.innerHTML='';ub.append(t('unlock',STEP_COST))}
+  return}
+ guides(s=>s[3]>cur);
+ drawSet(zv,L.N,target(L).filter(it=>it.s[3]<=cur).map(it=>({...it,op:it.s[3]===cur?1:.28})),1,'var(--zbg)');nodes();
+ const cnt={};L.S.filter(s=>s[3]===cur).forEach(s=>cnt[s[2]]=(cnt[s[2]]||0)+1);
+ note.innerHTML=t('stepNote',ORDER.filter(c=>cnt[c]).map(c=>`<i style="background:${COL[c].c};box-shadow:0 0 0 1px ${COL[c].d}"></i>${cnt[c]} ${t('c_'+c)} ${t('st',cnt[c])}`).join(t('and')));
 }
-$('pvb').onclick=()=>{SFX.ui();step=layersOf(L).length;orderDraw();$('zoom').classList.add('on')};
-$('zp').onclick=()=>{if(step>0){step--;SFX.tick();orderDraw()}};
-$('zn').onclick=()=>{if(step<layersOf(L).length){step++;SFX.tick();orderDraw()}};
+$('zul').onclick=()=>{if(bnc<STEP_COST)return;bnc-=STEP_COST;store.set('bnc',bnc);stepsOpen[L.id]=view;store.set('steps',stepsOpen);SFX.bead();orderDraw()};
+$('pvb').onclick=()=>{SFX.ui();view=0;orderDraw();$('zoom').classList.add('on')};
+$('zp').onclick=()=>{if(view>0){view--;SFX.tick();orderDraw()}};
+$('zn').onclick=()=>{if(view<layersOf(L).length){view++;SFX.tick();orderDraw()}};
 
 // ---------- Desen defteri ----------
+function card(lv){
+ const w=document.createElement('div');w.className='cw';
+ const b=document.createElement('button');b.className='play';b.dataset.id=lv.id;if(L&&lv.id===L.id)b.classList.add('cur');
+ if(done.has(lv.id)){const ok=document.createElement('span');ok.className='ok';ok.textContent='✓';b.appendChild(ok)}
+ const s=el('svg',{viewBox:box(20,lv)},b);drawSet(s,lv.N,target(lv),1.4,'var(--thumb)');
+ const a=document.createElement('span');a.textContent=`${lv.no}. ${nm(lv)}`;b.appendChild(a);
+ const m=document.createElement('small');m.textContent=`${t('stitches',lv.S.length)} · ${t('layers',layersOf(lv).length)}`;b.appendChild(m);
+ w.appendChild(b);
+ if(lv.set==='mine'){const e=document.createElement('button');e.className='ed';e.dataset.edit=lv.id;e.setAttribute('aria-label',t('editA'));e.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></svg>';w.appendChild(e)}
+ return w;
+}
 function menu(){
- const g=$('mg');g.innerHTML='';
- LEVELS.forEach((lv,i)=>{
-  const b=document.createElement('button');b.dataset.i=i;if(i===li)b.className='cur';
-  if(done.has(i)){const ok=document.createElement('span');ok.className='ok';ok.textContent='✓';b.appendChild(ok)}
-  const s=el('svg',{viewBox:box(20,lv)},b);drawSet(s,lv.N,target(lv),1.4,'var(--thumb)');
-  const a=document.createElement('span');a.textContent=`${i+1}. ${nm(lv)}`;b.appendChild(a);
-  const m=document.createElement('small');m.textContent=`${t('stitches',lv.S.length)} · ${t('layers',layersOf(lv).length)}`;b.appendChild(m);
-  g.appendChild(b)});
+ const g=$('mg');g.innerHTML='';const list=all();
+ [['anadolu','setA'],['xmas','setX'],['mine','setM']].forEach(([set,lab])=>{
+  const h=document.createElement('h3');h.textContent=t(lab);g.appendChild(h);
+  const gr=document.createElement('div');gr.className='grid';g.appendChild(gr);
+  list.filter(l=>l.set===set).forEach(l=>gr.appendChild(card(l)));
+  if(set==='mine'){const nb=document.createElement('button');nb.className='new';nb.id='newP';nb.innerHTML='<b>+</b><span></span>';nb.lastChild.textContent=t('newP');gr.appendChild(nb)}
+ });
+ $('mB').innerHTML=beadHTML(bnc);$('mB').setAttribute('aria-label',t('bncA',bnc));
  document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
  $('menu').classList.add('on');
 }
 $('ttl').onclick=()=>{SFX.ui();menu()};
-$('mg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){$('menu').classList.remove('on');SFX.ui();load(+b.dataset.i)}});
-document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;save('oya.lang',lang);SFX.ui();applyLang();menu()});
+$('mg').addEventListener('click',e=>{
+ const ed=e.target.closest('[data-edit]');if(ed){SFX.ui();edOpen(mine.find(m=>m.id===ed.dataset.edit));return}
+ if(e.target.closest('#newP')){SFX.ui();edOpen(null);return}
+ const b=e.target.closest('.play');if(b){$('menu').classList.remove('on');SFX.ui();load(b.dataset.id)}});
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('oya.lang',lang)}catch(x){}SFX.ui();applyLang();menu()});
 
 // ---------- Paylaş ----------
+const loadImg=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
 async function picture(){
  const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  x.fillStyle='#e7dcc8';x.fillRect(0,0,W,H);
  const cl=hoop.cloneNode(true);cl.setAttribute('xmlns',NS);cl.setAttribute('width',1000);cl.setAttribute('height',1100);
  cl.querySelector('#needle').innerHTML='';cl.querySelector('#drag').innerHTML='';
  cl.querySelectorAll('.node').forEach(n=>{n.setAttribute('fill','url(#gold)');n.setAttribute('stroke','#8a6a1f');n.setAttribute('stroke-width','1.2')});
- const img=new Image();
- await new Promise((ok,no)=>{img.onload=ok;img.onerror=no;img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))});
+ const img=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl)));
  x.drawImage(img,40,140,1000,1100);x.fillStyle='#5a3d28';x.textAlign='center';
- x.font='700 68px Alegreya, Georgia, serif';x.fillText(nm(L),W/2,105);
+ x.font='700 68px Alegreya, Georgia, serif';x.fillText(nm(L),W/2+40,105);
+ try{const f=await loadImg('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(FLOWER));const tw=x.measureText(nm(L)).width;x.drawImage(f,W/2+40-tw/2-100,28,90,90)}catch(e){}
  x.font='500 36px "Alegreya Sans", sans-serif';x.fillText(t('pic',L.no,L.S.length),W/2,1300);
  return cv;
 }
@@ -438,15 +547,104 @@ $('shr').onclick=async()=>{
  $('shImg').src=src;$('shImg').style.display=src?'block':'none';$('shImg').alt=nm(L);
  $('shT').textContent=shareText();$('share').classList.add('on');
 };
-$('shCopy').onclick=async()=>{const b=$('shCopy');try{await navigator.clipboard.writeText(shareText());b.textContent=t('copied')}catch(e){b.textContent=t('copyFail')}setTimeout(()=>b.textContent=t('copy'),1600)};
+async function copyBtn(b,text){try{await navigator.clipboard.writeText(text);b.textContent=t('copied')}catch(e){b.textContent=t('copyFail')}setTimeout(()=>b.textContent=t('copy'),1600)}
+$('shCopy').onclick=()=>copyBtn($('shCopy'),shareText());
+
+// ---------- Desen editörü ----------
+const eh=$('eh');let E=null,eMode='draw',eMir=false,eCol='red',eHist=[],eDrag=null,eBefore=null,delArm=false;
+const snap=p=>[Math.round(p.x/10)*10,Math.round(p.y/10)*10];
+const inHoop=q=>Math.hypot(q[0]-200,q[1]-220)<=162;
+const snapshot=()=>JSON.stringify({N:E.N,S:E.S});
+function edOpen(pat){
+ E=pat?{id:pat.id,name:pat.name,N:JSON.parse(JSON.stringify(pat.N)),S:pat.S.map(s=>s.slice(0,3))}:{id:'u'+Date.now().toString(36),name:'',N:{},S:[]};
+ E.seq=1;eHist=[];eMode='draw';eMir=false;
+ $('eName').value=E.name;closeAll();$('ed').classList.add('on');edTools();edRender();toast(t('eHelp'),4200,'etoast');
+}
+function newId(){while(E.N['n'+E.seq])E.seq++;return 'n'+E.seq++}
+function getOrCreate(q){let best=null,bd=20;for(const id in E.N){const d=Math.hypot(E.N[id][0]-q[0],E.N[id][1]-q[1]);if(d<bd){bd=d;best=id}}if(best)return best;const id=newId();E.N[id]=q;return id}
+const mirrorQ=q=>[400-q[0],q[1]];
+function addSeg(a,b){
+ const has=(x,y)=>E.S.some(s=>key(s[0],s[1])===key(x,y));
+ if(a!==b&&!has(a,b))E.S.push([a,b,eCol]);
+ if(eMir){const ma=getOrCreate(mirrorQ(E.N[a])),mb=getOrCreate(mirrorQ(E.N[b]));if(ma!==mb&&!has(ma,mb))E.S.push([ma,mb,eCol])}
+}
+function delNode(id){delete E.N[id];E.S=E.S.filter(s=>s[0]!==id&&s[1]!==id)}
+function edIssues(){const bad=new Set();for(const id in E.N)for(const s of E.S)if(s[0]!==id&&s[1]!==id&&distSeg(E.N[id],E.N[s[0]],E.N[s[1]])<8)bad.add(id);return bad}
+function edRender(){
+ eh.innerHTML='';el('use',{href:'#hoopBg'},eh);
+ for(let x=40;x<=360;x+=20)for(let y=60;y<=380;y+=20)if(inHoop([x,y]))el('circle',{cx:x,cy:y,r:1,fill:'#c4b090'},eh);
+ if(eMir)el('line',{x1:200,y1:48,x2:200,y2:392,stroke:'#c8383a','stroke-width':1.2,'stroke-dasharray':'6 6',opacity:.55},eh);
+ const S=withLayers(E.N,E.S),LS={N:E.N,S};drawSet(eh,E.N,target(LS),1,'#f2eadb');
+ const bad=edIssues();
+ for(const id in E.N){const [cx,cy]=E.N[id];if(bad.has(id))el('circle',{cx,cy,r:11,fill:'none',stroke:'#c8383a','stroke-width':2.5},eh);el('circle',{cx,cy,r:6.5,class:'node'},eh)}
+ el('g',{id:'edrag'},eh);
+ $('eStat').textContent=t('eStat',S.length,layersOf(LS).length,bad.size);
+}
+function edTools(){
+ $('eSw').innerHTML=ORDER.map(c=>`<button class="sw${eCol===c?' on':''}" data-c="${c}" style="background:${COL[c].c}" aria-label="${t('c_'+c)}" aria-pressed="${eCol===c}"></button>`).join('');
+ $('eDraw').classList.toggle('on',eMode==='draw');$('eDel').classList.toggle('on',eMode==='del');$('eMir').classList.toggle('on',eMir);
+ $('eName').placeholder=t('eName');
+}
+$('eSw').addEventListener('click',e=>{const b=e.target.closest('.sw');if(!b)return;eCol=b.dataset.c;eMode='draw';SFX.spool();edTools()});
+$('eDraw').onclick=()=>{eMode='draw';SFX.ui();edTools()};
+$('eDel').onclick=()=>{eMode='del';SFX.ui();edTools()};
+$('eMir').onclick=()=>{eMir=!eMir;SFX.ui();edTools();edRender()};
+$('eUndo').onclick=()=>{if(!eHist.length)return;const h=JSON.parse(eHist.pop());E.N=h.N;E.S=h.S;SFX.undo();edRender()};
+$('eClr').onclick=()=>{if(!E.S.length&&!Object.keys(E.N).length)return;eHist.push(snapshot());E.N={};E.S=[];SFX.undo();edRender()};
+$('eName').oninput=()=>{E.name=$('eName').value};
+eh.addEventListener('pointerdown',e=>{
+ ac();const p=svgPt(eh,e),q=snap(p);eBefore=snapshot();
+ if(eMode==='del'){
+  const id=nearIn(E.N,p,14);
+  if(id){const m=eMir?nearIn(E.N,{x:400-E.N[id][0],y:E.N[id][1]},6):null;delNode(id);if(m&&m!==id&&E.N[m])delNode(m)}
+  else{const i=E.S.findIndex(s=>distSeg([p.x,p.y],E.N[s[0]],E.N[s[1]])<8);
+   if(i>=0){const s=E.S[i];E.S.splice(i,1);if(eMir){const ma=nearIn(E.N,{x:400-E.N[s[0]][0],y:E.N[s[0]][1]},6),mb=nearIn(E.N,{x:400-E.N[s[1]][0],y:E.N[s[1]][1]},6);if(ma&&mb){const j=E.S.findIndex(z=>key(z[0],z[1])===key(ma,mb));if(j>=0)E.S.splice(j,1)}}}}
+  if(snapshot()!==eBefore){eHist.push(eBefore);SFX.undo();edRender()}return}
+ let from=nearIn(E.N,p,16);
+ if(!from){if(!inHoop(q))return;from=getOrCreate(q);if(eMir)getOrCreate(mirrorQ(q))}
+ SFX.tick();eDrag={from};eh.setPointerCapture(e.pointerId);edRender();
+});
+eh.addEventListener('pointermove',e=>{
+ if(!eDrag)return;const p=svgPt(eh,e),A=E.N[eDrag.from],g=$('edrag');g.innerHTML='';
+ const h=nearIn(E.N,p,16),q=h?E.N[h]:snap(p);
+ el('line',{x1:A[0],y1:A[1],x2:q[0],y2:q[1],stroke:COL[eCol].d,'stroke-width':4,'stroke-linecap':'round',opacity:.7},g);
+ el('circle',{cx:q[0],cy:q[1],r:9,fill:'none',stroke:COL[eCol].d,'stroke-width':2},g);
+});
+eh.addEventListener('pointerup',e=>{
+ if(!eDrag)return;const p=svgPt(eh,e),A=E.N[eDrag.from];let to=nearIn(E.N,p,16);
+ if(!to){const q=snap(p);if(Math.hypot(q[0]-A[0],q[1]-A[1])>=20&&inHoop(q))to=getOrCreate(q)}
+ if(to&&to!==eDrag.from){addSeg(eDrag.from,to);SFX.stitch()}
+ eDrag=null;if(snapshot()!==eBefore)eHist.push(eBefore);edRender();
+});
+eh.addEventListener('pointercancel',()=>{eDrag=null;edRender()});
+function edPack(){
+ const S=withLayers(E.N,E.S),used=new Set(S.flatMap(s=>[s[0],s[1]])),N={};used.forEach(id=>N[id]=E.N[id]);
+ return {id:E.id,name:(E.name||'').trim()||t('untitled'),N,S,set:'mine'};
+}
+function edSave(){if(!E.S.length)return null;const P=edPack(),i=mine.findIndex(m=>m.id===P.id);if(i>=0)mine[i]=P;else mine.push(P);store.set('mine',mine);return P}
+function edClose(){edSave();$('ed').classList.remove('on');E=null;menu()}
+$('eX').onclick=()=>{SFX.ui();edClose()};
+$('eTry').onclick=()=>{
+ if(!E.S.length){toast(t('eEmpty'),2400,'etoast');shake('estage');return}
+ if(edIssues().size){toast(t('eIssues'),3600,'etoast');shake('estage');return}
+ const P=edSave();$('ed').classList.remove('on');E=null;SFX.ui();load(P.id);
+};
+$('eExp').onclick=()=>{SFX.ui();const P=edPack();$('expT').value=JSON.stringify({name:P.name,N:P.N,S:P.S});delArm=false;$('expD').textContent=t('delP');$('expD').style.display=mine.some(m=>m.id===E.id)?'':'none';$('exp').classList.add('on')};
+$('expC').onclick=()=>copyBtn($('expC'),$('expT').value);
+$('expD').onclick=()=>{
+ if(!delArm){delArm=true;$('expD').textContent=t('delSure');return}
+ mine=mine.filter(m=>m.id!==E.id);store.set('mine',mine);
+ const wasCur=L&&L.id===E.id;$('exp').classList.remove('on');$('ed').classList.remove('on');E=null;SFX.undo();
+ if(wasCur)load(BUILT[0].id);menu();
+};
 
 // ---------- Pencereler, ses düğmesi, dil ----------
 const closeAll=()=>document.querySelectorAll('.dlg').forEach(d=>{if(d.id!=='win')d.classList.remove('on')});
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='win')d.classList.remove('on')}));
-['zx','mx','shx'].forEach(id=>$(id).onclick=closeAll);
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('undo').click()}});
+['zx','mx','shx','expX'].forEach(id=>$(id).onclick=()=>$(id).closest('.dlg').classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!$('ed').classList.contains('on')){e.preventDefault();$('undo').click()}});
 function sndIcon(){$('sndI').innerHTML='<path d="M4 9h4l5-4v14l-5-4H4z"/>'+(muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>');$('snd').setAttribute('aria-label',muted?t('unmute'):t('mute'))}
-$('snd').onclick=()=>{muted=!muted;save('oya.mute',muted?'1':'0');if(muted&&AC)AC.suspend();else SFX.ui();sndIcon()};
+$('snd').onclick=()=>{muted=!muted;try{localStorage.setItem('oya.mute',muted?'1':'0')}catch(e){}if(muted&&AC)AC.suspend();else SFX.ui();sndIcon()};
 function applyLang(){
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -454,12 +652,13 @@ function applyLang(){
  $('undo').setAttribute('aria-label',t('undoA'));$('reset').setAttribute('aria-label',t('resetA'));
  $('pvb').setAttribute('aria-label',t('zoomA'));$('ttl').setAttribute('aria-label',t('ttlA'));
  $('shr').setAttribute('aria-label',t('shareA'));hoop.setAttribute('aria-label',t('hoopA'));
- ['zx','mx','shx'].forEach(id=>$(id).setAttribute('aria-label',t('close')));
+ ['zx','mx','shx','expX','eX'].forEach(id=>$(id).setAttribute('aria-label',t('close')));
  $('zp').setAttribute('aria-label',t('prev'));$('zn').setAttribute('aria-label',t('next'));
- sndIcon();if(L){header();tray()}
+ sndIcon();if(L){header();tray()}if(E)edTools();
 }
-applyLang();load(li);
+applyLang();load(store.get('cur',BUILT[0].id));
 }
+
 </script>
 </body>
 </html>
