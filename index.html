@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>İğne Oyası</title>
+<meta name="claude:search" content="İğne Oyası, kasnak üzerinde geleneksel Türk oya motiflerini işlediğin bir bulmaca oyunu. Makaradan renk seçip altın düğüm noktaları arasında iğneyi sürükleyerek dikiş atarsın; ip sayısı sınırlı ve ipler yanlış sırayla çaprazlanırsa düğüm olur. Keten kumaş, ahşap kasnak ve renkli makaralarla sıcak, el işi görünümlü bir mobil oyun prototipi. Nakış, embroidery puzzle, line-drawing bulmaca.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700&family=Alegreya+Sans:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sıcak, el işi, sakin — bir çeyiz sandığından çıkmış gibi
+   IDEA: ahşap kasnağa gerilmiş keten bez; oyun alanı kasnağın kendisi
+   PICTURE: kasnak + iğne + ip, altta ahşap tepside makaralar
+   COLOUR/TYPE: keten #efe6d6, ceviz #b98a5a, ip renkleri kırmızı/yeşil/sarı; Alegreya
+   LAYOUT: telefon dikey sütunu: başlık şeridi, kasnak, makara tepsisi */
+:root{color-scheme:light dark;--bg:light-dark(#e7dcc8,#2a211a);--panel:light-dark(#fbf5ea,#3a2e24);--ink:light-dark(#5a3d28,#f1e4cf);--wood:#c08f5c;--woodd:#8d6239;--line:light-dark(#d8c6a8,#5c4a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 "Alegreya Sans",system-ui,sans-serif;display:flex;justify-content:center;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{width:100%;max-width:460px;height:100%;display:flex;flex-direction:column;position:relative;
+ background:repeating-linear-gradient(0deg,rgba(120,90,60,.05) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,60,.05) 0 1px,transparent 1px 3px),var(--bg)}
+header{display:flex;align-items:center;gap:10px;padding:10px 12px 12px;background:var(--panel);border-radius:0 0 22px 22px;box-shadow:0 4px 14px rgba(70,45,25,.18)}
+.ttl{flex:1;border:2px solid var(--woodd);border-radius:12px;padding:6px 8px;text-align:center;font-family:Alegreya,serif;outline:1px dashed rgba(141,98,57,.45);outline-offset:-6px}
+.ttl small{display:block;font-size:13px;opacity:.85}.ttl b{font-size:17px;line-height:1.1;display:block}
+#pv{width:72px;height:72px;flex:none;border-radius:12px;background:light-dark(#efe5d3,#2c231b);border:1px solid var(--line)}
+.b{background:none;border:0;padding:0;font:inherit;color:var(--ink);font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.b i{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#fff8ec,#ecdcc0);border:3px solid var(--wood);box-shadow:0 2px 5px rgba(0,0,0,.25);font-style:normal;color:#6a4527}
+.b:focus-visible i{outline:3px solid #c8383a;outline-offset:2px}
+.b:active i{transform:scale(.94)}
+</style>
+<div id="app">
+<header>
+ <div class="ttl"><small id="lvlNo">Bölüm 1</small><b id="lvlName">İlk İlmek</b></div>
+ <svg id="pv" viewBox="0 0 400 440" aria-label="Hedef desen önizlemesi"></svg>
+ <button class="b" id="undo" aria-label="Son dikişi geri al"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 7H5V3"/><path d="M5 7a8 8 0 1 1-1 7"/></svg></i>Sök</button>
+ <button class="b" id="reset" aria-label="Bölümü baştan başlat"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12A8 8 0 0 1 18 6.7"/><path d="M18 2v5h-5M6 22v-5h5"/></svg></i>Baştan</button>
+</header>
+
+<style>
+#stage{flex:1;display:flex;align-items:center;justify-content:center;padding:6px 8px;position:relative}
+#hoop{width:100%;height:100%;max-height:100%;touch-action:none;user-select:none;-webkit-user-select:none}
+.node{fill:url(#gold);stroke:#8a6a1f;stroke-width:1.2;cursor:pointer}
+.node.hot{filter:url(#glow)}
+.shake{animation:sh .35s}
+@keyframes sh{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+#toast{position:absolute;left:50%;top:10px;transform:translateX(-50%);background:light-dark(#5a3d28,#f1e4cf);color:light-dark(#fbf5ea,#2a211a);padding:8px 14px;border-radius:12px;font-size:15px;max-width:90%;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+#toast.on{opacity:1}
+</style>
+<div id="stage">
+<svg id="hoop" viewBox="0 0 400 440" role="img" aria-label="Kasnak">
+ <defs>
+  <pattern id="linen" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#f2eadb"/><path d="M0 1.5h6M0 4.5h6" stroke="#e4d8c3" stroke-width=".8"/><path d="M1.5 0v6M4.5 0v6" stroke="#e9dfcc" stroke-width=".7"/></pattern>
+  <radialGradient id="gold" cx="35%" cy="35%"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#e3b84a"/><stop offset="1" stop-color="#a77d22"/></radialGradient>
+  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3b783"/><stop offset=".5" stop-color="#c8935c"/><stop offset="1" stop-color="#a87443"/></linearGradient>
+  <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="sh" x="-.2" y="-.2" width="1.4" height="1.4"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-opacity=".35"/></filter>
+ </defs>
+ <circle cx="200" cy="226" r="192" fill="rgba(60,40,20,.18)"/>
+ <circle cx="200" cy="220" r="182" fill="url(#linen)"/>
+ <circle cx="200" cy="220" r="186" fill="none" stroke="url(#ring)" stroke-width="16"/>
+ <circle cx="200" cy="220" r="178" fill="none" stroke="#9b6a3d" stroke-width="1.5" opacity=".6"/>
+ <circle cx="200" cy="220" r="194" fill="none" stroke="#f0cc9a" stroke-width="1.5" opacity=".8"/>
+ <g transform="translate(200 30)"><rect x="-26" y="-9" width="52" height="10" rx="3" fill="#b8b8b8" stroke="#777"/><rect x="-34" y="-12" width="18" height="16" rx="3" fill="#c9a24a" stroke="#7d6020"/><rect x="16" y="-12" width="18" height="16" rx="3" fill="#c9a24a" stroke="#7d6020"/></g>
+ <g id="guides"></g><g id="threads"></g><g id="drag"></g><g id="nodes"></g><g id="needle"></g>
+</svg>
+<div id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<style>
+#tray{margin:0 10px 10px;padding:12px 10px 26px;border-radius:14px;position:relative;
+ background:linear-gradient(#d9ad78,#b98652);box-shadow:inset 0 6px 0 #a87545,inset 0 -3px 0 #8a5c33,0 4px 10px rgba(0,0,0,.25);display:flex;justify-content:space-around;gap:6px}
+#tray .hint{position:absolute;left:0;right:0;bottom:5px;text-align:center;font-size:13px;color:#fff6e6;letter-spacing:.02em}
+.sp{position:relative;background:none;border:0;padding:0;cursor:pointer;width:78px;height:96px;transition:transform .18s}
+.sp.sel{transform:translateY(-12px)}
+.sp.empty{opacity:.45}
+.sp svg{width:100%;height:100%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.3))}
+.sp .n{position:absolute;right:-2px;bottom:4px;width:30px;height:30px;border-radius:50%;background:#fbf4e6;border:2px solid #9b6a3d;color:#5a3d28;font:700 16px/26px Alegreya,serif;text-align:center}
+.sp:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:10px}
+</style>
+<div id="tray" aria-label="Makaralar"></div>
+
+<style>
+#win{position:absolute;inset:0;background:rgba(40,25,12,.55);display:none;align-items:center;justify-content:center;padding:20px}
+#win.on{display:flex}
+#win .card{background:var(--panel);border-radius:18px;padding:22px 20px;text-align:center;max-width:320px;box-shadow:0 10px 30px rgba(0,0,0,.4);border:2px solid var(--wood)}
+#win h2{font-family:Alegreya,serif;margin:0 0 6px;font-size:30px;line-height:1.05}
+#win p{margin:0 0 16px}
+#win button{font:700 17px "Alegreya Sans",sans-serif;padding:12px 22px;border-radius:12px;border:0;background:#c8383a;color:#fff;cursor:pointer;min-height:44px}
+</style>
+<div id="win"><div class="card"><h2 id="winT">Oya tamam!</h2><p id="winP"></p><button id="next">Sonraki bölüm</button></div></div>
+</div>
+
+<script>
+{
+const COL={red:{c:'#c8383a',l:'#ef7a6d',d:'#8e2224',ad:'kırmızı'},green:{c:'#3f8a3a',l:'#7fc06a',d:'#245a22',ad:'yeşil'},yellow:{c:'#e0ad35',l:'#ffe08a',d:'#a5781a',ad:'sarı'}};
+const ORDER=['green','red','yellow'];
+const polar=(cx,cy,r,deg)=>{const a=deg*Math.PI/180;return [+(cx+r*Math.cos(a)).toFixed(1),+(cy+r*Math.sin(a)).toFixed(1)]};
+
+// Seviye: N = düğümler, S = [a, b, renk, katman]. Katmanı yüksek olan ip üstte durur → sonra örülmeli.
+function lvl1(){
+ const N={O:[200,220],A0:[200,100],A1:[320,220],A2:[200,340],A3:[80,220],q0:[140,160],q1:[260,160],q2:[260,280],q3:[140,280]};
+ const S=[];for(let i=0;i<4;i++)S.push(['O','A'+i,'yellow',1]);
+ for(let i=0;i<4;i++)S.push(['q'+i,'q'+((i+1)%4),'red',2]);
+ return {name:'İlk İlmek',no:1,N,S,tip:'Sarı ışınlar kırmızı çerçevenin altından geçiyor: önce sarıyı ör.'};
+}
+function lvl2(){
+ const N={C:[200,150],B:[200,200]},S=[];
+ for(let k=0;k<9;k++)N['z'+k]=polar(200,150,k%2?48:75,-160+17.5*k);
+ [-133.75,-98.75,-81.25,-46.25].forEach((a,i)=>{N['r'+i]=polar(200,150,96,a);S.push(['C','r'+i,'yellow',1])});
+ for(let k=0;k<8;k++)S.push(['z'+k,'z'+(k+1),'red',2]);
+ S.push(['z0','B','red',2],['z8','B','red',2]);
+ Object.assign(N,{K1:[166,180],K2:[234,180],S1:[198,262],S2:[203,318],S3:[200,378],L1:[166,238],L2:[158,265],LT:[128,236],R1:[236,293],R2:[242,322],RT:[274,292]});
+ S.push(['K1','K2','green',3]);
+ S.push(['B','S1','green',1],['S1','S2','green',1],['S2','S3','green',1]);
+ S.push(['S1','L1','green',1],['L1','LT','green',1],['S1','L2','green',1],['L2','LT','green',1]);
+ S.push(['S2','R1','green',1],['R1','RT','green',1],['S2','R2','green',1],['R2','RT','green',1]);
+ return {name:'Karanfil Oyası',no:2,N,S,tip:'Sıra: sarı ışınlar → kırmızı taç → yeşil çanak bandı.'};
+}
+const LEVELS=[lvl1(),lvl2()];
+
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const hoop=$('hoop'),G={g:$('guides'),t:$('threads'),d:$('drag'),n:$('nodes'),nd:$('needle')};
+let L,segMap,placed,sel,cap,drag=null,pending=null,li=0;
+try{li=Math.min(+localStorage.getItem('oya.lvl')||0,LEVELS.length-1)}catch(e){}
+
+const key=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+function cross(o,a,b){return (a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0])}
+function inter(s,t){
+ if(s[0]===t[0]||s[0]===t[1]||s[1]===t[0]||s[1]===t[1])return false;
+ const p1=L.N[s[0]],p2=L.N[s[1]],p3=L.N[t[0]],p4=L.N[t[1]];
+ const d1=cross(p3,p4,p1),d2=cross(p3,p4,p2),d3=cross(p1,p2,p3),d4=cross(p1,p2,p4);
+ return ((d1>0)!==(d2>0))&&((d3>0)!==(d4>0))&&d1&&d2&&d3&&d4;
+}
+
+function load(i){
+ li=i;L=LEVELS[i];try{localStorage.setItem('oya.lvl',i)}catch(e){}
+ segMap={};L.S.forEach(s=>segMap[key(s[0],s[1])]=s);
+ cap={};ORDER.forEach(c=>cap[c]=L.S.filter(s=>s[2]===c).length);
+ placed=[];sel=null;pending=null;
+ $('lvlNo').textContent='Bölüm '+L.no;$('lvlName').textContent=L.name;
+ $('win').classList.remove('on');
+ preview();render();toast(L.tip,3800);
+}
+const left=c=>cap[c]-placed.filter(p=>p.c===c).length;
+
+function el(tag,attrs,parent){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);parent&&parent.appendChild(e);return e}
+function stitch(parent,a,b,c,w=1){
+ const [x1,y1]=a,[x2,y2]=b,C=COL[c];
+ el('line',{x1,y1,x2,y2,stroke:C.d,'stroke-width':7.5*w,'stroke-linecap':'round',filter:'url(#sh)'},parent);
+ el('line',{x1,y1,x2,y2,stroke:C.c,'stroke-width':6*w,'stroke-linecap':'round'},parent);
+ el('line',{x1,y1,x2,y2,stroke:C.l,'stroke-width':2*w,'stroke-linecap':'round','stroke-dasharray':(4*w)+' '+(4*w),opacity:.9},parent);
+}
+
+function preview(){
+ const pv=$('pv');pv.innerHTML='';
+ const xs=Object.values(L.N).map(p=>p[0]),ys=Object.values(L.N).map(p=>p[1]);
+ const pad=18,x0=Math.min(...xs)-pad,y0=Math.min(...ys)-pad,w=Math.max(...xs)-x0+pad,h=Math.max(...ys)-y0+pad,m=Math.max(w,h);
+ pv.setAttribute('viewBox',[x0-(m-w)/2,y0-(m-h)/2,m,m].join(' '));
+ [...L.S].sort((a,b)=>a[3]-b[3]).forEach(s=>stitch(pv,L.N[s[0]],L.N[s[1]],s[2],1.6));
+}
+
+function render(){
+ G.g.innerHTML='';G.t.innerHTML='';G.n.innerHTML='';G.nd.innerHTML='';
+ const done=new Set(placed.map(p=>key(p.s[0],p.s[1])));
+ L.S.forEach(s=>{if(done.has(key(s[0],s[1])))return;const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]];
+  el('line',{x1,y1,x2,y2,stroke:'#a88a66','stroke-width':1.6,'stroke-dasharray':'5 5','stroke-linecap':'round'},G.g)});
+ placed.forEach(p=>{const g=el('g',{'data-k':key(p.s[0],p.s[1])},G.t);stitch(g,L.N[p.from],L.N[p.to],p.c);
+  if(p.c!==p.s[2]){const m=[(L.N[p.from][0]+L.N[p.to][0])/2,(L.N[p.from][1]+L.N[p.to][1])/2];el('circle',{cx:m[0],cy:m[1],r:7,fill:'#fff',stroke:'#c8383a','stroke-width':2},g);el('text',{x:m[0],y:m[1]+4,'text-anchor':'middle','font-size':11,'font-weight':700,fill:'#c8383a'},g).textContent='!'}});
+ for(const id in L.N){const [cx,cy]=L.N[id];el('circle',{cx,cy,r:6.5,class:'node'+(pending===id?' hot':''),'data-id':id},G.n)}
+ const last=placed[placed.length-1];
+ if(last){const [x,y]=L.N[last.to];needle(x,y)}
+ tray();
+}
+function needle(x,y){
+ const g=el('g',{transform:`translate(${x} ${y}) rotate(38)`},G.nd);
+ el('line',{x1:0,y1:0,x2:0,y2:88,stroke:'#6f7378','stroke-width':4.2,'stroke-linecap':'round'},g);
+ el('line',{x1:-1,y1:4,x2:-1,y2:84,stroke:'#e9edf0','stroke-width':1.3},g);
+ el('ellipse',{cx:0,cy:80,rx:1.4,ry:5,fill:'#f2eadb'},g);
+ if(sel)el('path',{d:'M0 80 C 18 100, -10 120, 22 140',stroke:COL[sel].c,'stroke-width':2.6,fill:'none','stroke-linecap':'round'},g);
+}
+
+function tray(){
+ const t=$('tray');
+ t.innerHTML=ORDER.filter(c=>cap[c]>0).map(c=>{const C=COL[c],n=left(c);
+  let wr='';for(let i=0;i<9;i++)wr+=`<path d="M16 ${26+i*5.4} Q39 ${23+i*5.4} 62 ${26+i*5.4}" stroke="${i%2?C.d:C.l}" stroke-width="1.4" fill="none" opacity=".75"/>`;
+  return `<button class="sp${sel===c?' sel':''}${n<=0?' empty':''}" data-c="${c}" aria-label="${C.ad} makara, ${n} ip kaldı" aria-pressed="${sel===c}">
+  <svg viewBox="0 0 78 96"><ellipse cx="39" cy="84" rx="32" ry="8" fill="#a8794a"/><rect x="7" y="76" width="64" height="8" fill="#c99a68"/><ellipse cx="39" cy="76" rx="32" ry="8" fill="#e3bc8a"/>
+  <rect x="14" y="20" width="50" height="56" fill="${C.c}"/>${wr}
+  <ellipse cx="39" cy="20" rx="32" ry="8" fill="#e8c495"/><ellipse cx="39" cy="20" rx="7" ry="2.4" fill="#8a5c33"/></svg>
+  <span class="n">${n}</span></button>`}).join('')+'<div class="hint">• Makara seç, sonra iğneyi noktadan noktaya sürükle •</div>';
+}
+$('tray').addEventListener('click',e=>{const b=e.target.closest('.sp');if(!b)return;const c=b.dataset.c;
+ if(left(c)<=0){toast(`${COL[c].ad[0].toUpperCase()+COL[c].ad.slice(1)} ip bitti — Sök ile geri al.`);return}
+ sel=sel===c?null:c;render()});
+
+let tt;function toast(m,ms=2200){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),ms)}
+function shake(){const s=$('stage');s.classList.remove('shake');void s.offsetWidth;s.classList.add('shake')}
+
+function pt(e){const p=hoop.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(hoop.getScreenCTM().inverse())}
+function near(p){let best=null,bd=20*20;for(const id in L.N){const [x,y]=L.N[id],d=(x-p.x)**2+(y-p.y)**2;if(d<bd){bd=d;best=id}}return best}
+
+function attempt(a,b){
+ const k=key(a,b),s=segMap[k];
+ if(!s){toast('Kesikli çizgiyi takip et.');shake();return}
+ if(placed.some(p=>key(p.s[0],p.s[1])===k)){toast('Burası zaten işlendi.');return}
+ if(left(sel)<=0){toast('Bu makarada ip kalmadı — Sök ile geri al.');shake();return}
+ const block=placed.find(p=>inter(s,p.s)&&s[3]<p.s[3]);
+ if(block){toast('Düğüm! Bu ip, üstte duran bir ipin altından geçmeli. Önce içtekileri ör.',3200);shake();
+  const g=G.t.querySelector(`[data-k="${key(block.s[0],block.s[1])}"]`);if(g){g.animate?.([{opacity:1},{opacity:.2},{opacity:1},{opacity:.2},{opacity:1}],{duration:900})}return}
+ placed.push({s,from:a,to:b,c:sel});
+ if(sel!==s[2])toast(`Bu çizgi ${COL[s[2]].ad} olmalı. Önizlemeye bak.`);
+ render();
+ if(left(sel)<=0)sel=null,render();
+ if(placed.length===L.S.length&&placed.every(p=>p.c===p.s[2]))setTimeout(win,350);
+}
+function win(){
+ const last=li===LEVELS.length-1;
+ $('winT').textContent=L.name+' tamam!';
+ $('winP').textContent=last?'Şimdilik tüm bölümler bu kadar. Yenileri birlikte tasarlayalım.':'Tek düğüm atmadan işledin.';
+ $('next').textContent=last?'Baştan oyna':'Sonraki bölüm';
+ $('win').classList.add('on');
+}
+$('next').onclick=()=>load(li===LEVELS.length-1?0:li+1);
+
+hoop.addEventListener('pointerdown',e=>{
+ const id=near(pt(e));if(!id)return;
+ if(!sel){toast('Önce alttan bir makara seç.');return}
+ if(pending&&pending!==id){const a=pending;pending=null;attempt(a,id);return}
+ drag={from:id};hoop.setPointerCapture(e.pointerId);
+});
+hoop.addEventListener('pointermove',e=>{
+ if(!drag)return;const p=pt(e),[x,y]=L.N[drag.from];G.d.innerHTML='';
+ el('line',{x1:x,y1:y,x2:p.x,y2:p.y,stroke:COL[sel].c,'stroke-width':4,'stroke-linecap':'round',opacity:.75},G.d);
+ const h=near(p);if(h&&h!==drag.from){const [hx,hy]=L.N[h];el('circle',{cx:hx,cy:hy,r:11,fill:'none',stroke:COL[sel].c,'stroke-width':2.5},G.d)}
+});
+hoop.addEventListener('pointerup',e=>{
+ if(!drag)return;const to=near(pt(e)),from=drag.from;drag=null;G.d.innerHTML='';
+ if(to&&to!==from)attempt(from,to);else{pending=from;render()}
+});
+hoop.addEventListener('pointercancel',()=>{drag=null;G.d.innerHTML=''});
+
+$('undo').onclick=()=>{if(!placed.length){toast('Sökülecek ilmek yok.');return}placed.pop();pending=null;render()};
+$('reset').onclick=()=>load(li);
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='z'){e.preventDefault();$('undo').click()}});
+
+load(li);
+}
+</script>
+</body>
+</html>
