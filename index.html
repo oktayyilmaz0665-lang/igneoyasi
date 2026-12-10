@@ -110,7 +110,7 @@ header .b .round{width:42px;height:42px}
   <pattern id="linen" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#fdfbf7"/><path d="M0 1.5h6M0 4.5h6" stroke="#efe9de" stroke-width=".8"/><path d="M1.5 0v6M4.5 0v6" stroke="#f3eee5" stroke-width=".7"/></pattern>
   <pattern id="linenN" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#263a5e"/><path d="M0 1.5h6M0 4.5h6" stroke="#2d4470" stroke-width=".8"/><path d="M1.5 0v6M4.5 0v6" stroke="#2a4069" stroke-width=".7"/></pattern>
   <radialGradient id="gold" cx="35%" cy="35%"><stop offset="0" stop-color="#fff2b8"/><stop offset=".5" stop-color="#e3b84a"/><stop offset="1" stop-color="#a77d22"/></radialGradient>
-  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3b783"/><stop offset=".5" stop-color="#c8935c"/><stop offset="1" stop-color="#a87443"/></linearGradient>
+  <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eab982"/><stop offset=".32" stop-color="#c99058"/><stop offset=".68" stop-color="#9b6636"/><stop offset="1" stop-color="#6a3f1c"/></linearGradient>
   <filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <symbol id="flw" viewBox="0 0 52 52"><path d="M8 44C14 38 20 33 25 27" stroke="#3f8a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M13 39C5 38 2 31 4 26C11 28 15 33 13 39Z" fill="#4f9a45" stroke="#245a22" stroke-width=".8"/><path d="M18 34C21 43 29 47 34 45C32 38 25 34 18 34Z" fill="#3f8a3a" stroke="#245a22" stroke-width=".8"/><g transform="translate(27 21)" fill="#c8383a" stroke="#8e2224" stroke-width=".8"><ellipse cy="-8.5" rx="5.6" ry="8.5"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(72)"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(144)"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(216)"/><ellipse cy="-8.5" rx="5.6" ry="8.5" transform="rotate(288)"/><circle r="4.2" fill="#e0ad35" stroke="#a5781a"/></g></symbol>
   <radialGradient id="bead" cx="35%" cy="30%"><stop offset="0" stop-color="#bff3ef"/><stop offset=".45" stop-color="#2aa8a3"/><stop offset="1" stop-color="#14605d"/></radialGradient>
@@ -1223,5 +1223,135 @@ applyLang();load(BUILT[0].id);goHome();
 }
 
 </script>
+<style id="wood-theme">
+/* === BÜTÜNCÜL AHŞAP ARAYÜZ DÜZENLEMESİ === */
+:root{
+  --wood-hi:#e4b682;
+  --wood-mid:#bc824c;
+  --wood-lo:#7c4d26;
+  --wood-dark:#4e2c11;
+  --wood-grain-a:rgba(52,24,6,.14);
+  --wood-grain-b:rgba(255,228,190,.10);
+  --wood-surface:
+    repeating-linear-gradient(93deg,transparent 0 10px,var(--wood-grain-a) 11px 12px,transparent 13px 21px,var(--wood-grain-b) 22px 23px,transparent 24px 36px),
+    linear-gradient(165deg,var(--wood-hi) 0%,var(--wood-mid) 52%,var(--wood-lo) 100%);
+  --wood-card:
+    repeating-linear-gradient(89deg,transparent 0 9px,rgba(52,24,6,.11) 10px 11px,transparent 12px 22px),
+    linear-gradient(180deg,light-dark(#edd0aa,#6d4727) 0%,light-dark(#d5a772,#55351b) 55%,light-dark(#bc8750,#412611) 100%);
+}
+
+/* Menü kartları, ana sayfa butonları, koleksiyon/ayar kartları ve oya üst/bitiş panelleri */
+.dlg .card,
+.mode,
+.chestb,
+.slink,
+.grid .play,
+.grid .new,
+.acard,
+.cw .ed,
+.etop,
+#oyDone .card{
+  background:var(--wood-card);
+  color:light-dark(#3d210b,#fff4e2);
+  border-color:light-dark(#7a4b24,#9b683a);
+  text-shadow:0 1px 0 light-dark(rgba(255,244,224,.45),rgba(20,10,3,.65));
+  box-shadow:
+    inset 0 1px 0 light-dark(rgba(255,245,225,.55),rgba(255,215,165,.18)),
+    inset 0 -2px 5px rgba(45,22,6,.28),
+    0 6px 16px rgba(36,18,5,.24);
+}
+
+.mode{
+  box-shadow:
+    0 4px 0 light-dark(#7a4b24,#3a200d),
+    inset 0 1px 0 rgba(255,240,210,.45),
+    0 8px 18px rgba(45,22,6,.28);
+}
+.mode:active{
+  transform:translateY(3px);
+  box-shadow:
+    0 1px 0 light-dark(#7a4b24,#3a200d),
+    inset 0 2px 4px rgba(40,18,4,.35),
+    0 4px 10px rgba(45,22,6,.2);
+}
+
+/* Menü sekmeleri ve adım butonları */
+.tabs{
+  background:light-dark(#9e693a,#3a2210);
+  border:1px solid light-dark(#6e421e,#261408);
+  box-shadow:inset 0 2px 5px rgba(32,15,4,.35);
+}
+.tabs button{color:#fff5e4}
+.tabs button.on{
+  background:var(--wood-surface);
+  color:#3b1f09;
+  box-shadow:0 2px 5px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,240,215,.5);
+}
+.stepbar button{
+  background:var(--wood-card);
+  color:light-dark(#3d210b,#fff4e2);
+  box-shadow:0 2px 5px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,240,215,.4);
+}
+
+/* İkincil butonlar (ana kırmızı .btn.main hariç) */
+.btn:not(.main){
+  background:var(--wood-card);
+  color:light-dark(#3d210b,#fff4e2);
+  border-color:light-dark(#7a4b24,#9b683a);
+  box-shadow:0 3px 7px rgba(38,18,5,.22),inset 0 1px 0 rgba(255,240,215,.45);
+}
+.slink.warn{
+  background:linear-gradient(180deg,#d86b64,#a83530);
+  color:#fff8f4;
+  border-color:#6d1e1b;
+}
+
+/* Makaralık tablası ve makaralar */
+#tray{
+  background:
+    repeating-linear-gradient(91deg,transparent 0 11px,rgba(46,21,5,.16) 12px 13px,transparent 14px 25px),
+    linear-gradient(180deg,#8b562b 0%,#b47a44 58%,#945d30 100%);
+  box-shadow:
+    inset 0 0 0 4px #6b3f1c,
+    inset 0 8px 14px rgba(32,15,4,.48),
+    0 6px 14px rgba(45,22,6,.38);
+}
+#tray::before{
+  background:linear-gradient(180deg,#b77f49,#d9a56d);
+  box-shadow:inset 0 -2px 4px rgba(55,28,8,.5),inset 0 1px 2px rgba(255,235,200,.35);
+}
+#tray::after{
+  background:
+    repeating-linear-gradient(178deg,transparent 0 8px,rgba(46,21,5,.14) 9px 10px,transparent 11px 22px),
+    linear-gradient(180deg,#dfb079 0%,#b87e47 48%,#865228 100%);
+  box-shadow:inset 0 2px 0 #f8d8ad,inset 0 -2px 0 #5b3415;
+}
+#tray .plq{
+  background:var(--wood-surface);
+  color:#fff6e6;
+  border-color:#5b3415;
+}
+.sp::after{
+  content:"";
+  position:absolute;
+  left:10%;
+  right:10%;
+  bottom:2px;
+  height:7px;
+  border-radius:50%;
+  background:rgba(36,17,4,.42);
+  filter:blur(2px);
+  pointer-events:none;
+  z-index:-1;
+}
+.sp.sel{transform:translateY(-11px)}
+.sp.sel svg{filter:drop-shadow(0 12px 7px rgba(28,13,3,.42)) drop-shadow(0 0 7px rgba(255,228,150,.92))}
+.sp .n{
+  background:radial-gradient(circle at 38% 32%,#f6dfb9,#d6a46c 72%,#9c6838);
+  border-color:#5b3415;
+  color:#3c200a;
+  box-shadow:0 2px 4px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,244,222,.6);
+}
+</style>
 </body>
 </html>
