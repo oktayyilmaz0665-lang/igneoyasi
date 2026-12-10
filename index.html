@@ -194,6 +194,7 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 </style>
 <div id="menu" class="dlg" role="dialog"><div class="card">
  <div class="zh"><b data-t="tabA"></b><button class="x" id="mx">×</button></div>
+ <div class="tabs"><button data-tab="k" data-t="tabP"></button><button data-tab="o" data-t="tabO"></button></div>
  <div id="mg"></div>
 </div></div>
 
@@ -273,6 +274,7 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 @keyframes unveil{to{transform:translateY(-470px) rotate(-8deg);opacity:0}}
 </style>
 <div id="home">
+ <div id="htoast" class="toastx" role="status" aria-live="polite" style="top:auto;bottom:130px;max-width:calc(100% - 40px);text-align:center"></div>
  <div class="hlogo"><svg viewBox="0 0 52 52" aria-hidden="true" id="hflw"></svg><h1>İğne Oyası</h1><p data-t="tag"></p></div>
  <div class="modes">
   <button class="mode" id="goK"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="#fdfbf7" stroke="#c08f5c" stroke-width="5"/><circle cx="30" cy="30" r="25" fill="none" stroke="#8d6239" stroke-width="1"/><rect x="26" y="1" width="8" height="7" rx="2" fill="#8d6239"/><path d="M18 36l12-16 12 16" fill="none" stroke="#c8383a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 30h16" stroke="#3f8a3a" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="36" r="2.4" fill="#e0ad35"/><circle cx="42" cy="36" r="2.4" fill="#e0ad35"/><circle cx="30" cy="20" r="2.4" fill="#e0ad35"/></svg><span><b data-t="tabP"></b><small id="kNo"></small></span></button>
@@ -324,7 +326,7 @@ const T={
   spoolA:(c,n)=>`${c} makara, ${n} ip kaldı`,mute:'Sesi kapat',unmute:'Sesi aç',hoopA:'Kasnak',bncA:n=>`${n} boncuk`,
   hard:'Usta işi',hardTip:'Usta işi · ilk bitirişte +25 boncuk. Takılırsan sağ üstteki resme dokunup örme sırasına bak.',fitA:'Tamamını gör',
   knotF:'Düğüm oldu! Bu dolgu, üstündeki ipin altında kalmalıydı.',edgeFirst:'Önce bu şeklin bütün kenarlarını işle, sonra içini doldur.',fillHow:'Dolgu: karşılıklı iki noktayı birleştir ya da parmağını zikzak gezdir.',fillLock:'Önce bu dolguyu bitir. Vazgeçersen “Sök” ile kenarı aç.',fillOpen:'Şekil açıldı, istediğin yere geçebilirsin.',fillW:n=>'dolgu',inChest:'Bu oya Çeyiz Sandığı’nda. Yeniden işlemek istersen “Yeniden”e bas.',openBook:'Defteri aç',set_hayvan:'Hayvanlar',set_cicek:'Çiçekler ve Bitkiler',set_esya:'Eşyalar ve Taşıtlar',set_anadolu:'Anadolu Motifleri',quips:['Eline sağlık, tek ilmek kaçmadı!','Usta işi gibi oldu!','Bunu çerçeveletmek lazım!'],eBend:'Bük',eBendHelp:'Bir ipin ortasından tutup sürükle: ip kavislenir. Düz hale getirmek için ortasına geri çek.',set_xmas:'Yılbaşı',set_mine:'Benim desenlerim',
-  locked:(n,e)=>`${n} boncuk kazanınca açılır · ${e}/${n}`,newSet:n=>`Yeni defter açıldı: ${n}`,tabP:'Kasnak İşi',home:'Ana sayfa',tag:'Kasnakta nakış, iğnede oya',kNo:n=>`Desen ${n}`,oNo:n=>`Tarif ${n}`,allK:'Hepsi bitti, yeni desenler yolda',allO:'Hepsi bitti, yeni tarifler yolda',oyaNext:'Sonraki tarif',chestOpen:'Çeyiz Sandığı',tabA:'Çeyiz Sandığı',tabO:'Oya Yapımı',oyaRing:'Halkanın üzerine piko çalış: parlayan noktadan sonrakine çek.',oyaStart:'Üst pikoların ortasına düğüm at, zürafaya başla.',oyaInc:'Artırma: bu sıra bir ilmek genişliyor.',oyaDec:'Eksiltme: bu sıra bir ilmek daralıyor.',oyaSame:'Zürafaya devam et.',oyaEnd:'Son zürafa! Ortasına batır, ipliği kes.',oyaDone:n=>`${n} bitti!`,oyaDoneP:'Oya tamamlandı, eline sağlık.',oyaIntro:'Yeni mod (deneme): gerçek iğne oyası gibi piko ve zürafalarla ör.',oyaStep:(i,n)=>`${i}/${n} ilmek`,oyaAgain:'Yeniden ör',oyaBack:'Deftere dön',oyaJump:'Sıra döndü: yeni sıraya parlayan noktadan başla.',albumEmpty:'Sandık henüz boş. Bitirdiğin her oya buraya, işlendiği günün tarihiyle gelir.',toChest:'Çeyiz sandığına eklendi',clean:'Düğümsüz',albumCount:(n,k)=>`${k} desenden ${n} tanesi sandıkta`,
+  locked:(n,e)=>`${n} boncuk kazanınca açılır · ${e}/${n}`,newSet:n=>`Yeni defter açıldı: ${n}`,tabP:'Kasnak İşi',home:'Ana sayfa',tag:'Kasnakta nakış, iğnede oya',kNo:n=>`Desen ${n}`,oNo:n=>`Tarif ${n}`,allK:'Hepsi bitti, yeni desenler yolda',allO:'Hepsi bitti, yeni tarifler yolda',albumCountO:(n,k)=>`${k} tariften ${n} tanesi sandıkta`,oyaInChest:'Bu oya çeyiz sandığında. “Yeniden” ile baştan örebilirsin.',oyaNext:'Sonraki tarif',chestOpen:'Çeyiz Sandığı',tabA:'Çeyiz Sandığı',tabO:'Oya Yapımı',oyaRing:'Halkanın üzerine piko çalış: parlayan noktadan sonrakine çek.',oyaStart:'Üst pikoların ortasına düğüm at, zürafaya başla.',oyaInc:'Artırma: bu sıra bir ilmek genişliyor.',oyaDec:'Eksiltme: bu sıra bir ilmek daralıyor.',oyaSame:'Zürafaya devam et.',oyaEnd:'Son zürafa! Ortasına batır, ipliği kes.',oyaDone:n=>`${n} bitti!`,oyaDoneP:'Oya tamamlandı, eline sağlık.',oyaIntro:'Yeni mod (deneme): gerçek iğne oyası gibi piko ve zürafalarla ör.',oyaStep:(i,n)=>`${i}/${n} ilmek`,oyaAgain:'Yeniden ör',oyaBack:'Deftere dön',oyaJump:'Sıra döndü: yeni sıraya parlayan noktadan başla.',albumEmpty:'Sandık henüz boş. Bitirdiğin her oya buraya, işlendiği günün tarihiyle gelir.',toChest:'Çeyiz sandığına eklendi',clean:'Düğümsüz',albumCount:(n,k)=>`${k} desenden ${n} tanesi sandıkta`,
   setA:'Anadolu',setX:'Yılbaşı',setM:'Benim desenlerim',newP:'Yeni desen çiz',editA:'Düzenle',untitled:'Adsız desen',
   eName:'Desen adı',eTry:'Dene',expB:'Dışa aktar',eDraw:'Çiz',eDel:'Sil',eMir:'Ayna',eUndo:'Geri al',eClr:'Temizle',
   eStat:(n,k,i)=>`${n} ilmek · ${k} kat`+(i?` · ${i} sorun`:''),
@@ -348,7 +350,7 @@ const T={
   spoolA:(c,n)=>`${c} spool, ${n} left`,mute:'Mute',unmute:'Unmute',hoopA:'Embroidery hoop',bncA:n=>`${n} beads`,
   hard:'Master work',hardTip:'Master work · +25 beads the first time. Stuck? Tap the picture at the top right to see the stitch order.',fitA:'Show the whole piece',
   knotF:'Knotted! This fill should lie under the thread above it.',edgeFirst:'Stitch every edge of this shape first, then fill it.',fillHow:'Fill: join two facing dots, or zigzag your finger across.',fillLock:'Finish this fill first. To leave, “Unpick” an edge.',fillOpen:'Shape opened, you can work elsewhere now.',fillW:n=>n>1?'fills':'fill',inChest:'This oya is in your dowry chest. Tap “Restart” to stitch it again.',openBook:'Open the book',set_hayvan:'Animals',set_cicek:'Flowers & Plants',set_esya:'Things & Vehicles',set_anadolu:'Anatolian Motifs',quips:['Well stitched, not a thread out of place!','Looks like a master made it!','This one deserves a frame!'],eBend:'Bend',eBendHelp:'Grab a thread by its middle and drag to curve it. Drag back to the middle to straighten it.',set_xmas:'New Year',set_mine:'My patterns',
-  locked:(n,e)=>`Opens when you have earned ${n} beads · ${e}/${n}`,newSet:n=>`New book unlocked: ${n}`,tabP:'Embroidery',home:'Home',tag:'Embroidery on the hoop, lace on the needle',kNo:n=>`Pattern ${n}`,oNo:n=>`Recipe ${n}`,allK:'All done, new patterns are on the way',allO:'All done, new recipes are on the way',oyaNext:'Next recipe',chestOpen:'Dowry Chest',tabA:'Dowry Chest',tabO:'Oya Making',oyaRing:'Work picots around the ring: pull from the glowing dot to the next.',oyaStart:'Knot into the middle of the top picots and start the net.',oyaInc:'Increase: this row grows by one loop.',oyaDec:'Decrease: this row shrinks by one loop.',oyaSame:'Keep working the net.',oyaEnd:'Last loop! Go through its middle and cut the thread.',oyaDone:n=>`${n} complete!`,oyaDoneP:'Your oya is finished. Beautiful work.',oyaIntro:'New mode (preview): make real needle lace with picots and loop rows.',oyaStep:(i,n)=>`${i}/${n} loops`,oyaAgain:'Make it again',oyaBack:'Back to the book',oyaJump:'Row turned: start the new row at the glowing dot.',albumEmpty:'The chest is empty. Every oya you finish comes here, dated the day you stitched it.',toChest:'Added to your dowry chest',clean:'No knots',albumCount:(n,k)=>`${n} of ${k} patterns in the chest`,
+  locked:(n,e)=>`Opens when you have earned ${n} beads · ${e}/${n}`,newSet:n=>`New book unlocked: ${n}`,tabP:'Embroidery',home:'Home',tag:'Embroidery on the hoop, lace on the needle',kNo:n=>`Pattern ${n}`,oNo:n=>`Recipe ${n}`,allK:'All done, new patterns are on the way',allO:'All done, new recipes are on the way',albumCountO:(n,k)=>`${n} of ${k} recipes in the chest`,oyaInChest:'This oya is in your dowry chest. Tap “Restart” to make it again.',oyaNext:'Next recipe',chestOpen:'Dowry Chest',tabA:'Dowry Chest',tabO:'Oya Making',oyaRing:'Work picots around the ring: pull from the glowing dot to the next.',oyaStart:'Knot into the middle of the top picots and start the net.',oyaInc:'Increase: this row grows by one loop.',oyaDec:'Decrease: this row shrinks by one loop.',oyaSame:'Keep working the net.',oyaEnd:'Last loop! Go through its middle and cut the thread.',oyaDone:n=>`${n} complete!`,oyaDoneP:'Your oya is finished. Beautiful work.',oyaIntro:'New mode (preview): make real needle lace with picots and loop rows.',oyaStep:(i,n)=>`${i}/${n} loops`,oyaAgain:'Make it again',oyaBack:'Back to the book',oyaJump:'Row turned: start the new row at the glowing dot.',albumEmpty:'The chest is empty. Every oya you finish comes here, dated the day you stitched it.',toChest:'Added to your dowry chest',clean:'No knots',albumCount:(n,k)=>`${n} of ${k} patterns in the chest`,
   setA:'Anatolia',setX:'New Year',setM:'My patterns',newP:'Draw a new pattern',editA:'Edit',untitled:'Untitled pattern',
   eName:'Pattern name',eTry:'Try',expB:'Export',eDraw:'Draw',eDel:'Erase',eMir:'Mirror',eUndo:'Undo',eClr:'Clear',
   eStat:(n,k,i)=>`${n} stitches · ${k} layers`+(i?` · ${i} issues`:''),
@@ -731,13 +733,27 @@ function reveal(){const v=$('veil');v.classList.remove('on');void v.getBBox();v.
 function openK(l){$('home').classList.remove('on');closeAll();
  if(L&&L.id===l.id&&!viewOnly&&placed.length){render();return} // yarım kalanı sürdür
  load(l.id,true);reveal();SFX.ui()}
-$('goK').onclick=()=>{ac();const k=nextK();if(!k){toast(t('allK'));SFX.ui();showChest();return}openK(k)};
-$('goO').onclick=()=>{ac();SFX.ui();const o=nextO();if(!o){showChest();return}$('home').classList.remove('on');oyaOpen(o.id)};
+$('goK').onclick=()=>{ac();const k=nextK();if(!k){SFX.ui();toast(t('allK'),3000,'htoast');return}openK(k)};
+$('goO').onclick=()=>{ac();SFX.ui();const o=nextO();if(!o){toast(t('allO'),3000,'htoast');return}$('home').classList.remove('on');oyaOpen(o.id)};
 $('goA').onclick=()=>{ac();SFX.ui();showChest()};
 $('ttl').onclick=()=>{SFX.ui();goHome()};
 $('hflw').innerHTML=FLOWER.replace(/^<svg[^>]*>|<\/svg>$/g,'');
 // ---------- Çeyiz Sandığı (yalnızca bitenler; #test ile hepsi) ----------
-function showChest(){const g=$('mg');g.innerHTML='';album_(g,all());if(TEST)testList(g);$('menu').classList.add('on')}
+let ctab='k';
+function showChest(){const g=$('mg');g.innerHTML='';
+ document.querySelectorAll('#menu .tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===ctab));
+ if(ctab==='o')oyaAlbum_(g);else album_(g,all());if(TEST)testList(g);$('menu').classList.add('on')}
+document.querySelector('#menu .tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ctab=b.dataset.tab;SFX.ui();showChest()});
+const fmtD=d=>{if(!d)return '';const [y,mo,dd]=d.split('-').map(Number);return new Date(y,mo-1,dd).toLocaleDateString(lang==='tr'?'tr-TR':'en-GB',{day:'numeric',month:'long',year:'numeric'})};
+function oyaAlbum_(g){
+ const got=OYAS.filter(o=>oyDone.has(o.id));
+ const c=document.createElement('p');c.className='lockline';c.textContent=got.length?t('albumCountO',got.length,OYAS.length):t('albumEmpty');g.appendChild(c);
+ const gr=document.createElement('div');gr.className='grid';g.appendChild(gr);
+ got.forEach(o=>{const w=document.createElement('button');w.className='acard';w.dataset.oy=o.id;
+  const s=el('svg',{},w);oyaThumb(s,o);
+  const n=document.createElement('b');n.textContent=lang==='en'?o.en:o.name;w.appendChild(n);
+  const m=document.createElement('small');m.textContent=fmtD((oyAlb[o.id]||{}).d);w.appendChild(m);gr.appendChild(w)});
+}
 function album_(g,list){
  const got=list.filter(l=>album[l.id]);
  const c=document.createElement('p');c.className='lockline';c.textContent=got.length?t('albumCount',got.length,list.length):t('albumEmpty');g.appendChild(c);
@@ -756,6 +772,7 @@ function testList(g){const h=document.createElement('h3');h.textContent='TEST';g
 $('mg').addEventListener('click',e=>{
  const tk=e.target.closest('[data-tk]');if(tk){$('menu').classList.remove('on');$('home').classList.remove('on');load(tk.dataset.tk,true);return}
  const to=e.target.closest('[data-to]');if(to){$('menu').classList.remove('on');$('home').classList.remove('on');oyaOpen(to.dataset.to);return}
+ const ob=e.target.closest('[data-oy]');if(ob){$('menu').classList.remove('on');$('home').classList.remove('on');SFX.ui();oyaOpen(ob.dataset.oy,true);return}
  const b=e.target.closest('.acard');if(b){$('menu').classList.remove('on');$('home').classList.remove('on');SFX.ui();load(b.dataset.id)}});
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;try{localStorage.setItem('oya.lang',lang)}catch(x){}SFX.ui();applyLang();homeRender()});
 // ---------- Paylaş ----------
@@ -811,6 +828,7 @@ const OYAS=[
  {id:'o3',name:'Lale Oya',en:'Tulip Oya',ring:{n:10,c:'yellow'},petal:{w:[1,2,3,4,5,5,4,3,2,1],c:'red'}}];
 let oyDone=new Set(store.get('oyaDone',[])),OY=null;
 const nextO=()=>OYAS.find(o=>!oyDone.has(o.id));
+let oyAlb=store.get('oyaAlb',{});
 // Damla biçimli ilmek: a -> tepe -> b, boynu dar, gövdesi yuvarlak
 function dropLoop(a,b,u,H){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,t=[(b[0]-a[0])/d,(b[1]-a[1])/d],ap=[m[0]+u[0]*H,m[1]+u[1]*H];
  return {a,b,ap,qa:[a[0]+u[0]*H*.9-t[0]*d*.42,a[1]+u[1]*H*.9-t[1]*d*.42],qb:[b[0]+u[0]*H*.9+t[0]*d*.42,b[1]+u[1]*H*.9+t[1]*d*.42]}}
@@ -832,8 +850,12 @@ function buildOya(o){
  return {o,steps,C,rr}}
 function oyaThumb(svg,B,w){B.steps.forEach(st=>drawLoop(svg,st,w))}
 function oyaBox(B,pad){const xs=B.steps.flatMap(s=>[s.a[0],s.b[0],s.ap[0],s.qa[0],s.qb[0]]),ys=B.steps.flatMap(s=>[s.a[1],s.b[1],s.ap[1],s.qa[1],s.qb[1]]);return {x0:Math.min(...xs)-pad,y0:Math.min(...ys)-pad,x1:Math.max(...xs)+pad,y1:Math.max(...ys)+pad}}
-function oyaOpen(id){const o=OYAS.find(x=>x.id===id);OY={B:buildOya(o),i:0,armed:false,down:false};const bx=oyaBox(OY.B,26);oyv.setAttribute('viewBox',[bx.x0,bx.y0,bx.x1-bx.x0,bx.y1-bx.y0].join(' '));closeAll();$('oyDone').classList.remove('on');$('oy').classList.add('on');$('oyT').textContent=lang==='en'?o.en:o.name;oyaRender()}
+function oyaOpen(id,view){const o=OYAS.find(x=>x.id===id);OY={B:buildOya(o),i:0,armed:false,down:false};if(view)OY.i=OY.B.steps.length;const bx=oyaBox(OY.B,26);oyv.setAttribute('viewBox',[bx.x0,bx.y0,bx.x1-bx.x0,bx.y1-bx.y0].join(' '));closeAll();$('oyDone').classList.remove('on');$('oy').classList.add('on');$('oyT').textContent=lang==='en'?o.en:o.name;oyaRender();if(view)$('oyHint').textContent=t('oyaInChest')}
 const oyv=$('oyv');
+function oyaThumb(svg,o){const B=buildOya(o),bx=oyaBox(B,14);svg.setAttribute('viewBox',[bx.x0,bx.y0,bx.x1-bx.x0,bx.y1-bx.y0].join(' '));
+ el('rect',{x:-400,y:-400,width:1200,height:1240,fill:'url(#linen)'},svg);const rc=COL[B.o.ring.c];
+ el('circle',{cx:B.C[0],cy:B.C[1],r:B.rr,fill:'none',stroke:rc.d,'stroke-width':6.5},svg);el('circle',{cx:B.C[0],cy:B.C[1],r:B.rr,fill:'none',stroke:rc.c,'stroke-width':5},svg);
+ const g=el('g',{},svg);B.steps.forEach(st=>drawLoop(g,st,.62))}
 function oyaRender(){
  const B=OY.B,S=B.steps,i=OY.i;oyv.innerHTML='';
  el('rect',{x:-400,y:-400,width:1200,height:1240,fill:'url(#linen)'},oyv);
@@ -857,7 +879,7 @@ const oyUp=()=>{if(OY){OY.down=false;OY.armed=false}};oyv.addEventListener('poin
 $('oyU').onclick=()=>{if(OY&&OY.i>0){OY.i--;SFX.undo();oyaRender()}};
 $('oyR').onclick=()=>{if(OY){OY.i=0;SFX.undo();$('oyDone').classList.remove('on');oyaRender()}};
 $('oyX').onclick=()=>{SFX.ui();goHome()};
-function oyaFinish(){const o=OY.B.o,first=!oyDone.has(o.id);oyDone.add(o.id);store.set('oyaDone',[...oyDone]);if(first){bnc+=5;store.set('bnc',bnc)}SFX.win();
+function oyaFinish(){const o=OY.B.o,first=!oyDone.has(o.id);oyDone.add(o.id);store.set('oyaDone',[...oyDone]);if(!(oyAlb[o.id]&&oyAlb[o.id].d)){const td=new Date();oyAlb[o.id]={d:`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`};store.set('oyaAlb',oyAlb)}if(first){bnc+=5;store.set('bnc',bnc)}SFX.win();
  $('oyDT').textContent=t('oyaDone',lang==='en'?o.en:o.name);$('oyDP').textContent=t('oyaDoneP')+(first?' +5':'');const n=nextO();$('oyAgain').style.display=n?'':'none';$('oyAgain').textContent=t('oyaNext');$('oyDone').classList.add('on');$('oyHint').textContent=''}
 $('oyAgain').onclick=()=>{SFX.ui();const n=nextO();if(n)oyaOpen(n.id)};$('oyBack').onclick=()=>$('oyX').click();
 document.getElementById('mg').addEventListener('click',e=>{const b=e.target.closest('[data-oya]');if(b){e.stopPropagation();SFX.ui();oyaOpen(b.dataset.oya)}},true);
