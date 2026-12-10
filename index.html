@@ -80,6 +80,10 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 #shr{position:absolute;top:8px;right:10px;display:none}
 #shr.on{display:grid;animation:pop .4s}
 #fit{position:absolute;right:10px;bottom:8px;display:none}
+#hintB{position:absolute;top:8px;right:10px;width:52px;height:52px;background:#3f8a3a;color:#fff;border-color:#2c6a28;box-shadow:0 3px 0 #2c6a28,0 5px 10px rgba(0,0,0,.2)}
+#hintB.off{display:none}
+#hintN{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#c8383a;color:#fff;font:700 13px/22px system-ui,sans-serif;text-align:center;border:2px solid #fff;display:flex;align-items:center;justify-content:center;gap:2px}
+#hintN svg{width:11px;height:11px}
 #fit.on{display:grid;animation:pop .3s}
 @keyframes pop{0%{transform:scale(.4)}70%{transform:scale(1.15)}}
 </style>
@@ -114,8 +118,8 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 </svg>
 <button class="round" id="snd"><svg id="sndI" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
 <button class="round" id="shr"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
-<button class="round" id="fit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6"/></svg></button>
-<div id="toast" role="status" aria-live="polite"></div>
+<button class="round" id="hintB"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1.1 2V17h5v-1.2c.1-.8.5-1.5 1.1-2A6 6 0 0 0 12 3z"/></svg><span id="hintN"></span></button><button class="round" id="fit"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5M8 11h6"/></svg></button>
+<div id="toast" role="status" aria-live="polite"></div><div id="coachB" role="status" aria-live="polite"></div>
 </div>
 
 <style>
@@ -205,7 +209,17 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 #share small{display:block;opacity:.8;margin-bottom:10px;font-size:13px}
 .btn{font:700 17px "Alegreya Sans",sans-serif;padding:11px 22px;min-height:44px;border-radius:12px;border:2px solid var(--woodd);background:none;cursor:pointer}
 .btn.main{background:#c8383a;border-color:#c8383a;color:#fff}
-#win .card{text-align:center;max-width:320px;padding:22px 20px}
+#win .card{text-align:center;max-width:320px;padding:22px 20px;position:relative}
+#win .burst{position:relative;width:120px;height:100px;margin:-4px auto 2px}
+#win .rays{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;background:repeating-conic-gradient(rgba(240,196,80,.55) 0 9deg,transparent 9deg 22.5deg);-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%);animation:spin 9s linear infinite}
+#win #winF{position:absolute;left:50%;top:50%;width:92px;height:92px;margin:-46px 0 0 -46px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
+#win.on #winF{animation:pop .7s cubic-bezier(.3,1.6,.5,1) both}
+#win.on .card{animation:cardIn .45s cubic-bezier(.3,1.3,.5,1) both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pop{0%{transform:scale(0) rotate(-40deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes cardIn{0%{transform:scale(.7);opacity:0}100%{transform:scale(1);opacity:1}}
+.conf{position:fixed;width:10px;height:10px;border-radius:50%;pointer-events:none;z-index:20;box-shadow:inset -2px -2px 3px rgba(0,0,0,.25),inset 2px 2px 2px rgba(255,255,255,.5)}
+@media (prefers-reduced-motion: reduce){#win .rays,#win.on #winF,#win.on .card{animation:none}}
 #win h2{font-family:Alegreya,serif;margin:0 0 6px;font-size:30px;line-height:1.05}
 #win p{margin:0 0 16px}
 .story{position:relative;text-align:left;background:light-dark(#f6ecd9,#2f251d);border:1px dashed var(--woodd);border-radius:12px;padding:12px 12px 10px 48px;margin:0 0 12px}
@@ -253,7 +267,7 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 #home{position:absolute;inset:0;z-index:9;display:none;flex-direction:column;align-items:center;justify-content:space-between;padding:clamp(18px,5vh,48px) 22px 22px;
  background:radial-gradient(circle at 50% 30%,light-dark(rgba(255,255,255,.55),rgba(255,255,255,.04)),transparent 60%),repeating-linear-gradient(0deg,rgba(120,90,60,.06) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(120,90,60,.06) 0 1px,transparent 1px 3px),var(--bg)}
 #home.on{display:flex}
-#menu,#share{z-index:10}#home~#toast,#toast.top{z-index:11}
+#menu,#share,#set,#lgl{z-index:10}#rst{z-index:12}#lgl{z-index:11}#home~#toast,#toast.top{z-index:11}
 .hlogo{display:flex;flex-direction:column;align-items:center;gap:2px;margin-top:2vh}
 .hlogo svg{width:min(34vw,128px);height:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.22))}
 .hlogo h1{font:700 clamp(40px,12vw,54px)/1 Alegreya,serif;margin:6px 0 0;letter-spacing:.5px}
@@ -280,9 +294,201 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
   <button class="mode" id="goK"><svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="25" fill="#fdfbf7" stroke="#c08f5c" stroke-width="5"/><circle cx="30" cy="30" r="25" fill="none" stroke="#8d6239" stroke-width="1"/><rect x="26" y="1" width="8" height="7" rx="2" fill="#8d6239"/><path d="M18 36l12-16 12 16" fill="none" stroke="#c8383a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 30h16" stroke="#3f8a3a" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="36" r="2.4" fill="#e0ad35"/><circle cx="42" cy="36" r="2.4" fill="#e0ad35"/><circle cx="30" cy="20" r="2.4" fill="#e0ad35"/></svg><span><b data-t="tabP"></b><small id="kNo"></small></span></button>
   <button class="mode" id="goO"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M8 18H52" stroke="#8d6239" stroke-width="3" stroke-linecap="round"/><g fill="none" stroke="#c8383a" stroke-width="2.6" stroke-linejoin="round"><path d="M10 18Q4 30 16 30Q22 26 18 18"/><path d="M18 18Q12 30 24 30Q30 26 26 18" transform="translate(6 0)"/><path d="M18 18Q12 30 24 30Q30 26 26 18" transform="translate(16 0)"/><path d="M42 18Q36 30 48 30Q52 26 50 18"/></g><g fill="none" stroke="#3f8a3a" stroke-width="2.6"><path d="M20 30Q16 42 26 42Q32 38 28 30"/><path d="M32 30Q28 42 38 42Q44 38 40 30"/><path d="M26 42Q22 54 32 54Q38 50 34 42"/></g></svg><span><b data-t="tabO"></b><small id="oNo"></small></span></button>
  </div>
- <div class="hbar"><span class="bnc" id="hB"></span><button class="chestb" id="goA"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="26" height="16" rx="2" fill="#a0683a" stroke="#5a3a1c" stroke-width="1.4"/><path d="M3 12Q3 4 16 4Q29 4 29 12Z" fill="#b98a5a" stroke="#5a3a1c" stroke-width="1.4"/><path d="M3 12H29" stroke="#e0ad35" stroke-width="2"/><rect x="13.5" y="10" width="5" height="7" rx="1" fill="#e0ad35" stroke="#8a6a1f"/><path d="M8 18v8M24 18v8" stroke="#5a3a1c" stroke-width="1"/></svg><span data-t="tabA"></span></button><button class="round" id="hsnd" style="width:46px;height:46px"><svg id="hsndI" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></svg></button><div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div></div>
+ <div class="hbar"><span class="bnc" id="hB"></span><button class="chestb" id="goA"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="12" width="26" height="16" rx="2" fill="#a0683a" stroke="#5a3a1c" stroke-width="1.4"/><path d="M3 12Q3 4 16 4Q29 4 29 12Z" fill="#b98a5a" stroke="#5a3a1c" stroke-width="1.4"/><path d="M3 12H29" stroke="#e0ad35" stroke-width="2"/><rect x="13.5" y="10" width="5" height="7" rx="1" fill="#e0ad35" stroke="#8a6a1f"/><path d="M8 18v8M24 18v8" stroke="#5a3a1c" stroke-width="1"/></svg><span data-t="tabA"></span></button><button class="round" id="goS" style="width:46px;height:46px" data-ta="settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
 </div>
-<div id="win" class="dlg"><div class="card"><h2 id="winT"></h2><p id="winP"></p><p id="winB" class="bnc" style="margin:-6px auto 12px"></p><p id="winN" class="newset"></p><button class="btn main" id="next"></button><button class="btn" id="winShare" data-t="share"></button><button class="btn" id="winHome" data-t="home"></button></div></div>
+<style>
+#set .card,#lgl .card{max-width:380px}#set .card{max-height:92vh;overflow:auto}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 2px;border-bottom:1px solid var(--line);font-weight:600}
+.sw{position:relative;width:52px;height:30px;border-radius:16px;border:none;background:#c9b9a3;cursor:pointer;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .15s}
+.sw[aria-checked="true"]{background:#3f8a3a}.sw[aria-checked="true"]::after{transform:translateX(22px)}
+.sw:focus-visible,.slink:focus-visible{outline:3px solid #c8383a;outline-offset:2px}
+.slinks{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+.slink{display:block;width:100%;min-height:46px;border-radius:14px;border:2px solid var(--wood);background:var(--panel);font:inherit;font-weight:700;color:inherit;cursor:pointer}
+.sfoot{text-align:center;font-size:13px;opacity:.7;margin:14px 0 0}
+#lgl .card{max-height:86vh;display:flex;flex-direction:column}
+#lgB{overflow:auto;padding-right:4px;font-size:14px;line-height:1.5}
+#lgB h2{display:none}#lgB h3{font:700 17px Alegreya,serif;margin:14px 0 4px}#lgB p,#lgB ul{margin:4px 0}
+#lgB .draft{background:#fbeed2;color:#7a5410;border-radius:8px;padding:6px 10px;font-weight:600;font-size:13px}
+</style>
+<div id="set" class="dlg" role="dialog" aria-labelledby="setT"><div class="card">
+ <div class="zh"><b id="setT" data-t="settings"></b><button class="x" id="setX">×</button></div>
+ <div class="srow"><span data-t="sSound"></span><button class="sw" id="swSnd" role="switch"></button></div>
+ <div class="srow"><span data-t="sVib"></span><button class="sw" id="swVib" role="switch"></button></div>
+ <div class="srow"><span data-t="sLang"></span><div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div></div>
+ <div class="slinks">
+  <button class="slink" id="sShare" data-t="sShare"></button>
+  <button class="slink" id="sRate" data-t="sRate"></button>
+  <button class="slink" id="sPriv" data-t="sPriv"></button>
+  <button class="slink" id="sTerms" data-t="sTerms"></button>
+  <button class="slink" id="sTut" data-t="sTut"></button>
+  <button class="slink" id="sHelp" data-t="sHelp"></button>
+  <button class="slink warn" id="sReset" data-t="sReset"></button>
+ </div>
+ <p class="sfoot" id="sFoot"></p>
+</div></div>
+<div id="lgl" class="dlg" role="dialog" aria-labelledby="lgT"><div class="card">
+ <div class="zh"><b id="lgT"></b><button class="x" id="lgX">×</button></div>
+ <div id="lgB"></div>
+</div></div>
+<template id="legal-tr"><section id="lg-privacy">
+<h2>Gizlilik Politikası</h2>
+<p class="draft">TASLAK · Google Play yayınından önce son hâline getirilecektir.</p>
+<p><b>Son güncelleme:</b> 10 Aralık 2026<br><b>Geliştirici:</b> Oktay Yılmaz<br><b>İletişim:</b> [e-posta adresi]</p>
+
+<h3>1. Kısaca</h3>
+<p>İğne Oyası, bu sürümünde sizden hiçbir kişisel veri istemez ve toplamaz. Hesap açmanız gerekmez. Oyun, ilerlemenizi bize ya da başka bir sunucuya göndermez.</p>
+
+<h3>2. Cihazınızda saklanan bilgiler</h3>
+<p>Oyunun çalışması için şu bilgiler <b>yalnızca kendi cihazınızın yerel depolamasında</b> tutulur:</p>
+<ul>
+<li>İlerlemeniz: bitirdiğiniz desen ve oyalar, boncuk sayınız, açtığınız ipuçları</li>
+<li>Çeyiz Sandığı kayıtları: hangi işi hangi gün bitirdiğiniz</li>
+<li>Ayarlarınız: ses, titreşim ve dil tercihi</li>
+</ul>
+<p>Bu bilgiler bize iletilmez ve kimliğinizle ilişkilendirilmez. Uygulamayı kaldırdığınızda ya da uygulama verilerini temizlediğinizde silinir.</p>
+
+<h3>3. Paylaşım</h3>
+<p>"Paylaş" düğmesini kullandığınızda bitmiş işinizin resmi, cihazınızın paylaşım menüsü üzerinden sizin seçtiğiniz uygulamaya gönderilir. Bu aktarımı siz başlatırsınız; resmi alan uygulamanın kendi gizlilik kuralları geçerlidir.</p>
+
+<h3>4. Cihaz izinleri</h3>
+<p>Oyun, ilmek atarken hafif titreşim vermek için cihazın titreşim özelliğini kullanır. Titreşimi Ayarlar'dan kapatabilirsiniz. Oyun kamera, konum, rehber, mikrofon ya da dosyalarınıza erişmez.</p>
+
+<h3>5. Yazı tipleri</h3>
+<p>Bu sürümde yazı tipleri Google Fonts hizmetinden yüklenir; bu sırada cihazınızın IP adresi Google'a iletilebilir. <i>[Android sürümünde yazı tipleri uygulamanın içine gömülecek ve bu madde kaldırılacaktır.]</i></p>
+
+<h3>6. Reklamlar <i>[henüz yok]</i></h3>
+<p><i>[Bu bölüm ödüllü reklamlar eklendiğinde yürürlüğe girecektir.]</i> Oyunda isteğe bağlı ödüllü reklamlar gösterilirse bu reklamlar Google AdMob tarafından sunulur. AdMob; reklam kimliği, IP adresi ve cihaz bilgisi gibi verileri reklam göstermek ve ölçmek için işleyebilir. Kişiselleştirilmiş reklamlar için ilk açılışta onayınız istenir; onayınızı Ayarlar'dan değiştirebilirsiniz. Ayrıntılar için Google'ın gizlilik politikasına bakabilirsiniz: policies.google.com/privacy</p>
+
+<h3>7. Çocuklar</h3>
+<p>Oyun genel kitleye yöneliktir ve 13 yaşından küçük çocuklardan bilerek kişisel veri toplamaz. <i>[Google Play'de seçilecek hedef yaş grubuna göre güncellenecektir.]</i></p>
+
+<h3>8. Haklarınız</h3>
+<p>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) kapsamındaki haklarınızla ilgili her türlü soru ve başvurunuz için yukarıdaki iletişim adresine yazabilirsiniz. Oyun şu anda kişisel veri işlemediği için silinmesi ya da aktarılması gereken bir kaydınız bulunmamaktadır.</p>
+
+<h3>9. Değişiklikler</h3>
+<p>Bu politika değişirse güncel sürüm bu sayfada ve oyunun Ayarlar bölümünde yayımlanır; üstteki tarih yenilenir.</p>
+</section>
+
+<section id="lg-terms">
+<h2>Kullanım Koşulları</h2>
+<p class="draft">TASLAK · Google Play yayınından önce son hâline getirilecektir.</p>
+<p><b>Son güncelleme:</b> 10 Aralık 2026<br><b>Geliştirici:</b> Oktay Yılmaz<br><b>İletişim:</b> [e-posta adresi]</p>
+
+<h3>1. Kabul</h3>
+<p>İğne Oyası'nı indirerek ya da oynayarak bu koşulları kabul etmiş olursunuz. Kabul etmiyorsanız lütfen oyunu kullanmayın.</p>
+
+<h3>2. Kullanım izni</h3>
+<p>Oyunu kişisel ve ticari olmayan amaçla oynamanız için size devredilemez, münhasır olmayan bir kullanım izni verilir. Oyunun kodunu kopyalamak, değiştirmek, tersine mühendislik yapmak, desenleri toplu olarak çıkarmak ya da oyunu başka bir yerde yeniden yayımlamak yasaktır.</p>
+
+<h3>3. Fikri mülkiyet</h3>
+<p>Oyunun kodu, görselleri, sesleri ve desen çizimleri geliştiriciye aittir. Oyundaki motifler Anadolu'nun geleneksel el sanatlarından ilham alır; geleneksel motiflerin kendisi herkesin ortak mirasıdır, oyundaki çizimler ise bu motiflerin özgün yorumlarıdır.</p>
+<p>Bitirdiğiniz işlerin resmini kişisel olarak, örneğin sosyal medyada, serbestçe paylaşabilirsiniz.</p>
+
+<h3>4. Boncuklar</h3>
+<p>Oyunda kazanılan boncuklar yalnızca oyun içinde kullanılan sanal öğelerdir. Gerçek bir parasal değerleri yoktur; paraya çevrilemez, satılamaz ve başka bir hesaba aktarılamaz.</p>
+
+<h3>5. Satın almalar ve reklamlar <i>[henüz yok]</i></h3>
+<p><i>[Bu bölüm uygulama içi satın alma ya da ödüllü reklam eklendiğinde yürürlüğe girecektir.]</i> Uygulama içi satın almalar Google Play üzerinden yapılır ve Google Play'in ödeme ve iade kurallarına tabidir. Ödüllü reklam izlemek her zaman isteğe bağlıdır.</p>
+
+<h3>6. Sorumluluğun sınırı</h3>
+<p>Oyun "olduğu gibi" sunulur. Kesintisiz ya da hatasız çalışacağı garanti edilmez. Cihazınızda saklanan ilerlemenin kaybolmasından, yürürlükteki mevzuatın izin verdiği ölçüde, geliştirici sorumlu tutulamaz.</p>
+
+<h3>7. Değişiklikler ve sona erme</h3>
+<p>Geliştirici oyunu güncelleyebilir, içeriğini değiştirebilir ya da yayından kaldırabilir. Koşullar değişirse güncel sürüm burada yayımlanır.</p>
+
+<h3>8. Uygulanacak hukuk</h3>
+<p>Bu koşullar Türkiye Cumhuriyeti hukukuna tabidir. Uyuşmazlıklarda Ankara mahkemeleri ve icra daireleri yetkilidir; tüketici olarak sahip olduğunuz yasal haklar saklıdır.</p>
+
+<h3>9. İletişim</h3>
+<p>Soru, öneri ve hata bildirimleriniz için: [e-posta adresi]</p>
+</section>
+</template><template id="legal-en"><section id="lg-privacy">
+<h2>Privacy Policy</h2>
+<p class="draft">DRAFT · To be finalised before release on Google Play.</p>
+<p><b>Last updated:</b> 10 December 2026<br><b>Developer:</b> Oktay Yılmaz<br><b>Contact:</b> [email address]</p>
+
+<h3>1. In short</h3>
+<p>In this version, İğne Oyası does not ask for or collect any personal data. No account is needed. The game does not send your progress to us or to any other server.</p>
+
+<h3>2. Information stored on your device</h3>
+<p>To work, the game keeps the following <b>only in your device's local storage</b>:</p>
+<ul>
+<li>Your progress: finished patterns and oya, your bead count, the hints you unlocked</li>
+<li>Dowry Chest records: which piece you finished on which day</li>
+<li>Your settings: sound, vibration and language</li>
+</ul>
+<p>This information is not sent to us and is not linked to your identity. It is deleted when you uninstall the app or clear its data.</p>
+
+<h3>3. Sharing</h3>
+<p>When you use the "Share" button, the picture of your finished work is passed through your device's share menu to the app you choose. You start this transfer yourself; the receiving app's own privacy rules apply.</p>
+
+<h3>4. Device permissions</h3>
+<p>The game uses your device's vibration to give a light buzz as you stitch. You can turn vibration off in Settings. The game does not access your camera, location, contacts, microphone or files.</p>
+
+<h3>5. Fonts</h3>
+<p>In this version, fonts are loaded from Google Fonts; your device's IP address may be sent to Google when this happens. <i>[In the Android version, fonts will be bundled inside the app and this section will be removed.]</i></p>
+
+<h3>6. Advertising <i>[not yet]</i></h3>
+<p><i>[This section takes effect when rewarded ads are added.]</i> If the game shows optional rewarded ads, they are served by Google AdMob. AdMob may process data such as your advertising ID, IP address and device information to show and measure ads. You will be asked for consent to personalised ads on first launch and can change it in Settings. See Google's privacy policy: policies.google.com/privacy</p>
+
+<h3>7. Children</h3>
+<p>The game is meant for a general audience and does not knowingly collect personal data from children under 13. <i>[To be updated according to the target age group chosen on Google Play.]</i></p>
+
+<h3>8. Your rights</h3>
+<p>For any question or request about your rights under Turkey's Personal Data Protection Law (KVKK) or the EU General Data Protection Regulation (GDPR), write to the contact address above. As the game does not currently process personal data, there is no record of yours to delete or transfer.</p>
+
+<h3>9. Changes</h3>
+<p>If this policy changes, the current version will be published on this page and in the game's Settings, with the date above updated.</p>
+</section>
+
+<section id="lg-terms">
+<h2>Terms of Use</h2>
+<p class="draft">DRAFT · To be finalised before release on Google Play.</p>
+<p><b>Last updated:</b> 10 December 2026<br><b>Developer:</b> Oktay Yılmaz<br><b>Contact:</b> [email address]</p>
+
+<h3>1. Acceptance</h3>
+<p>By downloading or playing İğne Oyası you accept these terms. If you do not accept them, please do not use the game.</p>
+
+<h3>2. Licence</h3>
+<p>You are given a personal, non-commercial, non-transferable, non-exclusive licence to play the game. Copying, modifying or reverse-engineering the game's code, extracting its patterns in bulk, or republishing the game elsewhere is not allowed.</p>
+
+<h3>3. Intellectual property</h3>
+<p>The game's code, graphics, sounds and pattern drawings belong to the developer. The motifs are inspired by Anatolia's traditional crafts; the traditional motifs themselves are a shared heritage, while the drawings in the game are original interpretations of them.</p>
+<p>You are free to share pictures of your finished work for personal purposes, for example on social media.</p>
+
+<h3>4. Beads</h3>
+<p>Beads earned in the game are virtual items used only inside the game. They have no real monetary value and cannot be exchanged for money, sold or transferred.</p>
+
+<h3>5. Purchases and ads <i>[not yet]</i></h3>
+<p><i>[This section takes effect when in-app purchases or rewarded ads are added.]</i> In-app purchases are made through Google Play and are subject to Google Play's payment and refund rules. Watching a rewarded ad is always optional.</p>
+
+<h3>6. Limitation of liability</h3>
+<p>The game is provided "as is". It is not guaranteed to run without interruption or errors. To the extent permitted by applicable law, the developer is not liable for the loss of progress stored on your device.</p>
+
+<h3>7. Changes and termination</h3>
+<p>The developer may update the game, change its content or withdraw it. If these terms change, the current version will be published here.</p>
+
+<h3>8. Governing law</h3>
+<p>These terms are governed by the laws of the Republic of Türkiye. The courts and enforcement offices of Ankara have jurisdiction, without prejudice to your statutory rights as a consumer.</p>
+
+<h3>9. Contact</h3>
+<p>For questions, suggestions and bug reports: [email address]</p>
+</section>
+</template>
+<style>
+#hand{position:fixed;left:0;top:0;width:54px;height:62px;z-index:7;pointer-events:none;display:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.35))}
+#hand.on{display:block}
+#coachB{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:#2f5d3a;color:#fff;font-weight:600;font-size:15px;line-height:1.35;text-align:center;padding:9px 14px;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:5;pointer-events:none;display:none}
+#coachB.on{display:block}
+.slink.warn{border-color:#c8383a;color:#a32d2f}
+#rst .card{max-width:320px;text-align:center}
+#rst p{margin:6px 0 14px}
+#rst .btn{display:block;width:100%;margin:8px 0 0}
+</style>
+<svg id="hand" viewBox="0 0 54 62" aria-hidden="true"><path d="M14 4c3.6 0 6 2.6 6 6v16.5l2.2-.6c2.4-.6 4.6.6 5.4 2.6 2.2-1.4 5-.8 6.2 1.4 2.2-1 4.8-.1 5.8 2.1l2.8 7c2.6 6.6 1 13.3-3.6 18.2L36 60H17.5l-9.6-16.2c-1.4-2.4-.6-5.4 1.6-6.8 1.6-1 3.6-1 5 0L8 33V10c0-3.4 2.6-6 6-6z" transform="translate(-4 -2)" fill="#fff" stroke="#3b2a1c" stroke-width="2.6" stroke-linejoin="round"/><path d="M16 26V14M26 28v-6M34 30v-4" transform="translate(-4 -2)" stroke="#3b2a1c" stroke-width="1.6" stroke-linecap="round" opacity=".5"/></svg>
+<div id="rst" class="dlg" role="dialog" aria-labelledby="rstT"><div class="card"><h2 id="rstT" data-t="rstQ" style="font:700 24px Alegreya,serif;margin:4px 0"></h2><p data-t="rstP"></p><button class="btn" id="rstY" style="background:#c8383a;color:#fff;border-color:#a32d2f" data-t="rstY"></button><button class="btn" id="rstN" data-t="rstN"></button></div></div>
+<div id="win" class="dlg"><div class="card"><div class="burst" aria-hidden="true"><div class="rays"></div><svg viewBox="0 0 52 52" id="winF"></svg></div><h2 id="winT"></h2><p id="winP"></p><p id="winB" class="bnc" style="margin:-6px auto 12px"></p><p id="winN" class="newset"></p><button class="btn main" id="next"></button><button class="btn" id="winShare" data-t="share"></button><button class="btn" id="winHome" data-t="home"></button></div></div>
 </div>
 
 <script>
@@ -326,7 +532,7 @@ const T={
   spoolA:(c,n)=>`${c} makara, ${n} ip kaldı`,mute:'Sesi kapat',unmute:'Sesi aç',hoopA:'Kasnak',bncA:n=>`${n} boncuk`,
   hard:'Usta işi',hardTip:'Usta işi · ilk bitirişte +25 boncuk. Takılırsan sağ üstteki resme dokunup örme sırasına bak.',fitA:'Tamamını gör',
   knotF:'Düğüm oldu! Bu dolgu, üstündeki ipin altında kalmalıydı.',edgeFirst:'Önce bu şeklin bütün kenarlarını işle, sonra içini doldur.',fillHow:'Dolgu: karşılıklı iki noktayı birleştir ya da parmağını zikzak gezdir.',fillLock:'Önce bu dolguyu bitir. Vazgeçersen “Sök” ile kenarı aç.',fillOpen:'Şekil açıldı, istediğin yere geçebilirsin.',fillW:n=>'dolgu',inChest:'Bu oya Çeyiz Sandığı’nda. Yeniden işlemek istersen “Yeniden”e bas.',openBook:'Defteri aç',set_hayvan:'Hayvanlar',set_cicek:'Çiçekler ve Bitkiler',set_esya:'Eşyalar ve Taşıtlar',set_anadolu:'Anadolu Motifleri',quips:['Eline sağlık, tek ilmek kaçmadı!','Usta işi gibi oldu!','Bunu çerçeveletmek lazım!'],eBend:'Bük',eBendHelp:'Bir ipin ortasından tutup sürükle: ip kavislenir. Düz hale getirmek için ortasına geri çek.',set_xmas:'Yılbaşı',set_mine:'Benim desenlerim',
-  locked:(n,e)=>`${n} boncuk kazanınca açılır · ${e}/${n}`,newSet:n=>`Yeni defter açıldı: ${n}`,tabP:'Kasnak İşi',home:'Ana sayfa',tag:'Kasnakta nakış, iğnede oya',kNo:n=>`Desen ${n}`,oNo:n=>`Tarif ${n}`,allK:'Hepsi bitti, yeni desenler yolda',allO:'Hepsi bitti, yeni tarifler yolda',albumCountO:(n,k)=>`${k} tariften ${n} tanesi sandıkta`,oyaInChest:'Bu oya çeyiz sandığında. “Yeniden” ile baştan örebilirsin.',oyaNext:'Sonraki tarif',chestOpen:'Çeyiz Sandığı',tabA:'Çeyiz Sandığı',tabO:'Oya Yapımı',oyaRing:'Halkanın üzerine piko çalış: parlayan noktadan sonrakine çek.',oyaStart:'Üst pikoların ortasına düğüm at, zürafaya başla.',oyaInc:'Artırma: bu sıra bir ilmek genişliyor.',oyaDec:'Eksiltme: bu sıra bir ilmek daralıyor.',oyaSame:'Zürafaya devam et.',oyaEnd:'Son zürafa! Ortasına batır, ipliği kes.',oyaDone:n=>`${n} bitti!`,oyaDoneP:'Oya tamamlandı, eline sağlık.',oyaIntro:'Yeni mod (deneme): gerçek iğne oyası gibi piko ve zürafalarla ör.',oyaStep:(i,n)=>`${i}/${n} ilmek`,oyaAgain:'Yeniden ör',oyaBack:'Deftere dön',oyaJump:'Sıra döndü: yeni sıraya parlayan noktadan başla.',albumEmpty:'Sandık henüz boş. Bitirdiğin her oya buraya, işlendiği günün tarihiyle gelir.',toChest:'Çeyiz sandığına eklendi',clean:'Düğümsüz',albumCount:(n,k)=>`${k} desenden ${n} tanesi sandıkta`,
+  locked:(n,e)=>`${n} boncuk kazanınca açılır · ${e}/${n}`,newSet:n=>`Yeni defter açıldı: ${n}`,tabP:'Kasnak İşi',home:'Ana sayfa',tHint:'İpucu: sıradaki doğru adım bu.',tHintStuck:'Bir ip yanlış sırada atılmış. Sök ile son ilmekleri geri al, sonra tekrar ipucu iste.',hintNo:'İpucu hakkın ve boncuğun kalmadı. Yeni desen bitirdikçe ipucu hakkı kazanırsın.',hintPaid:n=>`İpucu hakkın bitti: ${n} boncuk harcandı.`,hintA:n=>`İpucu, ${n} hak kaldı`,resumed:'Kaldığın yerden devam ediyorsun.',sTut:'Öğreticiyi tekrar göster',tutOn:'Bir sonraki desende el sana yine yol gösterecek.',sHelp:'Destek',helpSoon:'Destek e-postası oyun yayınlanmadan önce eklenecek.',tSpool:'Önce bir makara seç: elin gösterdiği makaraya dokun.',tSpoolOther:'Bu renkle şu an atılacak ip yok. Elin gösterdiği makarayı seç.',tDrag:'İğneyi elin gösterdiği yoldan, bir noktadan ötekine sürükle.',tLayer:'Bazı ipler başkalarının altında kalır; alttaki önce atılır. Elin gösterdiğinden başla.',tKnot:'Düğüm oldu! Bu ip henüz atmadığın bir ipin altında kalmalıydı. Önce şunu dene.',tFill:'Parmağını kaldırmadan karşılıklı noktaların üzerinden geçir; her geçiş bir ilmek atar.',tFillTap:'Kenarlar tamam! İçini doldurmak için şeklin içine dokun.',sReset:'İlerlemeyi sıfırla',rstQ:'Baştan başlansın mı?',rstP:'Bitirdiğin desenler, oyalar, boncukların ve Çeyiz Sandığı silinir. Ayarların korunur. Bu geri alınamaz.',rstY:'Evet, sıfırla',rstN:'Vazgeç',settings:'Ayarlar',sSound:'Ses',sVib:'Titreşim',sLang:'Dil',sShare:'Uygulamayı paylaş',sRate:'Bizi değerlendir',sPriv:'Gizlilik Politikası',sTerms:'Kullanım Koşulları',rateSoon:'Oyun Google Play\'e çıkınca buradan değerlendirebileceksin.',shareMsg:'İğne Oyası: Anadolu motiflerini kasnakta işle, iğneyle oya yap!',copied:'Bağlantı kopyalandı.',dev:'Geliştirici: Oktay Yılmaz · Sürüm 0.9 (test)',tag:'Kasnakta nakış, iğnede oya',kNo:n=>`Desen ${n}`,oNo:n=>`Tarif ${n}`,allK:'Hepsi bitti, yeni desenler yolda',allO:'Hepsi bitti, yeni tarifler yolda',albumCountO:(n,k)=>`${k} tariften ${n} tanesi sandıkta`,oyaInChest:'Bu oya çeyiz sandığında. “Yeniden” ile baştan örebilirsin.',oyaNext:'Sonraki tarif',chestOpen:'Çeyiz Sandığı',tabA:'Çeyiz Sandığı',tabO:'Oya Yapımı',oyaRing:'Halkanın üzerine piko çalış: parlayan noktadan sonrakine çek.',oyaStart:'Üst pikoların ortasına düğüm at, zürafaya başla.',oyaInc:'Artırma: bu sıra bir ilmek genişliyor.',oyaDec:'Eksiltme: bu sıra bir ilmek daralıyor.',oyaSame:'Zürafaya devam et.',oyaEnd:'Son zürafa! Ortasına batır, ipliği kes.',oyaDone:n=>`${n} bitti!`,oyaDoneP:'Oya tamamlandı, eline sağlık.',oyaIntro:'Yeni mod (deneme): gerçek iğne oyası gibi piko ve zürafalarla ör.',oyaStep:(i,n)=>`${i}/${n} ilmek`,oyaAgain:'Yeniden ör',oyaBack:'Deftere dön',oyaJump:'Sıra döndü: yeni sıraya parlayan noktadan başla.',albumEmpty:'Sandık henüz boş. Bitirdiğin her oya buraya, işlendiği günün tarihiyle gelir.',toChest:'Çeyiz sandığına eklendi',clean:'Düğümsüz',albumCount:(n,k)=>`${k} desenden ${n} tanesi sandıkta`,
   setA:'Anadolu',setX:'Yılbaşı',setM:'Benim desenlerim',newP:'Yeni desen çiz',editA:'Düzenle',untitled:'Adsız desen',
   eName:'Desen adı',eTry:'Dene',expB:'Dışa aktar',eDraw:'Çiz',eDel:'Sil',eMir:'Ayna',eUndo:'Geri al',eClr:'Temizle',
   eStat:(n,k,i)=>`${n} ilmek · ${k} kat`+(i?` · ${i} sorun`:''),
@@ -350,7 +556,7 @@ const T={
   spoolA:(c,n)=>`${c} spool, ${n} left`,mute:'Mute',unmute:'Unmute',hoopA:'Embroidery hoop',bncA:n=>`${n} beads`,
   hard:'Master work',hardTip:'Master work · +25 beads the first time. Stuck? Tap the picture at the top right to see the stitch order.',fitA:'Show the whole piece',
   knotF:'Knotted! This fill should lie under the thread above it.',edgeFirst:'Stitch every edge of this shape first, then fill it.',fillHow:'Fill: join two facing dots, or zigzag your finger across.',fillLock:'Finish this fill first. To leave, “Unpick” an edge.',fillOpen:'Shape opened, you can work elsewhere now.',fillW:n=>n>1?'fills':'fill',inChest:'This oya is in your dowry chest. Tap “Restart” to stitch it again.',openBook:'Open the book',set_hayvan:'Animals',set_cicek:'Flowers & Plants',set_esya:'Things & Vehicles',set_anadolu:'Anatolian Motifs',quips:['Well stitched, not a thread out of place!','Looks like a master made it!','This one deserves a frame!'],eBend:'Bend',eBendHelp:'Grab a thread by its middle and drag to curve it. Drag back to the middle to straighten it.',set_xmas:'New Year',set_mine:'My patterns',
-  locked:(n,e)=>`Opens when you have earned ${n} beads · ${e}/${n}`,newSet:n=>`New book unlocked: ${n}`,tabP:'Embroidery',home:'Home',tag:'Embroidery on the hoop, lace on the needle',kNo:n=>`Pattern ${n}`,oNo:n=>`Recipe ${n}`,allK:'All done, new patterns are on the way',allO:'All done, new recipes are on the way',albumCountO:(n,k)=>`${n} of ${k} recipes in the chest`,oyaInChest:'This oya is in your dowry chest. Tap “Restart” to make it again.',oyaNext:'Next recipe',chestOpen:'Dowry Chest',tabA:'Dowry Chest',tabO:'Oya Making',oyaRing:'Work picots around the ring: pull from the glowing dot to the next.',oyaStart:'Knot into the middle of the top picots and start the net.',oyaInc:'Increase: this row grows by one loop.',oyaDec:'Decrease: this row shrinks by one loop.',oyaSame:'Keep working the net.',oyaEnd:'Last loop! Go through its middle and cut the thread.',oyaDone:n=>`${n} complete!`,oyaDoneP:'Your oya is finished. Beautiful work.',oyaIntro:'New mode (preview): make real needle lace with picots and loop rows.',oyaStep:(i,n)=>`${i}/${n} loops`,oyaAgain:'Make it again',oyaBack:'Back to the book',oyaJump:'Row turned: start the new row at the glowing dot.',albumEmpty:'The chest is empty. Every oya you finish comes here, dated the day you stitched it.',toChest:'Added to your dowry chest',clean:'No knots',albumCount:(n,k)=>`${n} of ${k} patterns in the chest`,
+  locked:(n,e)=>`Opens when you have earned ${n} beads · ${e}/${n}`,newSet:n=>`New book unlocked: ${n}`,tabP:'Embroidery',home:'Home',tHint:'Hint: this is the next correct step.',tHintStuck:'A thread was stitched out of order. Unpick the last stitches, then ask for a hint again.',hintNo:'No hints or beads left. You earn a hint for every new pattern you finish.',hintPaid:n=>`Out of free hints: ${n} beads spent.`,hintA:n=>`Hint, ${n} left`,resumed:'Picking up where you left off.',sTut:'Show the tutorial again',tutOn:'The hand will guide you again in your next pattern.',sHelp:'Support',helpSoon:'A support email will be added before release.',tSpool:'First pick a spool: tap the one the hand points at.',tSpoolOther:'Nothing to stitch in this colour right now. Pick the spool the hand points at.',tDrag:'Drag the needle from one dot to the other, along the hand\'s path.',tLayer:'Some threads lie under others; the lower one goes first. Start with the one the hand shows.',tKnot:'Knot! That thread should lie under one you have not stitched yet. Try this one first.',tFill:'Without lifting your finger, sweep across the facing dots; each pass makes a stitch.',tFillTap:'The edges are done! Tap inside the shape to fill it.',sReset:'Reset progress',rstQ:'Start over?',rstP:'Your finished patterns, oya, beads and Dowry Chest will be deleted. Your settings are kept. This cannot be undone.',rstY:'Yes, reset',rstN:'Cancel',settings:'Settings',sSound:'Sound',sVib:'Vibration',sLang:'Language',sShare:'Share the app',sRate:'Rate us',sPriv:'Privacy Policy',sTerms:'Terms of Use',rateSoon:'You can rate the game here once it is on Google Play.',shareMsg:'İğne Oyası: stitch Anatolian motifs on the hoop and make needle lace!',copied:'Link copied.',dev:'Developer: Oktay Yılmaz · Version 0.9 (test)',tag:'Embroidery on the hoop, lace on the needle',kNo:n=>`Pattern ${n}`,oNo:n=>`Recipe ${n}`,allK:'All done, new patterns are on the way',allO:'All done, new recipes are on the way',albumCountO:(n,k)=>`${n} of ${k} recipes in the chest`,oyaInChest:'This oya is in your dowry chest. Tap “Restart” to make it again.',oyaNext:'Next recipe',chestOpen:'Dowry Chest',tabA:'Dowry Chest',tabO:'Oya Making',oyaRing:'Work picots around the ring: pull from the glowing dot to the next.',oyaStart:'Knot into the middle of the top picots and start the net.',oyaInc:'Increase: this row grows by one loop.',oyaDec:'Decrease: this row shrinks by one loop.',oyaSame:'Keep working the net.',oyaEnd:'Last loop! Go through its middle and cut the thread.',oyaDone:n=>`${n} complete!`,oyaDoneP:'Your oya is finished. Beautiful work.',oyaIntro:'New mode (preview): make real needle lace with picots and loop rows.',oyaStep:(i,n)=>`${i}/${n} loops`,oyaAgain:'Make it again',oyaBack:'Back to the book',oyaJump:'Row turned: start the new row at the glowing dot.',albumEmpty:'The chest is empty. Every oya you finish comes here, dated the day you stitched it.',toChest:'Added to your dowry chest',clean:'No knots',albumCount:(n,k)=>`${n} of ${k} patterns in the chest`,
   setA:'Anatolia',setX:'New Year',setM:'My patterns',newP:'Draw a new pattern',editA:'Edit',untitled:'Untitled pattern',
   eName:'Pattern name',eTry:'Try',expB:'Export',eDraw:'Draw',eDel:'Erase',eMir:'Mirror',eUndo:'Undo',eClr:'Clear',
   eStat:(n,k,i)=>`${n} stitches · ${k} layers`+(i?` · ${i} issues`:''),
@@ -380,6 +586,12 @@ const SFX={
  ui:()=>{tone(560,440,.06,'sine',.13)},
  bead:()=>{tone(1800,1750,.12,'sine',.12);tone(2400,2350,.14,'sine',.1,.07)},
  win:()=>{[523.25,659.25,783.99,1046.5].forEach((f,i)=>tone(f,f*1.001,.7,'triangle',.16,i*.13))}};
+
+// ---------- Titreşim ----------
+let vib=true;try{vib=localStorage.getItem('oya.vib')!=='0'}catch(e){}
+const buzz=p=>{if(!vib||!navigator.vibrate)return;try{navigator.vibrate(p)}catch(e){}};
+const HAP={stitch:14,fill:22,knot:[45,60,45],undo:8,spool:6,win:[30,70,30,70,90]};
+Object.keys(HAP).forEach(k=>{const f=SFX[k];SFX[k]=(...a)=>{buzz(HAP[k]);return f(...a)}});
 
 // ---------- Geometri ----------
 const key=(a,b)=>a<b?a+'|'+b:b+'|'+a;
@@ -472,9 +684,10 @@ function load(id,fresh){
  cap={};ORDER.forEach(c=>cap[c]=L.S.filter(s=>s[2]===c).length+(L.F||[]).filter(F=>F.c===c).length);
  placed=[];sel=null;pending=null;mistakes=0;fm=null;fmDown=false;
  $('win').classList.remove('on');$('shr').classList.remove('on');
- viewOnly=done.has(L.id)&&!fresh;
+ viewOnly=done.has(L.id)&&!fresh;hintOn=false;knotHelp=false;
+ let resumed=false;if(!viewOnly){const w=store.get('wip',null);if(w&&w.id===L.id){try{const P=w.p.map(o=>o.k!=null?{s:segMap[o.k],from:o.a,to:o.b,c:o.c}:{F:L.F[o.f],fi:o.f,c:o.c});if(P.every(o=>o.s||o.F)){placed=P;mistakes=w.m||0;resumed=placed.length>0}}catch(e){}}}
  if(viewOnly){placed=target(L).map(it=>it.F?{F:it.F,fi:it.fi,c:it.c}:{s:it.s,from:it.a,to:it.b,c:it.c});cancelAnimationFrame(vbAnim);setVB(VB0);header();preview();render();$('shr').classList.add('on');toast(t('inChest'),4200);return}
- cancelAnimationFrame(vbAnim);setVB(VB0);header();preview();render();const tip=tp(L);if(L.hard){toast(t('hardTip'),3800);if(tip)setTimeout(()=>{if(!placed.length)toast(tip,4500)},3900)}else if(tip)toast(tip,4200);
+ cancelAnimationFrame(vbAnim);setVB(VB0);header();preview();render();if(resumed){toast(t('resumed'),3000);return}const tip=tp(L);if(L.hard){toast(t('hardTip'),3800);if(tip)setTimeout(()=>{if(!placed.length)toast(tip,4500)},3900)}else if(tip)toast(tip,4200);
 }
 const left=c=>cap[c]-placed.filter(p=>p.c===c).length;
 function header(){$('hint').textContent=t(L.F?'hintF':'hint');$('lvlNo').textContent=(L.draft?(lang==='en'?'Draft':'Taslak'):t('kNo',L.no))+(L.hard?' · '+t('hard'):'');$('lvlName').textContent=nm(L)}
@@ -575,8 +788,8 @@ function attempt(a,b){
  if(placed.some(p=>p.s&&key(p.s[0],p.s[1])===k)){toast(t('already'));return}
  if(left(sel)<=0){toast(t('empty'));shake();return}
  const block=placed.find(p=>overlap(L.N,s,objOf(p))&&s[3]<lvOf(p));
- if(block){mistakes++;SFX.knot();toast(t('knot'),3400);shake();const g=G.t.querySelector(`[data-k="${block.F?'F'+block.fi:key(block.s[0],block.s[1])}"]`);g&&g.animate&&g.animate([{opacity:1},{opacity:.2},{opacity:1},{opacity:.2},{opacity:1}],{duration:900});return}
- placed.push({s,from:a,to:b,c:sel});SFX.stitch();setTimeout(()=>autoFill(k),250);
+ if(block){mistakes++;knotHelp=true;SFX.knot();toast(t('knot'),3400);shake();const g=G.t.querySelector(`[data-k="${block.F?'F'+block.fi:key(block.s[0],block.s[1])}"]`);g&&g.animate&&g.animate([{opacity:1},{opacity:.2},{opacity:1},{opacity:.2},{opacity:1}],{duration:900});return}
+ placed.push({s,from:a,to:b,c:sel});knotHelp=false;hintOn=false;SFX.stitch();setTimeout(()=>autoFill(k),250);
  if(sel!==s[2]){mistakes++;toast(t('wrong',t('c_'+s[2])))}
  if(left(sel)<=0)sel=null;
  render();
@@ -600,7 +813,7 @@ function autoFill(k){if(fm)return;const df=new Set(placed.filter(p=>p.F).map(p=>
 function enterFill(i){
  const F=L.F[i];
  if(!edgesDone(F)){toast(t('edgeFirst'),3200);shake();return}
- const block=blockerOf(F);if(block){mistakes++;SFX.knot();toast(t('knotF'),3400);shake();return}
+ const block=blockerOf(F);if(block){mistakes++;knotHelp=true;SFX.knot();toast(t('knotF'),3400);shake();return}
  if(left(F.c)<=0){toast(t('empty'));return}
  sel=F.c;const segs=satinSegs(F,Wd(L));
  const xs=F.P.map(p=>p[0]),ys=F.P.map(p=>p[1]),bw=Math.max(...xs)-Math.min(...xs),bh=Math.max(...ys)-Math.min(...ys),cx=(Math.max(...xs)+Math.min(...xs))/2,cy=(Math.max(...ys)+Math.min(...ys))/2;
@@ -613,7 +826,7 @@ function fmNear(p){let best=null,bd=Math.max(3,Math.min(14,16/ppu()));bd*=bd;fmE
 function fmTouch(e){if(!e)return;fm.last=e;fm.stroke.add(e.i+':'+e.s);
  if(fm.stroke.has(e.i+':'+(1-e.s))&&!fm.done.has(e.i)){fm.done.add(e.i);fm.order.push(e.i);noise(.07,'bandpass',3400,1500,1.3,.12);
   if(fm.done.size===fm.segs.length){finishFill();return}fm.last=null}render()}
-function finishFill(){const F=fm.F,i=fm.fi;fm=null;fmDown=false;placed.push({F,fi:i,c:F.c});justFilled=true;SFX.fill();
+function finishFill(){const F=fm.F,i=fm.fi;fm=null;store.set('tutF',1);hintOn=false;fmDown=false;placed.push({F,fi:i,c:F.c});justFilled=true;SFX.fill();
  if(left(F.c)<=0)sel=null;animVB(VB0,800);render();setTimeout(checkDone,820)}
 function drawFM(W){const g=el('g',{},G.t);drawSatin(g,fm.F,fm.F.c,W,fm.done);
  fm.segs.forEach((sg,i)=>{if(fm.done.has(i))return;el('line',{x1:sg.a[0],y1:sg.a[1],x2:sg.b[0],y2:sg.b[1],stroke:NAVY(L)?'#9fb2d4':'#b49a74','stroke-width':.8*W,'stroke-dasharray':`${2.4*W} ${2.4*W}`},g)});
@@ -670,14 +883,14 @@ function ptrEnd(e){
 hoop.addEventListener('pointerup',ptrEnd);hoop.addEventListener('pointercancel',ptrEnd);
 $('undo').onclick=()=>{if(viewOnly){toast(t('inChest'),3600);return}
  if(fm){SFX.undo();if(fm.order.length){fm.done.delete(fm.order.pop());fm.last=null;render();return}placed.pop();exitFill();toast(t('fillOpen'),3200);render();return}if(!placed.length){toast(t('nothing'));return}SFX.undo();placed.pop();pending=null;$('shr').classList.remove('on');render()};
-$('reset').onclick=()=>{SFX.undo();load(L.id,true)};
+$('reset').onclick=()=>{SFX.undo();store.set('wip',null);load(L.id,true)};
 
 // ---------- Bitiş ve boncuk ----------
 function win(){
  const qs=L.quip?L.quip[lang==='en'?1:0]:t('quips')[Math.floor(Math.random()*t('quips').length)];
  const first=!done.has(L.id),clean=mistakes===0;
  const gain=first?(L.hard?WIN_HARD:WIN_FIRST)+(clean?WIN_CLEAN:0):WIN_AGAIN;
- done.add(L.id);store.set('done2',[...done]);bnc+=gain;store.set('bnc',bnc);
+ done.add(L.id);store.set('done2',[...done]);store.set('wip',null);if(first)store.set('hintN',Math.min(9,store.get('hintN',3)+1));store.set('tutNext',0);bnc+=gain;store.set('bnc',bnc);
  const td=new Date(),ds=`${td.getFullYear()}-${String(td.getMonth()+1).padStart(2,'0')}-${String(td.getDate()).padStart(2,'0')}`;
  const a=album[L.id];album[L.id]={d:a&&a.d?a.d:ds,c:!!(a&&a.c)||clean};store.set('album',album);
  SFX.win();if(gain)setTimeout(SFX.bead,700);
@@ -685,8 +898,12 @@ function win(){
  $('winT').textContent=t('done',nm(L));$('winP').textContent=qs+(first?' '+t('toChest')+'.':'');
  const wb=$('winB');wb.style.display=gain?'':'none';wb.innerHTML=BEAD+'<span></span>';wb.lastChild.textContent=t('earned',gain,first&&clean);
  const nu=nextK();$('next').style.display=nu?'':'none';$('next').textContent=t('nextB');$('winN').style.display=nu?'none':'';$('winN').textContent=t('allK');
- $('win').classList.add('on');
+ $('win').classList.add('on');confetti();
 }
+function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('winF').getBoundingClientRect(),x0=c.left+c.width/2,y0=c.top+c.height/2,cols=ORDER.filter(k=>k!=='white').map(k=>COL[k].c);
+ for(let i=0;i<26;i++){const d=document.createElement('div');d.className='conf';d.style.left=x0-5+'px';d.style.top=y0-5+'px';d.style.background=cols[i%cols.length];document.body.appendChild(d);
+  const a=Math.random()*Math.PI*2,v=90+Math.random()*130,dx=Math.cos(a)*v,dy=Math.sin(a)*v-60,sc=.6+Math.random()*.8;
+  d.animate([{transform:'translate(0,0) scale(.2)',opacity:1},{transform:`translate(${dx*.75}px,${dy*.75}px) scale(${sc})`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy+170}px) scale(${sc*.8})`,opacity:0}],{duration:1500+Math.random()*500,easing:'cubic-bezier(.2,.7,.4,1)'}).onfinish=()=>d.remove()}}
 $('next').onclick=()=>{SFX.ui();const n=nextK();if(n)openK(n);else goHome()};
 $('winHome').onclick=()=>{SFX.ui();goHome()};
 $('winShare').onclick=()=>{$('win').classList.remove('on');$('shr').click()};
@@ -732,12 +949,12 @@ function homeRender(){
 function reveal(){const v=$('veil');v.classList.remove('on');void v.getBBox();v.classList.add('on');setTimeout(()=>v.classList.remove('on'),1700)}
 function openK(l){$('home').classList.remove('on');closeAll();
  if(L&&L.id===l.id&&!viewOnly&&placed.length){render();return} // yarım kalanı sürdür
- load(l.id,true);reveal();SFX.ui()}
+ const w=store.get('wip',null),again=w&&w.id===l.id;load(l.id,true);if(!again)reveal();SFX.ui()}
 $('goK').onclick=()=>{ac();const k=nextK();if(!k){SFX.ui();toast(t('allK'),3000,'htoast');return}openK(k)};
 $('goO').onclick=()=>{ac();SFX.ui();const o=nextO();if(!o){toast(t('allO'),3000,'htoast');return}$('home').classList.remove('on');oyaOpen(o.id)};
 $('goA').onclick=()=>{ac();SFX.ui();showChest()};
 $('ttl').onclick=()=>{SFX.ui();goHome()};
-$('hflw').innerHTML=FLOWER.replace(/^<svg[^>]*>|<\/svg>$/g,'');
+$('hflw').innerHTML=FLOWER.replace(/^<svg[^>]*>|<\/svg>$/g,'');$('winF').innerHTML=$('hflw').innerHTML;
 // ---------- Çeyiz Sandığı (yalnızca bitenler; #test ile hepsi) ----------
 let ctab='k';
 function showChest(){const g=$('mg');g.innerHTML='';
@@ -808,8 +1025,23 @@ const closeAll=()=>document.querySelectorAll('.dlg').forEach(d=>{if(d.id!=='win'
 document.querySelectorAll('.dlg').forEach(d=>d.addEventListener('click',e=>{if(e.target===d&&d.id!=='win')d.classList.remove('on')}));
 ['zx','mx','shx'].forEach(id=>$(id).onclick=()=>$(id).closest('.dlg').classList.remove('on'));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll();if((e.ctrlKey||e.metaKey)&&e.key==='z'&&!$('home').classList.contains('on')&&!OY){e.preventDefault();$('undo').click()}});
-function sndIcon(){$('sndI').innerHTML='<path d="M4 9h4l5-4v14l-5-4H4z"/>'+(muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>');$('snd').setAttribute('aria-label',muted?t('unmute'):t('mute'));$('hsndI').innerHTML=$('sndI').innerHTML;$('hsnd').setAttribute('aria-label',muted?t('unmute'):t('mute'))}
-$('snd').onclick=()=>{muted=!muted;try{localStorage.setItem('oya.mute',muted?'1':'0')}catch(e){}if(muted&&AC)AC.suspend();else SFX.ui();sndIcon()};$('hsnd').onclick=()=>$('snd').click();
+function sndIcon(){$('sndI').innerHTML='<path d="M4 9h4l5-4v14l-5-4H4z"/>'+(muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>');$('snd').setAttribute('aria-label',muted?t('unmute'):t('mute'));setSw()}
+$('snd').onclick=()=>{muted=!muted;try{localStorage.setItem('oya.mute',muted?'1':'0')}catch(e){}if(muted&&AC)AC.suspend();else SFX.ui();sndIcon()};
+// ---------- Ayarlar ----------
+function setSw(){$('swSnd').setAttribute('aria-checked',String(!muted));$('swVib').setAttribute('aria-checked',String(vib));
+ $('swSnd').setAttribute('aria-label',t('sSound'));$('swVib').setAttribute('aria-label',t('sVib'));$('goS').setAttribute('aria-label',t('settings'));$('sFoot').textContent=t('dev')}
+$('goS').onclick=()=>{SFX.ui();setSw();homeRender();$('set').classList.add('on')};
+$('setX').onclick=()=>{SFX.ui();$('set').classList.remove('on')};
+$('swSnd').onclick=()=>$('snd').click();
+$('swVib').onclick=()=>{vib=!vib;try{localStorage.setItem('oya.vib',vib?'1':'0')}catch(e){}buzz(30);SFX.ui();setSw()};
+$('sRate').onclick=()=>{SFX.ui();toast(t('rateSoon'),3200,'htoast')};
+$('sShare').onclick=async()=>{SFX.ui();const url=location.href.split('#')[0];
+ try{if(navigator.share){await navigator.share({title:'İğne Oyası',text:t('shareMsg'),url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);toast(t('copied'),2400,'htoast')}catch(e){toast(url,4000,'htoast')}};
+function legal(which){const tp=$('legal-'+lang)||$('legal-tr'),sec=tp.content.getElementById('lg-'+which);
+ $('lgB').innerHTML='';$('lgB').appendChild(sec.cloneNode(true));$('lgT').textContent=sec.querySelector('h2').textContent;$('lgB').scrollTop=0;$('lgl').classList.add('on')}
+$('sPriv').onclick=()=>{SFX.ui();legal('privacy')};$('sTerms').onclick=()=>{SFX.ui();legal('terms')};
+$('lgX').onclick=()=>{SFX.ui();$('lgl').classList.remove('on')};
 function applyLang(){
  document.documentElement.lang=lang;
  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));
@@ -817,9 +1049,9 @@ function applyLang(){
  $('undo').setAttribute('aria-label',t('undoA'));$('reset').setAttribute('aria-label',t('resetA'));
  $('pvb').setAttribute('aria-label',t('zoomA'));$('ttl').setAttribute('aria-label',t('ttlA'));
  $('shr').setAttribute('aria-label',t('shareA'));$('fit').setAttribute('aria-label',t('fitA'));hoop.setAttribute('aria-label',t('hoopA'));
- ['zx','mx','shx'].forEach(id=>$(id).setAttribute('aria-label',t('close')));
+ ['zx','mx','shx','setX','lgX'].forEach(id=>$(id).setAttribute('aria-label',t('close')));
  $('zp').setAttribute('aria-label',t('prev'));$('zn').setAttribute('aria-label',t('next'));
- sndIcon();if(L){header();tray()}if(OY)oyaRender();
+ sndIcon();if(L){header();tray()}if(OY)oyaRender();setSw();
 }
 // ================= OYA YAPIMI (deneme) =================
 // Tarif: halkada n piko; isteğe bağlı yaprak: zürafa sıralarının ilmek sayıları (artırma/eksiltme bunlardan çıkar)
@@ -884,6 +1116,61 @@ function oyaFinish(){const o=OY.B.o,first=!oyDone.has(o.id);oyDone.add(o.id);sto
  $('oyDT').textContent=t('oyaDone',lang==='en'?o.en:o.name);$('oyDP').textContent=t('oyaDoneP')+(first?' +5':'');const n=nextO();$('oyAgain').style.display=n?'':'none';$('oyAgain').textContent=t('oyaNext');$('oyDone').classList.add('on');$('oyHint').textContent=''}
 $('oyAgain').onclick=()=>{SFX.ui();const n=nextO();if(n)oyaOpen(n.id)};$('oyBack').onclick=()=>$('oyX').click();
 document.getElementById('mg').addEventListener('click',e=>{const b=e.target.closest('[data-oya]');if(b){e.stopPropagation();SFX.ui();oyaOpen(b.dataset.oya)}},true);
+
+// ---------- Öğretici el (ilk iki desen, ilk dolgu, ilk desenlerde düğüm yardımı) ----------
+let knotHelp=false,hintOn=false,cHold=false,cSig='',cAnim=null;
+const hand=$('hand'),coachB=$('coachB');
+function safeNext(){const dn=doneKeys(),df=new Set(placed.filter(p=>p.F).map(p=>p.fi));
+ const items=[...L.S.filter(x=>!dn.has(key(x[0],x[1]))).map(x=>({s:x,l:x[3],c:x[2]})),...(L.F||[]).map((F,i)=>({F,fi:i,l:F.l,c:F.c})).filter(o=>!df.has(o.fi))];
+ const ob=o=>o.F||o.s;
+ return {items,safe:items.filter(x=>!(x.F&&!edgesDone(x.F))&&!items.some(y=>y!==x&&y.l<x.l&&overlap(L.N,ob(x),ob(y)))&&!placed.some(p=>overlap(L.N,ob(x),objOf(p))&&x.l<lvOf(p)))}}
+function scr(x,y){const m=hoop.getScreenCTM(),p=hoop.createSVGPoint();p.x=x;p.y=y;const q=p.matrixTransform(m);return [q.x,q.y]}
+function coachOff(){hand.classList.remove('on');coachB.classList.remove('on');if(cAnim){cAnim.cancel();cAnim=null}cSig=''}
+function coachShow(txt,path){coachB.textContent=txt;coachB.classList.add('on');
+ if(!path){hand.classList.remove('on');if(cAnim){cAnim.cancel();cAnim=null}cSig='';return}
+ const sig=path.map(p=>p.map(Math.round).join(',')).join(';');if(sig===cSig&&cAnim)return;cSig=sig;
+ if(cAnim)cAnim.cancel();hand.classList.add('on');
+ const T=([x,y],sc=1)=>`translate(${x-12}px,${y-3}px) scale(${sc})`;
+ const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(path.length===1)cAnim=hand.animate(red?[{transform:T(path[0])}]:[{transform:T(path[0]),offset:0},{transform:T(path[0],.82),offset:.25},{transform:T(path[0]),offset:.5},{transform:T(path[0]),offset:1}],{duration:1100,iterations:Infinity});
+ else{const [a,b]=path;cAnim=hand.animate(red?[{transform:T(a)}]:[{transform:T(a),opacity:0,offset:0},{transform:T(a),opacity:1,offset:.12},{transform:T(a,.85),offset:.25},{transform:T(b,.85),offset:.75},{transform:T(b),opacity:1,offset:.88},{transform:T(b),opacity:0,offset:1}],{duration:2000,iterations:Infinity})}}
+function coach(){
+ if(!L||viewOnly||cHold||drag||pinch||$('home').classList.contains('on')||OY||document.querySelector('.dlg.on')||placed.length===total(L)){coachOff();return}
+ const tutor=(!L.draft&&L.no<=2)||!!store.get('tutNext',0),help=hintOn||(knotHelp&&!L.draft&&L.no<=4),HT=hintOn?'tHint':'tKnot';
+ if(fm){if(store.get('tutF',0)&&!hintOn){coachOff();return}const k=fm.segs.findIndex((g,i)=>!fm.done.has(i));if(k<0){coachOff();return}
+  const g=fm.segs[Math.min(fm.segs.length-1,k)],g2=fm.segs[Math.min(fm.segs.length-1,k+3)];coachShow(t('tFill'),[scr(...g.a),scr(...g2.b)]);return}
+ if(!tutor&&!help){coachOff();return}
+ const {items,safe}=safeNext();if(!safe.length){if(hintOn){coachShow(t('tHintStuck'),null);return}coachOff();return}
+ const mine=safe.filter(x=>x.c===sel);
+ const spool=c=>{const b=document.querySelector(`#spools [data-c="${c}"]`);if(!b)return null;const r=b.getBoundingClientRect();return [r.left+r.width*.42,r.top+r.height*.3]};
+ if(!sel||!mine.length){const x=safe.find(o=>o.s)||safe[0],sp=spool(x.c);if(sp){coachShow(t(help?HT:sel?'tSpoolOther':'tSpool'),[sp]);return}coachOff();return}
+ const x=mine.find(o=>o.s)||mine[0];
+ if(x.F){const c=centroid(x.F.P);coachShow(t('tFillTap'),[scr(...c)]);return}
+ const layered=items.some(o=>o.c===sel&&o.s&&!safe.includes(o));
+ coachShow(t(help?HT:layered?'tLayer':'tDrag'),[scr(...L.N[x.s[0]]),scr(...L.N[x.s[1]])]);
+}
+function saveWip(){if(!L||viewOnly)return;if(!placed.length||placed.length===total(L)){if(store.get('wip',null)&&store.get('wip',null).id===L.id&&!placed.length)store.set('wip',null);return}
+ store.set('wip',{id:L.id,m:mistakes,p:placed.map(p=>p.F?{f:p.fi,c:p.c}:{k:key(p.s[0],p.s[1]),a:p.from,b:p.to,c:p.c})})}
+{const r0=render;render=function(){const v=r0.apply(this,arguments);saveWip();hintUI();coach();return v}}
+hoop.addEventListener('pointerdown',()=>{cHold=true;coachOff()},true);
+addEventListener('pointerup',()=>{if(cHold){cHold=false;setTimeout(coach,60)}});addEventListener('pointercancel',()=>{cHold=false});
+addEventListener('resize',()=>{cSig='';coach()});
+setInterval(()=>{if(coachB.classList.contains('on')||hand.classList.contains('on')||(L&&!viewOnly&&(L.no<=2||fm||knotHelp)))coach()},450);
+// ---------- İpucu düğmesi ----------
+function hintUI(){const b=$('hintB');if(!L||viewOnly||placed.length===total(L)){b.classList.add('off');return}b.classList.remove('off');
+ const n=store.get('hintN',3);$('hintN').innerHTML=n>0?String(n):BEAD+STEP_COST;b.setAttribute('aria-label',t('hintA',n))}
+$('hintB').onclick=()=>{if(!L||viewOnly)return;if(hintOn){coach();return}
+ const n=store.get('hintN',3);
+ if(n>0)store.set('hintN',n-1);else if(bnc>=STEP_COST){bnc-=STEP_COST;store.set('bnc',bnc);toast(t('hintPaid',STEP_COST),2600)}else{toast(t('hintNo'),3600);shake();return}
+ SFX.bead();hintOn=true;cSig='';hintUI();coach()};
+// ---------- Ayarlar: öğretici, destek ----------
+const SUPPORT_MAIL='';
+$('sTut').onclick=()=>{SFX.ui();store.set('tutNext',1);try{localStorage.removeItem('oya.tutF')}catch(e){}toast(t('tutOn'),3200,'htoast');$('set').classList.remove('on')};
+$('sHelp').onclick=()=>{SFX.ui();if(SUPPORT_MAIL)location.href='mailto:'+SUPPORT_MAIL+'?subject='+encodeURIComponent('İğne Oyası');else toast(t('helpSoon'),3200,'htoast')};
+// ---------- İlerlemeyi sıfırla ----------
+$('sReset').onclick=()=>{SFX.ui();$('rst').classList.add('on')};
+$('rstN').onclick=()=>{SFX.ui();$('rst').classList.remove('on')};
+$('rstY').onclick=()=>{['done2','bnc','steps','earned','album','cur','oyaDone','oyaAlb','tutF','wip','hintN','tutNext'].forEach(k=>{try{localStorage.removeItem('oya.'+k)}catch(e){}});location.reload()};
 window.__oya={oyaView:id=>{oyaOpen(id,true)},view:id=>{$('home').classList.remove('on');closeAll();load(id)},fm:()=>fm&&{segs:fm.segs.map(s=>[s.a,s.b])},oy:()=>OY&&{i:OY.i,steps:OY.B.steps.map(s=>[s.a,s.b])}};
 applyLang();load(BUILT[0].id);goHome();
 }
