@@ -186,7 +186,7 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
 </style>
 <div id="menu" class="dlg" role="dialog"><div class="card">
  <div class="zh"><b data-t="book"></b><span class="bnc" id="mB"></span><div class="lang"><button data-l="tr">TR</button><button data-l="en">EN</button></div><button class="x" id="mx">×</button></div>
- <div class="tabs"><button data-tab="p"></button><button data-tab="a"></button></div>
+ <div class="tabs"><button data-tab="p"></button><button data-tab="o"></button><button data-tab="a"></button></div>
  <div id="mg"></div>
 </div></div>
 
@@ -250,6 +250,31 @@ header{display:flex;align-items:center;gap:10px;padding:14px 12px 12px 16px;back
  <div class="row"><button class="btn main" id="expC" data-t="copy"></button><button class="btn" id="expD" data-t="delP"></button></div>
 </div></div>
 
+<style>
+#oy{position:absolute;inset:0;z-index:8;background:var(--bg);display:none;flex-direction:column}
+#oy.on{display:flex}
+#oy .etop b{font:700 19px Alegreya,serif}
+.oyhint{margin:8px 12px 0;padding:8px 12px;border-radius:12px;background:light-dark(#f6ecd9,#2f251d);border:1px dashed var(--woodd);font-size:15px;text-align:center;min-height:2.6em}
+#oystage{flex:1;min-height:0;padding:6px;position:relative}
+#oyv{width:100%;height:100%;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:16px}
+#oyN{position:absolute;right:16px;bottom:12px;font-size:13px;opacity:.75}
+.pulse{animation:pl 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{50%{transform:scale(1.35);opacity:.6}}
+#oyDone{position:absolute;inset:0;background:rgba(40,25,12,.45);display:none;align-items:center;justify-content:center;z-index:2}
+#oyDone.on{display:flex}
+#oyDone .card{background:var(--panel);border-radius:18px;padding:20px;text-align:center;border:2px solid var(--wood);max-width:300px}
+#oyDone h2{font:700 28px Alegreya,serif;margin:0 0 6px}
+#oyDone .btn{display:block;margin:8px auto 0;min-width:180px}
+</style>
+<div id="oy">
+ <div class="etop"><button class="x" id="oyX" aria-label="Kapat">×</button><b id="oyT"></b><span style="flex:1"></span>
+  <button class="b" id="oyU"><span class="round"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 7H5V3"/><path d="M5 7a8 8 0 1 1-1 7"/></svg></span><span data-t="undo"></span></button>
+  <button class="b" id="oyR"><span class="round"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 0 1-14 5.3M4 12A8 8 0 0 1 18 6.7"/><path d="M18 2v5h-5M6 22v-5h5"/></svg></span><span data-t="reset"></span></button></div>
+ <div class="oyhint" id="oyHint"></div>
+ <div id="oystage"><svg id="oyv" viewBox="0 0 400 440"></svg><span id="oyN"></span>
+  <div id="oyDone"><div class="card"><h2 id="oyDT"></h2><p id="oyDP"></p><button class="btn main" id="oyAgain" data-t="oyaAgain"></button><button class="btn" id="oyBack" data-t="oyaBack"></button></div></div></div>
+</div>
+
 <div id="win" class="dlg"><div class="card"><h2 id="winT"></h2><p id="winP"></p><p id="winB" class="bnc" style="margin:-6px auto 12px"></p><p id="winN" class="newset"></p><button class="btn main" id="next"></button><button class="btn" id="winShare" data-t="share"></button></div></div>
 </div>
 
@@ -295,7 +320,7 @@ const T={
   spoolA:(c,n)=>`${c} makara, ${n} ip kaldı`,mute:'Sesi kapat',unmute:'Sesi aç',hoopA:'Kasnak',bncA:n=>`${n} boncuk`,
   hard:'Usta işi',hardTip:'Usta işi · ilk bitirişte +25 boncuk. Zorlanırsan atlayıp sonra dönebilirsin.',fitA:'Tamamını gör',
   knotF:'Düğüm oldu! Bu dolgu, üstündeki ipin altında kalmalıydı.',edgeFirst:'Önce bu şeklin bütün kenarlarını işle, sonra içini doldur.',fillHow:'Dolgu: karşılıklı iki noktayı birleştir ya da parmağını zikzak gezdir.',fillLock:'Önce bu dolguyu bitir. Vazgeçersen “Sök” ile kenarı aç.',fillOpen:'Şekil açıldı, istediğin yere geçebilirsin.',fillW:n=>'dolgu',inChest:'Bu oya Çeyiz Sandığı’nda. Yeniden işlemek istersen “Yeniden”e bas.',openBook:'Defteri aç',set_hayvan:'Hayvanlar',set_cicek:'Çiçekler ve Bitkiler',set_esya:'Eşyalar ve Taşıtlar',set_anadolu:'Anadolu Motifleri',quips:['Eline sağlık, tek ilmek kaçmadı!','Usta işi gibi oldu!','Bunu çerçeveletmek lazım!'],eBend:'Bük',eBendHelp:'Bir ipin ortasından tutup sürükle: ip kavislenir. Düz hale getirmek için ortasına geri çek.',set_xmas:'Yılbaşı',set_mine:'Benim desenlerim',
-  locked:(n,e)=>`${n} boncuk kazanınca açılır · ${e}/${n}`,newSet:n=>`Yeni defter açıldı: ${n}`,tabP:'Desenler',tabA:'Çeyiz Sandığı',albumEmpty:'Sandık henüz boş. Bitirdiğin her oya buraya, işlendiği günün tarihiyle gelir.',toChest:'Çeyiz sandığına eklendi',clean:'Düğümsüz',albumCount:(n,k)=>`${k} desenden ${n} tanesi sandıkta`,
+  locked:(n,e)=>`${n} boncuk kazanınca açılır · ${e}/${n}`,newSet:n=>`Yeni defter açıldı: ${n}`,tabP:'Kasnak İşi',tabA:'Çeyiz Sandığı',tabO:'Oya Yapımı',oyaRing:'Halkanın üzerine piko çalış: parlayan noktadan sonrakine çek.',oyaStart:'Üst pikoların ortasına düğüm at, zürafaya başla.',oyaInc:'Artırma: bu sıra bir ilmek genişliyor.',oyaDec:'Eksiltme: bu sıra bir ilmek daralıyor.',oyaSame:'Zürafaya devam et.',oyaEnd:'Son zürafa! Ortasına batır, ipliği kes.',oyaDone:n=>`${n} bitti!`,oyaDoneP:'Oya tamamlandı, eline sağlık.',oyaIntro:'Yeni mod (deneme): gerçek iğne oyası gibi piko ve zürafalarla ör.',oyaStep:(i,n)=>`${i}/${n} ilmek`,oyaAgain:'Yeniden ör',oyaBack:'Deftere dön',oyaJump:'Sıra döndü: yeni sıraya parlayan noktadan başla.',albumEmpty:'Sandık henüz boş. Bitirdiğin her oya buraya, işlendiği günün tarihiyle gelir.',toChest:'Çeyiz sandığına eklendi',clean:'Düğümsüz',albumCount:(n,k)=>`${k} desenden ${n} tanesi sandıkta`,
   setA:'Anadolu',setX:'Yılbaşı',setM:'Benim desenlerim',newP:'Yeni desen çiz',editA:'Düzenle',untitled:'Adsız desen',
   eName:'Desen adı',eTry:'Dene',expB:'Dışa aktar',eDraw:'Çiz',eDel:'Sil',eMir:'Ayna',eUndo:'Geri al',eClr:'Temizle',
   eStat:(n,k,i)=>`${n} ilmek · ${k} kat`+(i?` · ${i} sorun`:''),
@@ -319,7 +344,7 @@ const T={
   spoolA:(c,n)=>`${c} spool, ${n} left`,mute:'Mute',unmute:'Unmute',hoopA:'Embroidery hoop',bncA:n=>`${n} beads`,
   hard:'Master work',hardTip:'Master work · +25 beads the first time. Feel free to skip it and come back later.',fitA:'Show the whole piece',
   knotF:'Knotted! This fill should lie under the thread above it.',edgeFirst:'Stitch every edge of this shape first, then fill it.',fillHow:'Fill: join two facing dots, or zigzag your finger across.',fillLock:'Finish this fill first. To leave, “Unpick” an edge.',fillOpen:'Shape opened, you can work elsewhere now.',fillW:n=>n>1?'fills':'fill',inChest:'This oya is in your dowry chest. Tap “Restart” to stitch it again.',openBook:'Open the book',set_hayvan:'Animals',set_cicek:'Flowers & Plants',set_esya:'Things & Vehicles',set_anadolu:'Anatolian Motifs',quips:['Well stitched, not a thread out of place!','Looks like a master made it!','This one deserves a frame!'],eBend:'Bend',eBendHelp:'Grab a thread by its middle and drag to curve it. Drag back to the middle to straighten it.',set_xmas:'New Year',set_mine:'My patterns',
-  locked:(n,e)=>`Opens when you have earned ${n} beads · ${e}/${n}`,newSet:n=>`New book unlocked: ${n}`,tabP:'Patterns',tabA:'Dowry Chest',albumEmpty:'The chest is empty. Every oya you finish comes here, dated the day you stitched it.',toChest:'Added to your dowry chest',clean:'No knots',albumCount:(n,k)=>`${n} of ${k} patterns in the chest`,
+  locked:(n,e)=>`Opens when you have earned ${n} beads · ${e}/${n}`,newSet:n=>`New book unlocked: ${n}`,tabP:'Embroidery',tabA:'Dowry Chest',tabO:'Oya Making',oyaRing:'Work picots around the ring: pull from the glowing dot to the next.',oyaStart:'Knot into the middle of the top picots and start the net.',oyaInc:'Increase: this row grows by one loop.',oyaDec:'Decrease: this row shrinks by one loop.',oyaSame:'Keep working the net.',oyaEnd:'Last loop! Go through its middle and cut the thread.',oyaDone:n=>`${n} complete!`,oyaDoneP:'Your oya is finished. Beautiful work.',oyaIntro:'New mode (preview): make real needle lace with picots and loop rows.',oyaStep:(i,n)=>`${i}/${n} loops`,oyaAgain:'Make it again',oyaBack:'Back to the book',oyaJump:'Row turned: start the new row at the glowing dot.',albumEmpty:'The chest is empty. Every oya you finish comes here, dated the day you stitched it.',toChest:'Added to your dowry chest',clean:'No knots',albumCount:(n,k)=>`${n} of ${k} patterns in the chest`,
   setA:'Anatolia',setX:'New Year',setM:'My patterns',newP:'Draw a new pattern',editA:'Edit',untitled:'Untitled pattern',
   eName:'Pattern name',eTry:'Try',expB:'Export',eDraw:'Draw',eDel:'Erase',eMir:'Mirror',eUndo:'Undo',eClr:'Clear',
   eStat:(n,k,i)=>`${n} stitches · ${k} layers`+(i?` · ${i} issues`:''),
@@ -710,8 +735,9 @@ function card(lv){
 let mtab='p';
 function menu(){
  const g=$('mg');g.innerHTML='';const list=all();
- document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===mtab);b.textContent=t(b.dataset.tab==='p'?'tabP':'tabA')});
+ document.querySelectorAll('.tabs button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===mtab);b.textContent=t({p:'tabP',a:'tabA',o:'tabO'}[b.dataset.tab])});
  if(mtab==='a')album_(g,list);
+ else if(mtab==='o')oyaMenu(g);
  else SETS.forEach(S=>{
   const h=document.createElement('h3');h.textContent=t('set_'+S.id);g.appendChild(h);
   const items=list.filter(l=>l.set===S.id);
@@ -884,9 +910,77 @@ function applyLang(){
  $('shr').setAttribute('aria-label',t('shareA'));$('fit').setAttribute('aria-label',t('fitA'));hoop.setAttribute('aria-label',t('hoopA'));
  ['zx','mx','shx','expX','eX'].forEach(id=>$(id).setAttribute('aria-label',t('close')));
  $('zp').setAttribute('aria-label',t('prev'));$('zn').setAttribute('aria-label',t('next'));
- sndIcon();if(L){header();tray()}if(E)edTools();
+ sndIcon();if(L){header();tray()}if(E)edTools();if(OY)oyaRender();
 }
-window.__oya={fm:()=>fm&&{segs:fm.segs.map(s=>[s.a,s.b])}};
+// ================= OYA YAPIMI (deneme) =================
+// Tarif: halkada n piko; isteğe bağlı yaprak: zürafa sıralarının ilmek sayıları (artırma/eksiltme bunlardan çıkar)
+const OYAS=[
+ {id:'o1',name:'İlk Pikolar',en:'First Picots',ring:{n:8,c:'red'}},
+ {id:'o2',name:'Çiçek Oya',en:'Flower Oya',ring:{n:10,c:'red'},petal:{w:[1,2,3,4,3,2,1],c:'green'}},
+ {id:'o3',name:'Lale Oya',en:'Tulip Oya',ring:{n:10,c:'yellow'},petal:{w:[1,2,3,4,5,5,4,3,2,1],c:'red'}}];
+let oyDone=new Set(store.get('oyaDone',[])),OY=null;
+// Damla biçimli ilmek: a -> tepe -> b, boynu dar, gövdesi yuvarlak
+function dropLoop(a,b,u,H){const m=[(a[0]+b[0])/2,(a[1]+b[1])/2],d=Math.hypot(b[0]-a[0],b[1]-a[1])||1,t=[(b[0]-a[0])/d,(b[1]-a[1])/d],ap=[m[0]+u[0]*H,m[1]+u[1]*H];
+ return {a,b,ap,qa:[a[0]+u[0]*H*.9-t[0]*d*.42,a[1]+u[1]*H*.9-t[1]*d*.42],qb:[b[0]+u[0]*H*.9+t[0]*d*.42,b[1]+u[1]*H*.9+t[1]*d*.42]}}
+const loopD=st=>`M${st.a[0]} ${st.a[1]}Q${st.qa[0]} ${st.qa[1]} ${st.ap[0]} ${st.ap[1]}Q${st.qb[0]} ${st.qb[1]} ${st.b[0]} ${st.b[1]}`;
+function drawLoop(g,st,w){stitch(g,st.a,st.ap,st.c,w,st.qa);stitch(g,st.ap,st.b,st.c,w,st.qb)}
+function buildOya(o){
+ const steps=[],C=[200,o.petal?(o.petal.w.length>8?352:330):220],rr=30,h=27,n=o.ring.n,P2=(r,a)=>[C[0]+r*Math.cos(a*Math.PI/180),C[1]+r*Math.sin(a*Math.PI/180)];
+ const A=[...Array(n)].map((_,k)=>P2(rr,-90+360*k/n)),apex=[];
+ for(let k=0;k<n;k++){const a=A[k],b=A[(k+1)%n],m=[(a[0]+b[0])/2,(a[1]+b[1])/2],d=Math.hypot(m[0]-C[0],m[1]-C[1]),u=[(m[0]-C[0])/d,(m[1]-C[1])/d];
+  const L1=dropLoop(a,b,u,h);apex.push(L1.ap);steps.push({...L1,c:o.ring.c,hint:'oyaRing'})}
+ if(o.petal){const W=o.petal.w;let cur=[apex[n-1],apex[0]];const dx=Math.hypot(cur[1][0]-cur[0][0],cur[1][1]-cur[0][1]),hz=dx*.7;
+  W.forEach((L,i)=>{const row=[],ap=[];
+   for(let k=0;k<L;k++){const L1=dropLoop(cur[k],cur[k+1],[0,-1],hz);ap.push(L1.ap);row.push(L1)}
+   const hint=i===0?'oyaStart':i===W.length-1?'oyaEnd':L>W[i-1]?'oyaInc':L<W[i-1]?'oyaDec':'oyaSame';
+   (i%2?row.reverse().map(r=>({a:r.b,b:r.a,ap:r.ap,qa:r.qb,qb:r.qa})):row).forEach((r,j)=>steps.push({...r,c:o.petal.c,hint,rowStart:j===0}));
+   if(i+1<W.length){const need=W[i+1]+1;let nx=ap.slice();const L0=[nx[0][0]-dx,nx[0][1]],R0=[nx[nx.length-1][0]+dx,nx[nx.length-1][1]];
+    if(need-ap.length===2)nx=[L0,...nx,R0];else if(need-ap.length===1)nx=i%2?[L0,...nx]:[...nx,R0];else if(need-ap.length===-1)nx=i%2?nx.slice(1):nx.slice(0,-1);else if(need-ap.length===-2)nx=nx.slice(1,-1);
+    cur=nx}})}
+ return {o,steps,C,rr}}
+function oyaThumb(svg,B,w){B.steps.forEach(st=>drawLoop(svg,st,w))}
+function oyaBox(B,pad){const xs=B.steps.flatMap(s=>[s.a[0],s.b[0],s.ap[0],s.qa[0],s.qb[0]]),ys=B.steps.flatMap(s=>[s.a[1],s.b[1],s.ap[1],s.qa[1],s.qb[1]]);return {x0:Math.min(...xs)-pad,y0:Math.min(...ys)-pad,x1:Math.max(...xs)+pad,y1:Math.max(...ys)+pad}}
+function oyaMenu(g){
+ const p=document.createElement('p');p.className='lockline';p.textContent=t('oyaIntro');g.appendChild(p);
+ const gr=document.createElement('div');gr.className='grid';g.appendChild(gr);
+ OYAS.forEach(o=>{const B=buildOya(o),w=document.createElement('div');w.className='cw';const b=document.createElement('button');b.className='play';b.dataset.oya=o.id;
+  if(oyDone.has(o.id)){const ok=document.createElement('span');ok.className='ok';ok.textContent='✓';b.appendChild(ok)}
+  const bx=oyaBox(B,14),x0=bx.x0,y0=bx.y0,W=bx.x1-x0,H=bx.y1-y0,m=Math.max(W,H);
+  const s=el('svg',{viewBox:[x0-(m-W)/2,y0-(m-H)/2,m,m].join(' ')},b);el('circle',{cx:B.C[0],cy:B.C[1],r:B.rr,fill:'none',stroke:COL[o.ring.c].d,'stroke-width':3},s);oyaThumb(s,B,.8);
+  const a=document.createElement('span');a.textContent=lang==='en'?o.en:o.name;b.appendChild(a);
+  const sm=document.createElement('small');sm.textContent=t('oyaStep',B.steps.length,B.steps.length).split('/')[1];b.appendChild(sm);
+  w.appendChild(b);gr.appendChild(w)});
+}
+function oyaOpen(id){const o=OYAS.find(x=>x.id===id);OY={B:buildOya(o),i:0,armed:false,down:false};const bx=oyaBox(OY.B,26);oyv.setAttribute('viewBox',[bx.x0,bx.y0,bx.x1-bx.x0,bx.y1-bx.y0].join(' '));$('menu').classList.remove('on');$('oyDone').classList.remove('on');$('oy').classList.add('on');$('oyT').textContent=lang==='en'?o.en:o.name;oyaRender()}
+const oyv=$('oyv');
+function oyaRender(){
+ const B=OY.B,S=B.steps,i=OY.i;oyv.innerHTML='';
+ el('rect',{x:-400,y:-400,width:1200,height:1240,fill:'url(#linen)'},oyv);
+ const ring=el('g',{},oyv),rc=COL[B.o.ring.c];el('circle',{cx:B.C[0],cy:B.C[1],r:B.rr,fill:'none',stroke:rc.d,'stroke-width':6.5,filter:'url(#sh)'},ring);el('circle',{cx:B.C[0],cy:B.C[1],r:B.rr,fill:'none',stroke:rc.c,'stroke-width':5},ring);el('circle',{cx:B.C[0],cy:B.C[1],r:B.rr-1,fill:'none',stroke:rc.l,'stroke-width':1.2,opacity:.7},ring);
+ S.forEach((st,k)=>{if(k<i)return;el('path',{d:loopD(st),fill:'none',stroke:k===i?'#8d6239':'#cdb995','stroke-width':k===i?1.6:1,'stroke-dasharray':k===i?'4 3':'3 4'},oyv)});
+ const g=el('g',{},oyv);S.slice(0,i).forEach(st=>drawLoop(g,st,.62));
+ const kn=new Map();S.slice(0,i).forEach(st=>{[st.a,st.b].forEach(p=>kn.set(p[0].toFixed(1)+','+p[1].toFixed(1),p))});
+ kn.forEach(p=>el('circle',{cx:p[0],cy:p[1],r:2.4,fill:'#4a2f1c'},oyv));
+ if(i<S.length){const st=S[i];el('circle',{cx:st.a[0],cy:st.a[1],r:6,class:'node',filter:'url(#glow)'},oyv);const t2=el('circle',{cx:st.b[0],cy:st.b[1],r:7,fill:'none',stroke:'#c99a2e','stroke-width':2.4},oyv);t2.classList.add('pulse');
+  $('oyHint').textContent=t(st.rowStart&&i>0&&S[i-1].b!==st.a?'oyaJump':st.hint)}
+ $('oyN').textContent=t('oyaStep',i,S.length);
+}
+function oyaPt(e){const p=oyv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(oyv.getScreenCTM().inverse())}
+const near=(p,q,r=Math.max(9,22/oyv.getScreenCTM().a))=>Math.hypot(p.x-q[0],p.y-q[1])<r;
+function oyaStepTry(p){const S=OY.B.steps;if(OY.i>=S.length)return;const st=S[OY.i];
+ if(!OY.armed&&near(p,st.a))OY.armed=true;
+ if(OY.armed&&near(p,st.b)){OY.i++;SFX.stitch();const nx=S[OY.i];OY.armed=!!nx&&nx.a===st.b;oyaRender();if(OY.i>=S.length)setTimeout(oyaFinish,400)}}
+oyv.addEventListener('pointerdown',e=>{if(!OY)return;ac();OY.down=true;OY.armed=false;oyv.setPointerCapture(e.pointerId);const p=oyaPt(e);const st=OY.B.steps[OY.i];if(st&&near(p,st.a)){OY.armed=true;SFX.tick()}oyaStepTry(p)});
+oyv.addEventListener('pointermove',e=>{if(OY&&OY.down)oyaStepTry(oyaPt(e))});
+const oyUp=()=>{if(OY){OY.down=false;OY.armed=false}};oyv.addEventListener('pointerup',oyUp);oyv.addEventListener('pointercancel',oyUp);
+$('oyU').onclick=()=>{if(OY&&OY.i>0){OY.i--;SFX.undo();oyaRender()}};
+$('oyR').onclick=()=>{if(OY){OY.i=0;SFX.undo();$('oyDone').classList.remove('on');oyaRender()}};
+$('oyX').onclick=()=>{SFX.ui();$('oy').classList.remove('on');OY=null;mtab='o';menu()};
+function oyaFinish(){const o=OY.B.o,first=!oyDone.has(o.id);oyDone.add(o.id);store.set('oyaDone',[...oyDone]);if(first){bnc+=5;earned+=5;store.set('bnc',bnc);store.set('earned',earned)}SFX.win();
+ $('oyDT').textContent=t('oyaDone',lang==='en'?o.en:o.name);$('oyDP').textContent=t('oyaDoneP')+(first?' +5':'');$('oyDone').classList.add('on');$('oyHint').textContent=''}
+$('oyAgain').onclick=()=>$('oyR').click();$('oyBack').onclick=()=>$('oyX').click();
+document.getElementById('mg').addEventListener('click',e=>{const b=e.target.closest('[data-oya]');if(b){e.stopPropagation();SFX.ui();oyaOpen(b.dataset.oya)}},true);
+window.__oya={fm:()=>fm&&{segs:fm.segs.map(s=>[s.a,s.b])},oy:()=>OY&&{i:OY.i,steps:OY.B.steps.map(s=>[s.a,s.b])}};
 applyLang();load(store.get('cur',BUILT[0].id));
 }
 
