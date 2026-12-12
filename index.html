@@ -43,6 +43,12 @@ button{font:inherit;color:inherit}
 .srow2 button{flex:none;display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:14px;border:2px solid #3c7a22;background:linear-gradient(#7fbf4a,#4f9a2c);color:#fff;font:800 16px 'Alegreya Sans',sans-serif;cursor:pointer}
 .srow2 button svg{width:16px;height:16px}.srow2 button:disabled{opacity:.45;filter:grayscale(.6);cursor:default}.srow2.lk{opacity:.6}
 .ndl{animation:ndlF 1.6s ease-out forwards}@keyframes ndlF{0%,40%{opacity:1}100%{opacity:.35}}
+
+#loupe{position:fixed;left:0;top:0;width:112px;height:112px;border-radius:50%;overflow:hidden;pointer-events:none;z-index:9;display:none;
+ border:4px solid #7a4c25;box-shadow:0 6px 16px rgba(40,20,5,.45),inset 0 0 0 2px #e2b17a;background:#efe6d6}
+#loupe.on{display:block}#loupe svg{width:100%;height:100%;display:block}
+#loupe::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:3px solid var(--lc,#6b4a2b);box-sizing:border-box;opacity:0;transition:opacity .12s}
+
 </style>
 </head>
 <body>
@@ -157,6 +163,7 @@ header .b .round{width:42px;height:42px}
   <radialGradient id="bead" cx="35%" cy="30%"><stop offset="0" stop-color="#bff3ef"/><stop offset=".45" stop-color="#2aa8a3"/><stop offset="1" stop-color="#14605d"/></radialGradient>
   <filter id="sh" x="-.2" y="-.2" width="1.4" height="1.4"><feDropShadow dx="0" dy="1.2" stdDeviation="1" flood-opacity=".35"/></filter>
  </defs>
+ <g id="scene">
  <g id="hoopBg">
  <circle cx="200" cy="226" r="192" fill="rgba(60,40,20,.18)"/>
  <circle id="fabric" cx="200" cy="220" r="182" fill="url(#linen)"/>
@@ -174,7 +181,7 @@ header .b .round{width:42px;height:42px}
   <rect x="28" y="-15" width="14" height="3" rx="1.5" fill="#fff2c4" opacity=".55"/>
  </g>
  </g>
- <g id="guides"></g><g id="threads"></g><g id="drag"></g><g id="nodes"></g><g id="needle"></g><g id="edge"></g>
+ <g id="guides"></g><g id="threads"></g><g id="drag"></g><g id="nodes"></g><g id="needle"></g></g><g id="edge"></g>
  <g id="veil"><g class="cl">
   <defs><pattern id="bohca" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="14" height="14" fill="#b8332f"/><circle cx="7" cy="7" r="2.2" fill="#e0ad35" opacity=".55"/><path d="M0 0l14 14M14 0L0 14" stroke="#8e2224" stroke-width=".7" opacity=".5"/></pattern></defs>
   <path d="M200 18 L392 220 L200 422 L8 220 Z" fill="url(#bohca)" stroke="#e0ad35" stroke-width="5" stroke-linejoin="round"/>
@@ -184,6 +191,7 @@ header .b .round{width:42px;height:42px}
  </g></g>
 </svg>
 <button class="round" id="snd"><svg id="sndI" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></svg></button>
+<div id="loupe" aria-hidden="true"><svg viewBox="0 0 40 40"><rect x="-999" y="-999" width="2400" height="2400" fill="#efe6d6"/><use href="#scene"/></svg></div>
 <div id="praise" aria-hidden="true"><i class="pf"></i><b></b><i class="pf r"></i></div>
 <div id="boost" class="boost"></div>
 <button id="ref" class="ref"><svg viewBox="12 32 376 376" id="refS" aria-hidden="true"></svg></button>
@@ -817,7 +825,7 @@ function load(id,fresh){
  viewOnly=done.has(L.id)&&!fresh;hintOn=false;knotHelp=false;kn=0;
  let resumed=false;if(!viewOnly){const w=store.get('wip',null);if(w&&w.id===L.id){try{const P=w.p.map(o=>o.k!=null?{s:segMap[o.k],from:o.a,to:o.b,c:o.c}:{F:L.F[o.f],fi:o.f,c:o.c});if(P.every(o=>o.s||o.F)){placed=P;mistakes=w.m||0;kn=w.k||0;resumed=placed.length>0}}catch(e){}}}
  if(viewOnly){curS=-1;placed=target(L).map(it=>it.F?{F:it.F,fi:it.fi,c:it.c}:{s:it.s,from:it.a,to:it.b,c:it.c});cancelAnimationFrame(vbAnim);setVB(VB0);header();preview();render();$('shr').classList.add('on');toast(t('inChest'),4200);return}
- curS=secNow();cancelAnimationFrame(vbAnim);setVB(VB0);if(curS>=0)setTimeout(()=>animVB(secVB(curS),1100),resumed?150:1350);header();preview();render();if(resumed){toast(t('resumed'),3000);return}const tip=tp(L);if(L.ss){toast(t('bigTip'),4200);if(tip)setTimeout(()=>{if(!placed.length)toast(tip,4500)},4300)}else if(L.hard){toast(t('hardTip'),3800);if(tip)setTimeout(()=>{if(!placed.length)toast(tip,4500)},3900)}else if(tip)toast(tip,4200);
+ curS=secNow();cancelAnimationFrame(vbAnim);setVB(VB0);if(curS>=0)setTimeout(()=>animVB(secVB(curS),1100),resumed?150:1350);header();preview();render();if(resumed){toast(t('resumed'),3000);return}const tip=tp(L);if(L.ss){toast(t('bigTip'),4200);if(tip&&!blind())setTimeout(()=>{if(!placed.length)toast(tip,4500)},4300)}else if(L.hard){toast(t('hardTip'),3800);if(tip&&!blind())setTimeout(()=>{if(!placed.length)toast(tip,4500)},3900)}else if(tip&&!blind())toast(tip,4200);
 }
 const left=c=>cap[c]-placed.filter(p=>p.c===c).length;
 function header(){setTimeout(refDraw,0);setTimeout(boostCheck,0);if(blind()&&!store.get('blindTip',0)&&!viewOnly){store.set('blindTip',1);setTimeout(()=>{$('ref').classList.add('big');toast(t('blindTip'),6500)},900)}
@@ -841,6 +849,7 @@ function blindStitch(fp,tp){
  for(const [x,y] of todo){const n=placed.length;attempt(x,y);if(placed.length===n)break}
 }
 // Simetri: desen kendi üstüne aynalanıyorsa, atılan ipin eşi kasnakta silik gösterilir
+const SYM=false; // simetri yardımı kapalı (kullanıcı kararı)
 function symCalc(){L._sym=[];const xs=Object.values(L.N).map(p=>p[0]),ys=Object.values(L.N).map(p=>p[1]),cx=(Math.min(...xs)+Math.max(...xs))/2,cy=(Math.min(...ys)+Math.max(...ys))/2;
  [p=>[2*cx-p[0],p[1]],p=>[p[0],2*cy-p[1]],p=>[2*cx-p[0],2*cy-p[1]]].forEach(f=>{const mid=id=>{const q=f(L.N[id]);return L._at[(+q[0].toFixed(1))+','+(+q[1].toFixed(1))]};
   let ok=0;L.S.forEach(s=>{const a=mid(s[0]),b=mid(s[1]);if(a&&b&&segMap[key(a,b)]&&segMap[key(a,b)][2]===s[2])ok++});if(ok>=L.S.length*.6)L._sym.push(mid)})}
@@ -855,7 +864,7 @@ function refDraw(){const r=$('ref');if(!r)return;if(!L||viewOnly){r.classList.re
 function render(){
  G.g.innerHTML='';G.t.innerHTML='';G.n.innerHTML='';G.nd.innerHTML='';const W=Wd(L);
  const dn=new Set(placed.filter(p=>p.s).map(p=>key(p.s[0],p.s[1])));
- const BL=blind();if(BL)symGhosts(dn,W);L.S.forEach(s=>{if(BL||dn.has(key(s[0],s[1]))||!inCur(s))return;const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]];
+ const BL=blind();if(BL&&SYM)symGhosts(dn,W);L.S.forEach(s=>{if(BL||dn.has(key(s[0],s[1]))||!inCur(s))return;const [x1,y1]=L.N[s[0]],[x2,y2]=L.N[s[1]];
   el('path',{d:pathD([x1,y1],[x2,y2],s[4]),fill:'none',stroke:NAVY(L)?'#9fb2d4':'#a88a66','stroke-width':1.6*W,'stroke-dasharray':`${5*W} ${5*W}`,'stroke-linecap':'round'},G.g)});
  const df=new Set(placed.filter(p=>p.F).map(p=>p.fi));
  (L.F||[]).forEach((F,i)=>{if(!BL&&!df.has(i)&&!(fm&&fm.fi===i)&&inCur({F,fi:i}))el('path',{d:polyD(F.P),fill:hatch(F.a||0,W,NAVY(L))},G.g)});
@@ -1009,16 +1018,26 @@ function unpickAt(p){
  const q=placed[i];if(placed.some((r,j)=>j>i&&(overlap(L.N,objOf(q),objOf(r))||(q.s&&r.F&&(r.F.e||[]).includes(key(q.s[0],q.s[1])))))){toast(t('underFirst'));shake();return true}
  placed.splice(i,1);SFX.undo();pending=null;$('shr').classList.remove('on');render();return true;
 }
+// ---------- Büyüteç: parmağın altında kalan yeri parmağın üstünde büyütür, en yakın kesişime kilitlenir ----------
+const LP=$('loupe'),LPS=LP.querySelector('svg');let lpLast=null;
+function loupe(e,p,h){const s=LP.offsetWidth||112,u=ppu(),g=L.grid?L.grid[0]:20,k=Math.max(1.8,38/(g*u)),w=s/(u*k),c=h||p;
+ LPS.setAttribute('viewBox',`${c.x-w/2} ${c.y-w/2} ${w} ${w}`);
+ let x=e.clientX-s/2,y=e.clientY-s-64;if(y<6){y=Math.max(6,e.clientY-s/2);x=e.clientX+(e.clientX>innerWidth/2?-s-56:56)}
+ x=Math.max(6,Math.min(innerWidth-s-6,x));LP.style.transform=`translate(${x}px,${y}px)`;
+ LP.style.setProperty('--lc',sel?COL[sel].d:'#6b4a2b');LP.classList.toggle('lk',!!h);LP.classList.add('on');
+ const key2=h?h.x+','+h.y:'';if(key2!==lpLast){if(lpLast&&key2)buzz(8);lpLast=key2}}
+function loupeOff(){LP.classList.remove('on');lpLast=null}
+const nodeXY=id=>id?{x:L.N[id][0],y:L.N[id][1]}:null;
 hoop.addEventListener('pointerdown',e=>{
  ac();ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});cancelAnimationFrame(vbAnim);
- if(ptrs.size===2){drag=null;pan=null;fdrag=null;G.d.innerHTML='';const [p1,p2]=[...ptrs.values()],mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2;
+ if(ptrs.size===2){drag=null;pan=null;fdrag=null;G.d.innerHTML='';loupeOff();const [p1,p2]=[...ptrs.values()],mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2;
   setTimeout(zoomTip,600);pinch={d:Math.hypot(p1.x-p2.x,p1.y-p2.y)||1,vb:{...vb},p:toSvg(mx,my),mx,my,ppu:ppu()};return}
  if(ptrs.size>2)return;
  if(fm){const pp0=svgPt(hoop,e),ep=fmNear(pp0);if(ep){fmDown=true;hoop.setPointerCapture(e.pointerId);fm.last=null;fm.stroke=new Set();fmTouch(ep);return}pan={sx:e.clientX,sy:e.clientY,vb:{...vb},ppu:ppu(),moved:false,pt:pp0,fm:1};hoop.setPointerCapture(e.pointerId);return}
  if(blind()){const pp=svgPt(hoop,e);hoop.setPointerCapture(e.pointerId);const sp=sel?gridSnap(pp):null;
   const far=sp&&zoomed()&&Math.hypot(sp.x-pp.x,sp.y-pp.y)*ppu()>18;
   if(!sp||far){if(!far&&fillsAt(pp).length){fdrag={sx:e.clientX,sy:e.clientY,pt:pp};return}pan={sx:e.clientX,sy:e.clientY,vb:{...vb},ppu:ppu(),moved:false,pt:pp};return}
-  SFX.tick();drag={blind:1,fp:sp,pt:pp,sx:e.clientX,sy:e.clientY};return}
+  SFX.tick();drag={blind:1,fp:sp,pt:pp,sx:e.clientX,sy:e.clientY};loupe(e,pp,sp);return}
  const pp=svgPt(hoop,e),id=nearIn(liveN(),pp,hitR());
  hoop.setPointerCapture(e.pointerId);
  if(!id){if(!viewOnly&&fillsAt(pp).length){fdrag={sx:e.clientX,sy:e.clientY,pt:pp};return}pan={sx:e.clientX,sy:e.clientY,vb:{...vb},ppu:ppu(),moved:false,pt:pp};return}
@@ -1026,7 +1045,7 @@ hoop.addEventListener('pointerdown',e=>{
  if(!sel){toast(t('needSpool'));return}
  SFX.tick();
  if(pending&&pending!==id){const a=pending;pending=null;attempt(a,id);return}
- drag={from:id,pt:pp};
+ drag={from:id,pt:pp};loupe(e,pp,nodeXY(id));
 });
 hoop.addEventListener('pointermove',e=>{
  if(fm&&fmDown&&!pinch){fmTouch(fmNear(svgPt(hoop,e)));return}
@@ -1038,13 +1057,13 @@ hoop.addEventListener('pointermove',e=>{
   if(pan.moved)setVB({x:pan.vb.x-dx/pan.ppu,y:pan.vb.y-dy/pan.ppu,w:pan.vb.w});return}
  if(!drag)return;if(drag.blind){const p=svgPt(hoop,e),W=Wd(L),f=drag.fp;G.d.innerHTML='';el('circle',{cx:f.x,cy:f.y,r:5*W,fill:COL[sel].c},G.d);
   el('line',{x1:f.x,y1:f.y,x2:p.x,y2:p.y,stroke:sel==='white'?COL.white.d:COL[sel].c,'stroke-width':4*W,'stroke-linecap':'round',opacity:.75},G.d);
-  const h=gridSnap(p);if(h&&(h.x!==f.x||h.y!==f.y))el('circle',{cx:h.x,cy:h.y,r:9*W,fill:'none',stroke:COL[sel].d,'stroke-width':2.5*W},G.d);return}
+  const h=gridSnap(p);if(h&&(h.x!==f.x||h.y!==f.y))el('circle',{cx:h.x,cy:h.y,r:9*W,fill:'none',stroke:COL[sel].d,'stroke-width':2.5*W},G.d);loupe(e,p,h);return}
  const p=svgPt(hoop,e),[x,y]=L.N[drag.from],W=Wd(L);G.d.innerHTML='';
  el('line',{x1:x,y1:y,x2:p.x,y2:p.y,stroke:sel==='white'?COL.white.d:COL[sel].c,'stroke-width':4*W,'stroke-linecap':'round',opacity:.75},G.d);
- const h=nearIn(liveN(),p,hitR());if(h&&h!==drag.from){const [hx,hy]=L.N[h];el('circle',{cx:hx,cy:hy,r:11*W,fill:'none',stroke:COL[sel].d,'stroke-width':2.5*W},G.d)}
+ const h=nearIn(liveN(),p,hitR());if(h&&h!==drag.from){const [hx,hy]=L.N[h];el('circle',{cx:hx,cy:hy,r:11*W,fill:'none',stroke:COL[sel].d,'stroke-width':2.5*W},G.d)}loupe(e,p,nodeXY(h));
 });
 function ptrEnd(e){
- ptrs.delete(e.pointerId);
+ ptrs.delete(e.pointerId);loupeOff();
  if(pinch){if(ptrs.size<2)pinch=null;return}
  if(fmDown){fmDown=false;return}
  if(fdrag){const f=fdrag;fdrag=null;if(e.type!=='pointerup')return;const c=fillsAt(f.pt);if(!c.length)return;const o=c.filter(v=>edgesDone(v.F)).reduce((a,b)=>!a||b.F.l<a.F.l?b:a,null);if(o)enterFill(o.i);else{toast(t('edgeFirst'),3200);shake()}return}
